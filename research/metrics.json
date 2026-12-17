@@ -1,0 +1,542 @@
+[
+  {
+    "mode": "legacy-lineart",
+    "cols": 30,
+    "rows": 16,
+    "dark": false,
+    "unicode": false,
+    "colored": true,
+    "nonblank_cells": 184,
+    "total_cells": 480,
+    "native": {
+      "ssim_l": 0.7149106456091767,
+      "ssim_edge": 0.6917395304411268,
+      "ssim_fg": 0.685369610786438,
+      "de76_fg": 24.222667694091797,
+      "de76_all": 20.926956176757812,
+      "active": 0.8577347366898148
+    },
+    "norm512": {
+      "ssim_l": 0.6743820012880344,
+      "ssim_edge": 0.6351289928313603,
+      "ssim_fg": 0.6451780200004578,
+      "de76_fg": 24.200212478637695,
+      "de76_all": 20.909894943237305,
+      "active": 0.8577402415293041
+    },
+    "name": "current-lineart-30x16"
+  },
+  {
+    "mode": "lineart-mono",
+    "cols": 30,
+    "rows": 16,
+    "dark": false,
+    "unicode": false,
+    "colored": false,
+    "nonblank_cells": 184,
+    "total_cells": 480,
+    "native": {
+      "ssim_l": 0.7107786224956405,
+      "ssim_edge": 0.6894012851564,
+      "ssim_fg": 0.6806516647338867,
+      "de76_fg": 25.494949340820312,
+      "de76_all": 22.047435760498047,
+      "active": 0.8577347366898148
+    },
+    "norm512": {
+      "ssim_l": 0.6683228425007787,
+      "ssim_edge": 0.6309250177782243,
+      "ssim_fg": 0.6382038593292236,
+      "de76_fg": 25.190271377563477,
+      "de76_all": 21.784122467041016,
+      "active": 0.8577402415293041
+    },
+    "name": "current-lineart-30x16-mono"
+  },
+  {
+    "mode": "alphabet",
+    "cols": 30,
+    "rows": 16,
+    "dark": false,
+    "unicode": false,
+    "colored": true,
+    "nonblank_cells": 162,
+    "total_cells": 480,
+    "native": {
+      "ssim_l": 0.7194508729911586,
+      "ssim_edge": 0.6813362886347611,
+      "ssim_fg": 0.6868603825569153,
+      "de76_fg": 22.47125244140625,
+      "de76_all": 19.34066390991211,
+      "active": 0.8577347366898148
+    },
+    "norm512": {
+      "ssim_l": 0.6895409228951869,
+      "ssim_edge": 0.6377469064677878,
+      "ssim_fg": 0.657987117767334,
+      "de76_fg": 22.494226455688477,
+      "de76_all": 19.361309051513672,
+      "active": 0.8577402415293041
+    },
+    "name": "alphabet-30x16"
+  },
+  {
+    "mode": "lineart",
+    "cols": 59,
+    "rows": 30,
+    "dark": false,
+    "unicode": false,
+    "colored": true,
+    "nonblank_cells": 363,
+    "total_cells": 1770,
+    "native": {
+      "ssim_l": 0.7901308262530724,
+      "ssim_edge": 0.7762307914632116,
+      "ssim_fg": 0.7604823112487793,
+      "de76_fg": 24.01108741760254,
+      "de76_all": 20.612863540649414,
+      "active": 0.8576952879786566
+    },
+    "norm512": {
+      "ssim_l": 0.7092536930322432,
+      "ssim_edge": 0.6691259973951235,
+      "ssim_fg": 0.6799657940864563,
+      "de76_fg": 23.833742141723633,
+      "de76_all": 20.46013832092285,
+      "active": 0.8576880398272553
+    },
+    "name": "lineart-59x30"
+  },
+  {
+    "mode": "lineart",
+    "cols": 79,
+    "rows": 40,
+    "dark": false,
+    "unicode": false,
+    "colored": true,
+    "nonblank_cells": 484,
+    "total_cells": 3160,
+    "native": {
+      "ssim_l": 0.8064314536974656,
+      "ssim_edge": 0.7841953336056854,
+      "ssim_fg": 0.7777175903320312,
+      "de76_fg": 24.060518264770508,
+      "de76_all": 20.653749465942383,
+      "active": 0.8576803687587904
+    },
+    "norm512": {
+      "ssim_l": 0.7170714871976209,
+      "ssim_edge": 0.6602147405328783,
+      "ssim_fg": 0.689591646194458,
+      "de76_fg": 23.905431747436523,
+      "de76_all": 20.519744873046875,
+      "active": 0.8576631877413128
+    },
+    "name": "lineart-79x40"
+  },
+  {
+    "mode": "lineart-mono",
+    "cols": 59,
+    "rows": 30,
+    "dark": false,
+    "unicode": false,
+    "colored": false,
+    "nonblank_cells": 363,
+    "total_cells": 1770,
+    "native": {
+      "ssim_l": 0.7891512543315514,
+      "ssim_edge": 0.7755111825180959,
+      "ssim_fg": 0.7593615055084229,
+      "de76_fg": 24.644380569458008,
+      "de76_all": 21.15699577331543,
+      "active": 0.8576952879786566
+    },
+    "norm512": {
+      "ssim_l": 0.7073329666128347,
+      "ssim_edge": 0.6667680461458996,
+      "ssim_fg": 0.6777409315109253,
+      "de76_fg": 24.1965389251709,
+      "de76_all": 20.772323608398438,
+      "active": 0.8576880398272553
+    },
+    "name": "lineart-mono-59x30"
+  },
+  {
+    "mode": "lineart-mono",
+    "cols": 79,
+    "rows": 40,
+    "dark": false,
+    "unicode": false,
+    "colored": false,
+    "nonblank_cells": 484,
+    "total_cells": 3160,
+    "native": {
+      "ssim_l": 0.8057172814685101,
+      "ssim_edge": 0.7837938529593158,
+      "ssim_fg": 0.7768909335136414,
+      "de76_fg": 24.54984474182129,
+      "de76_all": 21.073671340942383,
+      "active": 0.8576803687587904
+    },
+    "norm512": {
+      "ssim_l": 0.716337942327277,
+      "ssim_edge": 0.6594983712842473,
+      "ssim_fg": 0.6887110471725464,
+      "de76_fg": 23.98469352722168,
+      "de76_all": 20.587966918945312,
+      "active": 0.8576631877413128
+    },
+    "name": "lineart-mono-79x40"
+  },
+  {
+    "mode": "ascii-bg",
+    "cols": 30,
+    "rows": 16,
+    "dark": false,
+    "unicode": false,
+    "colored": true,
+    "nonblank_cells": 184,
+    "total_cells": 480,
+    "native": {
+      "ssim_l": 0.7098144591928692,
+      "ssim_edge": 0.6702363918097798,
+      "ssim_fg": 0.6884421706199646,
+      "de76_fg": 14.085999488830566,
+      "de76_all": 12.620753288269043,
+      "active": 0.8577347366898148
+    },
+    "norm512": {
+      "ssim_l": 0.6646188470244062,
+      "ssim_edge": 0.6151499090265047,
+      "ssim_fg": 0.6448447704315186,
+      "de76_fg": 14.217456817626953,
+      "de76_all": 12.735071182250977,
+      "active": 0.8577402415293041
+    },
+    "name": "ascii-bg-30x16"
+  },
+  {
+    "mode": "ascii-bg",
+    "cols": 59,
+    "rows": 30,
+    "dark": false,
+    "unicode": false,
+    "colored": true,
+    "nonblank_cells": 363,
+    "total_cells": 1770,
+    "native": {
+      "ssim_l": 0.8038409070419706,
+      "ssim_edge": 0.76172501966421,
+      "ssim_fg": 0.7820845246315002,
+      "de76_fg": 11.534761428833008,
+      "de76_all": 10.130046844482422,
+      "active": 0.8576952879786566
+    },
+    "norm512": {
+      "ssim_l": 0.7188465380769231,
+      "ssim_edge": 0.6582580370440269,
+      "ssim_fg": 0.6994156837463379,
+      "de76_fg": 11.547510147094727,
+      "de76_all": 10.14169692993164,
+      "active": 0.8576880398272553
+    },
+    "name": "ascii-bg-59x30"
+  },
+  {
+    "mode": "ascii-bg",
+    "cols": 79,
+    "rows": 40,
+    "dark": false,
+    "unicode": false,
+    "colored": true,
+    "nonblank_cells": 484,
+    "total_cells": 3160,
+    "native": {
+      "ssim_l": 0.8361463496452632,
+      "ssim_edge": 0.7780869684113019,
+      "ssim_fg": 0.8163468837738037,
+      "de76_fg": 9.413016319274902,
+      "de76_all": 8.229865074157715,
+      "active": 0.8576803687587904
+    },
+    "norm512": {
+      "ssim_l": 0.7545422830684654,
+      "ssim_edge": 0.6738431330796717,
+      "ssim_fg": 0.7361093163490295,
+      "de76_fg": 9.456449508666992,
+      "de76_all": 8.266666412353516,
+      "active": 0.8576631877413128
+    },
+    "name": "ascii-bg-79x40"
+  },
+  {
+    "mode": "braille-bg",
+    "cols": 59,
+    "rows": 30,
+    "dark": false,
+    "unicode": true,
+    "colored": true,
+    "nonblank_cells": 670,
+    "total_cells": 1770,
+    "native": {
+      "ssim_l": 0.7849742635166659,
+      "ssim_edge": 0.745023690556546,
+      "ssim_fg": 0.7701026201248169,
+      "de76_fg": 7.566749095916748,
+      "de76_all": 7.798440933227539,
+      "active": 0.8576952879786566
+    },
+    "norm512": {
+      "ssim_l": 0.7310926962047438,
+      "ssim_edge": 0.6842553137787108,
+      "ssim_fg": 0.7206169962882996,
+      "de76_fg": 7.733731746673584,
+      "de76_all": 7.948919773101807,
+      "active": 0.8576880398272553
+    },
+    "name": "braille-bg-59x30"
+  },
+  {
+    "mode": "braille-bg",
+    "cols": 79,
+    "rows": 40,
+    "dark": false,
+    "unicode": true,
+    "colored": true,
+    "nonblank_cells": 1095,
+    "total_cells": 3160,
+    "native": {
+      "ssim_l": 0.8279711842414178,
+      "ssim_edge": 0.7748993077732058,
+      "ssim_fg": 0.8138871788978577,
+      "de76_fg": 5.792288303375244,
+      "de76_all": 5.83695125579834,
+      "active": 0.8576803687587904
+    },
+    "norm512": {
+      "ssim_l": 0.7747246531558436,
+      "ssim_edge": 0.7219826283386328,
+      "ssim_fg": 0.764127254486084,
+      "de76_fg": 5.933594703674316,
+      "de76_all": 5.964609146118164,
+      "active": 0.8576631877413128
+    },
+    "name": "braille-bg-79x40"
+  },
+  {
+    "mode": "braille-fg",
+    "cols": 59,
+    "rows": 30,
+    "dark": false,
+    "unicode": true,
+    "colored": true,
+    "nonblank_cells": 725,
+    "total_cells": 1770,
+    "native": {
+      "ssim_l": 0.7184003566898958,
+      "ssim_edge": 0.6953778127935268,
+      "ssim_fg": 0.6821491122245789,
+      "de76_fg": 20.142345428466797,
+      "de76_all": 17.456192016601562,
+      "active": 0.8576952879786566
+    },
+    "norm512": {
+      "ssim_l": 0.6844797152516975,
+      "ssim_edge": 0.6561532938996736,
+      "ssim_fg": 0.6499670147895813,
+      "de76_fg": 20.11650848388672,
+      "de76_all": 17.435941696166992,
+      "active": 0.8576880398272553
+    },
+    "name": "braille-fg-59x30"
+  },
+  {
+    "mode": "braille-fg",
+    "cols": 79,
+    "rows": 40,
+    "dark": false,
+    "unicode": true,
+    "colored": true,
+    "nonblank_cells": 1172,
+    "total_cells": 3160,
+    "native": {
+      "ssim_l": 0.7329853277125289,
+      "ssim_edge": 0.7076751023198465,
+      "ssim_fg": 0.696212112903595,
+      "de76_fg": 19.83150291442871,
+      "de76_all": 17.133865356445312,
+      "active": 0.8576803687587904
+    },
+    "norm512": {
+      "ssim_l": 0.698652934451833,
+      "ssim_edge": 0.6693683763998775,
+      "ssim_fg": 0.6650214791297913,
+      "de76_fg": 20.138059616088867,
+      "de76_all": 17.3973331451416,
+      "active": 0.8576631877413128
+    },
+    "name": "braille-fg-79x40"
+  },
+  {
+    "mode": "braille-mono",
+    "cols": 59,
+    "rows": 30,
+    "dark": false,
+    "unicode": true,
+    "colored": false,
+    "nonblank_cells": 725,
+    "total_cells": 1770,
+    "native": {
+      "ssim_l": 0.7065411554449486,
+      "ssim_edge": 0.6897044768191068,
+      "ssim_fg": 0.6684970259666443,
+      "de76_fg": 23.742971420288086,
+      "de76_all": 20.643163681030273,
+      "active": 0.8576952879786566
+    },
+    "norm512": {
+      "ssim_l": 0.6576582593557011,
+      "ssim_edge": 0.6367595168227321,
+      "ssim_fg": 0.6198646426200867,
+      "de76_fg": 22.451671600341797,
+      "de76_all": 19.53135108947754,
+      "active": 0.8576880398272553
+    },
+    "name": "braille-mono-59x30"
+  },
+  {
+    "mode": "braille-mono",
+    "cols": 79,
+    "rows": 40,
+    "dark": false,
+    "unicode": true,
+    "colored": false,
+    "nonblank_cells": 1172,
+    "total_cells": 3160,
+    "native": {
+      "ssim_l": 0.7200859156897822,
+      "ssim_edge": 0.7010053676801067,
+      "ssim_fg": 0.6820528507232666,
+      "de76_fg": 23.4345760345459,
+      "de76_all": 20.325096130371094,
+      "active": 0.8576803687587904
+    },
+    "norm512": {
+      "ssim_l": 0.6639421559926548,
+      "ssim_edge": 0.6433257025773215,
+      "ssim_fg": 0.6263530850410461,
+      "de76_fg": 21.919992446899414,
+      "de76_all": 19.0146484375,
+      "active": 0.8576631877413128
+    },
+    "name": "braille-mono-79x40"
+  },
+  {
+    "mode": "braille-opt",
+    "cols": 59,
+    "rows": 30,
+    "dark": false,
+    "unicode": true,
+    "colored": true,
+    "nonblank_cells": 749,
+    "total_cells": 1770,
+    "native": {
+      "ssim_l": 0.8227942892808658,
+      "ssim_edge": 0.7451540817714826,
+      "ssim_fg": 0.8088627457618713,
+      "de76_fg": 5.3025407791137695,
+      "de76_all": 5.024376392364502,
+      "active": 0.8576952879786566
+    },
+    "norm512": {
+      "ssim_l": 0.7792982443042231,
+      "ssim_edge": 0.679529366434489,
+      "ssim_fg": 0.7665013670921326,
+      "de76_fg": 5.3412184715271,
+      "de76_all": 5.065308570861816,
+      "active": 0.8576880398272553
+    },
+    "name": "braille-opt-59x30"
+  },
+  {
+    "mode": "braille-opt",
+    "cols": 79,
+    "rows": 40,
+    "dark": false,
+    "unicode": true,
+    "colored": true,
+    "nonblank_cells": 1207,
+    "total_cells": 3160,
+    "native": {
+      "ssim_l": 0.8598802360264988,
+      "ssim_edge": 0.7802796698233925,
+      "ssim_fg": 0.8466695547103882,
+      "de76_fg": 4.047178745269775,
+      "de76_all": 3.7790513038635254,
+      "active": 0.8576803687587904
+    },
+    "norm512": {
+      "ssim_l": 0.8243688411042901,
+      "ssim_edge": 0.7405009974900694,
+      "ssim_fg": 0.8132186532020569,
+      "de76_fg": 4.062666416168213,
+      "de76_all": 3.797171115875244,
+      "active": 0.8576631877413128
+    },
+    "name": "braille-opt-79x40"
+  },
+  {
+    "mode": "halfblock",
+    "cols": 59,
+    "rows": 30,
+    "dark": false,
+    "unicode": true,
+    "colored": true,
+    "nonblank_cells": 1553,
+    "total_cells": 1770,
+    "native": {
+      "ssim_l": 0.8274844971906009,
+      "ssim_edge": 0.7366456134271717,
+      "ssim_fg": 0.8092904090881348,
+      "de76_fg": 5.310457229614258,
+      "de76_all": 4.801290988922119,
+      "active": 0.8576952879786566
+    },
+    "norm512": {
+      "ssim_l": 0.7610153661367832,
+      "ssim_edge": 0.6256431623033516,
+      "ssim_fg": 0.7427891492843628,
+      "de76_fg": 5.339878082275391,
+      "de76_all": 4.830647945404053,
+      "active": 0.8576880398272553
+    },
+    "name": "halfblock-59x30"
+  },
+  {
+    "mode": "halfblock",
+    "cols": 79,
+    "rows": 40,
+    "dark": false,
+    "unicode": true,
+    "colored": true,
+    "nonblank_cells": 2766,
+    "total_cells": 3160,
+    "native": {
+      "ssim_l": 0.861073285934973,
+      "ssim_edge": 0.7682756023535602,
+      "ssim_fg": 0.8455203175544739,
+      "de76_fg": 3.889906883239746,
+      "de76_all": 3.49634051322937,
+      "active": 0.8576803687587904
+    },
+    "norm512": {
+      "ssim_l": 0.8148332315606286,
+      "ssim_edge": 0.6831080301159659,
+      "ssim_fg": 0.8001179695129395,
+      "de76_fg": 3.9008209705352783,
+      "de76_all": 3.5078771114349365,
+      "active": 0.8576631877413128
+    },
+    "name": "halfblock-79x40"
+  }
+]

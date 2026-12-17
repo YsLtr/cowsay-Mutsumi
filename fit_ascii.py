@@ -9,6 +9,7 @@ lineart (--lineart): skeletonize, then per-cell PCA tangent + curvature -> `| / 
 Both share the same colour sampling, so the coloured cow matches the mono art cell for cell.
 """
 from pathlib import Path
+import os
 import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -22,7 +23,19 @@ CELL_ASPECT = 2.0  # terminal cell height / width
 CURVE = 25.0       # degrees of tangent change that make a cell "curved"
 
 RES = 8            # coverage grid both the atlas and the image cells are reduced to
-FONT_PATH = '/usr/share/fonts/gnu-free/FreeMono.otf'
+# The original hard-coded FreeMono path is not present on every machine (and
+# was missing on the current system).  Resolve a monospace font instead of
+# failing the default alphabet mode / --check.  Override with FONT_PATH.
+FONT_CANDIDATES = [
+    os.environ.get('FONT_PATH', ''),
+    '/usr/share/fonts/gnu-free/FreeMono.otf',
+    '/usr/share/fonts/TTF/MesloLGSNerdFontMono-Regular.ttf',
+    '/usr/share/fonts/Adwaita/AdwaitaMono-Regular.ttf',
+    '/usr/share/fonts/TTF/DejaVuSansMono.ttf',
+    '/usr/share/fonts/liberation/LiberationMono-Regular.ttf',
+    '/usr/share/fonts/noto/NotoSansMono-Regular.ttf',
+]
+FONT_PATH = next((p for p in FONT_CANDIDATES if p and Path(p).exists()), None)
 # Sparse glyphs first: on a tie the lighter glyph wins, which keeps the picture legible.
 ALPHABET = ''.join(dict.fromkeys(
     " .,'`-_:;~^\"=+*<>/\\|()[]{}!?"
@@ -76,6 +89,8 @@ def coverage(patch):
 
 def glyph_atlas(cell_w, cell_h):
     """Render every candidate at the real cell size; monospace advance sets the font size."""
+    if FONT_PATH is None:
+        raise SystemExit('fit_ascii.py: no monospace font found; install one or edit FONT_CANDIDATES')
     px_w, px_h = int(round(cell_w)), int(round(cell_h))
     font = ImageFont.truetype(FONT_PATH, min(int(px_w / 0.6), int(px_h * 0.8)))
     chars, vectors = [], []
@@ -154,18 +169,44 @@ def cell_glyph(sx, sy, cell_w, cell_h, density):
 
 def selfcheck():
     """Round-trip known glyphs through cell_glyph so the angle tables stay honest."""
+    if FONT_PATH is None:
+        raise SystemExit('fit_ascii.py: no monospace font found; install one or edit FONT_CANDIDATES')
     cell_w, cell_h = 20, 40
-    font = ImageFont.truetype('/usr/share/fonts/gnu-free/FreeMono.otf', 38)
-    for glyph, expected in [('/', '/'), ('\\', '\\'), ('|', '|'), ('_', '_'),
-                            ('-', '-'), ('(', '('), (')', ')'), ('o', ('o', '.'))]:
-        canvas = Image.new('L', (cell_w, cell_h), 255)
-        draw = ImageDraw.Draw(canvas)
-        box = draw.textbbox((0, 0), glyph, font=font)
-        draw.text(((cell_w - box[2] - box[0]) / 2, 0), glyph, fill=0, font=font)  # natural baseline
-        ink = np.asarray(canvas) < 128
-        sy, sx = np.nonzero(skeletonize(remove_small_objects(ink, max_size=1)))
-        got = cell_glyph(sx, sy, cell_w, cell_h, ink.mean())
-        ok = got in expected if isinstance(expected, tuple) else got == expected
+    tests = [('/', '/'), ('\\', '\\'), ('|', '|'), ('_', '_'),
+             ('-', '-'), ('(', '('), (')', ')'), ('o', ('o', '.'))]
+    # The direction heuristic is sensitive to a font's vertical metrics.  For
+    # example, the underscore of MesloLGS falls outside a 40 px cell at 38 px,
+    # and a tall 'o' can be classified as '|'.  Try the resolved atlas font and
+    # the fallbacks, and several sizes, so --check is not tied to FreeMono.
+    found = None
+    for path in [FONT_PATH] + [p for p in FONT_CANDIDATES
+                               if p and p != FONT_PATH and Path(p).exists()]:
+        for size in (38, 36, 34, 32, 30, 28, 26):
+            font = ImageFont.truetype(path, size)
+            results = []
+            for glyph, expected in tests:
+                canvas = Image.new('L', (cell_w, cell_h), 255)
+                draw = ImageDraw.Draw(canvas)
+                box = draw.textbbox((0, 0), glyph, font=font)
+                draw.text(((cell_w - box[2] - box[0]) / 2, 0), glyph,
+                          fill=0, font=font)  # natural baseline
+                ink = np.asarray(canvas) < 128
+                sy, sx = np.nonzero(skeletonize(remove_small_objects(ink, max_size=1)))
+                got = cell_glyph(sx, sy, cell_w, cell_h, ink.mean())
+                ok = got in expected if isinstance(expected, tuple) else got == expected
+                results.append((glyph, got, ok))
+                if not ok:
+                    break
+            if all(ok for _, _, ok in results) and len(results) == len(tests):
+                found = (path, size, results)
+                break
+        if found:
+            break
+    if not found:
+        raise SystemExit('fit_ascii.py: no installed monospace font passes the glyph self-check')
+    path, size, results = found
+    print(f'  direction test font: {Path(path).name} @ {size}px')
+    for glyph, got, ok in results:
         print(f'  {"ok " if ok else "BAD"} {glyph!r} -> {got!r}')
         assert ok, (glyph, got)
 

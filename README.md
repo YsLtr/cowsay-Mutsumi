@@ -86,6 +86,42 @@ python3 fit_ascii.py --check             # 自检：方向表 + 字形图集 + �
 - 暗色版整体仍偏亮：源图本身就是浅色粉彩，2.2 倍饱和已接近可读与不失真的平衡点。
 - 对比度目标固定 4.5:1，假设终端背景是 `#1e1e1e`。若你的配色不同（纯黑、solarized 等），改 `fit_ascii.py` 的 `DARK_PAPER` 与 `preview.py` 的 `paper` 后重跑。
 
+## 30×16 兼容变体（当前方向）
+
+此前 59×30/79×40 的实验保留在 [`research/REPORT.md`](research/REPORT.md)；当前只研究 **30×16**。完整能力矩阵、指标与 30×16 预览见 [`research/compact/REPORT.md`](research/compact/REPORT.md)。
+
+66 个变体全部为 30×16，位于 `research/compact/variants/`，并在真实 cowsay/cowthink 上验证通过：
+
+- **真彩色 + Unicode（本机深色 Ghostty 推荐）**：`mutsumi-brailleopt-fgbg-dark-tc.cow`；亮色终端用 `-light-tc`。
+- **线稿感**：`braille-fgbg-{light,dark}-tc.cow`；**纯 ASCII**：`ascii-fgbg-{light,dark}-tc.cow`。
+- **不支持背景色块**：`braille-fg-...` / `ascii-fg-...`（不输出 `48` 背景 SGR）。
+- **不支持文字颜色**：亮色终端用 `braille-bgonly-light-...` / `ascii-bgonly-light-...`（不输出 `38` 前景 SGR，默认深色文字 + 亮背景）；暗色终端用 `mosaic-bgonly-dark-tc.cow`（亮背景色块、无字符，不依赖默认前景色）。
+- **完全没有颜色/ANSI**：`braille-mono.cow` 或 `ascii-mono.cow`。
+- **不支持 Unicode**：用 `ascii-*`。
+- **不支持 24-bit**：把 `-tc` 换成 `-256`/`-16`/`-8`（粉彩色会明显损失；优先 `256`，`16/8` 仅兜底）。
+- **亮/暗主题**：`-light` / `-dark`；`mono` 没有主题；`bgonly` 只有 light；`mosaic`/`halfblock` 也有 light/dark。
+- **鲜艳度**：所有彩色 profile 做 Lab 色度 ×3.5（`VIVID_FACTOR`），头发/眼睛/领结等颜色明显更鲜艳。
+- **暗色版本**：背景色块使用**亮色**（源图亮填充 + 鲜艳度提升），不是压暗成深色块；亮色块上的线用深色墨线（≥4.5:1），透明暗页面上的线用浅色墨线（≥4.5:1），高光保持亮色；`brailleopt`/`halfblock` 在“亮内部 + 暗页面”target 上重新取色。
+
+按能力选择文件：
+
+```bash
+python research/compact/choose.py --unicode --theme dark --fg tc --bg tc
+python research/compact/choose.py --unicode --fg 256 --bg none
+python research/compact/choose.py --fg none --bg 256 --no-default-fg
+python research/compact/choose.py --fg none --bg none --ascii
+```
+
+重新生成与校验：
+
+```bash
+python research/compact/generate_compact.py    # 默认生成 tc/256/16/8 共 66 个 cow
+python research/compact/verify_compact.py      # cowsay/cowthink + 能力断言
+python research/compact/benchmark_compact.py   # SSIM/边缘/ΔE 与颜色深度损失
+```
+
+30×16 加气泡/thoughts 后约 21–23 行，适合 24 行终端；保留原裁剪，因此仍有约 4.5% 的横向比例压缩。把 `.cow` 放进 cowsay 的 cow 目录后，可省略路径直接 `cowsay -f mutsumi-brailleopt-fgbg-dark-tc "Hello"`。
+
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。
