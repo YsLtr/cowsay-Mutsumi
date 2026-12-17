@@ -16,18 +16,19 @@
 
 | 深度 | 平均 ΔE76 | 最大 ΔE76 | 平均 SSIM |
 | --- | ---: | ---: | ---: |
-| 256 | 9.87 | 14.08 | 0.9845 |
-| 16 | 21.25 | 28.85 | 0.9469 |
-| 8 | 21.65 | 29.20 | 0.9391 |
+| 16-bit (RGB565) | 1.07 | 1.46 | 0.9998 |
+| 8-bit (256-colour) | 7.50 | 11.04 | 0.9784 |
+| ANSI 16-colour (4-bit) | 18.93 | 26.28 | 0.9543 |
+| ANSI 8-colour (3-bit) | 21.13 | 28.57 | 0.9472 |
 
 代表 profile 的逐深度 ΔE76（越低越好）：
 
-| profile / theme | 256 | 16 | 8 |
-| --- | ---: | ---: | ---: |
-| brailleopt-fgbg / light | 12.59 | 26.47 | 26.67 |
-| brailleopt-fgbg / dark | 13.90 | 28.56 | 28.33 |
-| halfblock-fgbg / light | 12.21 | 27.98 | 27.42 |
-| halfblock-fgbg / dark | 12.21 | 27.98 | 27.42 |
-| braille-fg / light | 2.39 | 4.35 | 4.23 |
-| braille-fg / dark | 0.70 | 7.20 | 7.26 |
-| ascii-bgonly / light | 12.13 | 25.32 | 26.50 |
+| profile / theme | 16-bit | 8-bit | ANSI 16 色 | ANSI 8 色 |
+| --- | ---: | ---: | ---: | ---: |
+| brailleopt-fgbg / light | 1.37 | 9.53 | 23.92 | 26.01 |
+| brailleopt-fgbg / dark | 1.35 | 10.62 | 25.24 | 27.03 |
+| halfblock-fgbg / light | 1.41 | 9.07 | 24.37 | 26.21 |
+| halfblock-fgbg / dark | 1.41 | 9.07 | 24.37 | 26.21 |
+| braille-fg / light | 0.15 | 2.14 | 4.12 | 4.17 |
+| braille-fg / dark | 0.17 | 0.67 | 5.08 | 7.26 |
+| ascii-bgonly / light | 1.41 | 8.78 | 23.23 | 26.16 |

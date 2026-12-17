@@ -30,7 +30,7 @@ SIZE_INFO = {
     '30x16': {
         'summary': '当前主交付：30 列 × 16 行，按终端能力提供完整兼容矩阵。',
         'details': [
-            '包含 66 个 capability-matrix 变体（ASCII / Braille / 最优双色 Braille / 半块 / 马赛克），'
+            '包含 82 个 capability-matrix 变体（ASCII / Braille / 最优双色 Braille / 半块 / 马赛克），'
             '以及 3 个根目录经典线画文件（`legacy-lineart`）。',
             '亮色、暗色终端分别取色和适配；单色文件集中放在 `mono/`，主题无关。',
             '推荐首选：暗色终端 `dark/brailleopt-fgbg` 的 `tc`，亮色终端 `light/brailleopt-fgbg` 的 `tc`。',
@@ -40,7 +40,7 @@ SIZE_INFO = {
         'summary': '早期大尺寸实验：59 列 × 30 行，11 个变体，保留作对照。',
         'details': [
             '不是当前推荐；用于观察更大网格对线稿和色彩的改善，以及各转换方法的取舍。',
-            '只提供 truecolor（`tc`）文件，没有 256 / 16 / 8 色降级版本。',
+            '只提供 truecolor（`tc`）文件，没有 16-bit / 8-bit / ANSI 16 / 8 色降级版本。',
             '方法背景、指标和失败方案见 [`docs/large-sizes-report.md`](../../docs/large-sizes-report.md)。',
         ],
     },
@@ -48,7 +48,7 @@ SIZE_INFO = {
         'summary': '早期大尺寸实验：79 列 × 40 行，13 个变体，保留作对照。',
         'details': [
             '不是当前推荐；79 列在 80 列终端中基本占满一行。',
-            '只提供 truecolor（`tc`）文件，没有 256 / 16 / 8 色降级版本。',
+            '只提供 truecolor（`tc`）文件，没有 16-bit / 8-bit / ANSI 16 / 8 色降级版本。',
             '方法背景、指标和失败方案见 [`docs/large-sizes-report.md`](../../docs/large-sizes-report.md)。',
         ],
     },
@@ -213,7 +213,15 @@ METHOD_ORDER = {
     ('79x40', 'mono'): ['braille-mono', 'lineart-mono'],
 }
 
-DEPTH_LABEL = {'tc': 'tc（24-bit）', '256': '256 色', '16': '16 色', '8': '8 色', 'mono': 'mono（无颜色）'}
+DEPTH_LABEL = {
+    'tc': 'tc（24-bit）',
+    '16': '16-bit（RGB565）',
+    '8': '8-bit（256 色）',
+    '16c': 'ANSI 16 色（4-bit）',
+    '8c': 'ANSI 8 色（3-bit）',
+    'mono': 'mono（无颜色）',
+}
+DEPTH_ORDER = ('tc', '16', '8', '16c', '8c', 'mono')
 DARK_PAPER = '#1e1e1e'
 
 # Arguments that make tools/compact/choose.py select each 30x16 profile.
@@ -328,9 +336,9 @@ def build_cats():
         })
 
     for cat in cats.values():
-        cat['files'].sort(key=lambda f: (f['depth'] not in ('tc', 'mono', '256', '16', '8'),
-                                        ('tc', '256', '16', '8', 'mono').index(f['depth'])
-                                        if f['depth'] in ('tc', '256', '16', '8', 'mono') else 99))
+        cat['files'].sort(key=lambda f: (
+            f['depth'] not in DEPTH_ORDER,
+            DEPTH_ORDER.index(f['depth']) if f['depth'] in DEPTH_ORDER else 99))
         first = cat['files'][0]
         cat['fg'], cat['bg'], cat['unicode'] = first['fg'], first['bg'], first['unicode']
         cat['charset'] = first['charset']
@@ -526,7 +534,7 @@ def size_readme(size: str, themes, cats) -> str:
     lines += ['', '## 生成与验证', '']
     if size == '30x16':
         lines += ['```bash',
-                  'python tools/compact/generate_compact.py   # 重新生成 66 个变体和预览',
+                  'python tools/compact/generate_compact.py   # 重新生成全部 30×16 变体和预览',
                   'python tools/compact/verify_compact.py     # cowsay/cowthink + 能力断言',
                   'python tools/compact/benchmark_compact.py  # 指标与颜色深度损失',
                   '```',
@@ -573,7 +581,8 @@ def cowfiles_readme(sizes, cats) -> str:
         '- **size**：`30x16`（当前主交付）、`59x30` / `79x40`（早期大尺寸实验）。',
         '- **theme**：`light`（亮色终端）、`dark`（暗色终端）、`mono`（主题无关的单色文件）。',
         '- **method**：转换方式与颜色通道的组合，如 `brailleopt-fgbg`、`halfblock-fgbg`、`ascii-fg`、`legacy-lineart`。',
-        '- **深度**：写在文件名里，`tc` / `256` / `16` / `8`；单色文件没有深度后缀。',
+        '- **深度**：写在文件名里，位深为 `tc`（24-bit）/ `16`（16-bit）/ `8`（8-bit），'
+        'ANSI 调色板档为 `16c`（16 色）/ `8c`（8 色）；单色文件没有深度后缀。',
         '',
         '每个尺寸、主题和方法目录都有一份 README，说明能力、文件、预览和注意事项。'
         '推荐首选是 `30x16/dark/brailleopt-fgbg/mutsumi-brailleopt-fgbg-dark-tc.cow`（亮色终端用 `light` 版本）。',
@@ -595,15 +604,20 @@ def cowfiles_readme(sizes, cats) -> str:
               '| 后缀 | 含义 |',
               '| --- | --- |',
               '| `-tc` | 24-bit truecolor（`38;2` / `48;2`） |',
-              '| `-256` | 256 色（`38;5` / `48;5`） |',
-              '| `-16` | 16 色（标准 30–97 / 40–107） |',
-              '| `-8` | 8 色（仅 30–37 / 40–47） |',
+              '| `-16` | 16-bit RGB565（`38;2` / `48;2`，每通道 5/6/5 位） |',
+              '| `-8` | 8-bit，256 色调色板（`38;5` / `48;5`，使用固定索引 16–255） |',
+              '| `-16c` | ANSI 16 色 / 4-bit（标准 30–97 / 40–107） |',
+              '| `-8c` | ANSI 8 色 / 3-bit（仅 30–37 / 40–47） |',
               '| `-mono` | 无 ANSI 颜色，主题无关 |',
+              '',
+              '`-16` / `-8` 是**位深**档；`-16c` / `-8c` 才是固定 ANSI 调色板档。'
+              '旧名称 `-256` 等价于 `-8`（选择器仍接受 `--fg 256` 作为别名）。'
+              '所有档位都只取最接近的颜色，不做空间混色或抖动。',
               '',
               '单色文件没有主题后缀；紧凑矩阵没有暗色 `bgonly` 线稿版'
               '（暗色无前景色场景由 `mosaic-bgonly` 承担）。'
               '大尺寸 `59x30` / `79x40` 只提供 truecolor（`79x40` 另有 2 个 mono 文件），'
-              '没有 256 / 16 / 8 色降级版本。',
+              '没有 16-bit / 8-bit / ANSI 16 / 8 色降级版本。',
               '',
               '## 相关', '',
               '- [`previews/`](../previews/README.md)：所有 cowfile 的 PNG 预览与总览图',

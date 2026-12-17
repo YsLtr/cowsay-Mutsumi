@@ -11,17 +11,18 @@
 | 转换方法 | `brailleopt-fgbg` |
 | 字符集 | Unicode Braille |
 | 颜色通道 | 前景色 + 背景色 |
-| 颜色深度 | tc（24-bit） / 256 色 / 16 色 / 8 色 |
-| 文件数 | 4 |
+| 颜色深度 | tc（24-bit） / 16-bit（RGB565） / 8-bit（256 色） / ANSI 16 色（4-bit） / ANSI 8 色（3-bit） |
+| 文件数 | 5 |
 
 ## 文件与预览
 
 | 深度 | 文件 | 大小 | 预览 |
 | --- | --- | ---: | --- |
 | tc（24-bit） | [`mutsumi-brailleopt-fgbg-light-tc.cow`](mutsumi-brailleopt-fgbg-light-tc.cow) | 10,926 B | ![mutsumi-brailleopt-fgbg-light-tc](../../../../previews/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-light-tc.png) |
-| 256 色 | [`mutsumi-brailleopt-fgbg-light-256.cow`](mutsumi-brailleopt-fgbg-light-256.cow) | 6,037 B | ![mutsumi-brailleopt-fgbg-light-256](../../../../previews/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-light-256.png) |
-| 16 色 | [`mutsumi-brailleopt-fgbg-light-16.cow`](mutsumi-brailleopt-fgbg-light-16.cow) | 3,350 B | ![mutsumi-brailleopt-fgbg-light-16](../../../../previews/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-light-16.png) |
-| 8 色 | [`mutsumi-brailleopt-fgbg-light-8.cow`](mutsumi-brailleopt-fgbg-light-8.cow) | 2,970 B | ![mutsumi-brailleopt-fgbg-light-8](../../../../previews/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-light-8.png) |
+| 16-bit（RGB565） | [`mutsumi-brailleopt-fgbg-light-16.cow`](mutsumi-brailleopt-fgbg-light-16.cow) | 10,793 B | ![mutsumi-brailleopt-fgbg-light-16](../../../../previews/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-light-16.png) |
+| 8-bit（256 色） | [`mutsumi-brailleopt-fgbg-light-8.cow`](mutsumi-brailleopt-fgbg-light-8.cow) | 5,948 B | ![mutsumi-brailleopt-fgbg-light-8](../../../../previews/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-light-8.png) |
+| ANSI 16 色（4-bit） | [`mutsumi-brailleopt-fgbg-light-16c.cow`](mutsumi-brailleopt-fgbg-light-16c.cow) | 3,387 B | ![mutsumi-brailleopt-fgbg-light-16c](../../../../previews/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-light-16c.png) |
+| ANSI 8 色（3-bit） | [`mutsumi-brailleopt-fgbg-light-8c.cow`](mutsumi-brailleopt-fgbg-light-8c.cow) | 3,040 B | ![mutsumi-brailleopt-fgbg-light-8c](../../../../previews/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-light-8c.png) |
 
 ## 用法
 

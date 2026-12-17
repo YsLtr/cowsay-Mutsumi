@@ -3,7 +3,7 @@
 **若叶睦（《BanG Dream!》MyGO!!!!!）的 30×16 终端肖像。**
 把一张插画拟合为 `cowsay` / `cowthink` 可用的 `.cow` 文件：30 列 × 16 行的字符画，再按终端能力导出不同字符集、颜色深度和明暗配色。
 
-仓库当前包含 **93 个 cowfile**：66 个 30×16 兼容变体、3 个 30×16 经典线画，以及 24 个 59×30 / 79×40 历史实验。所有 cowfile 都按 **尺寸 → 终端主题 → 转换方法** 分类，每个类别目录都有自己的 README。
+仓库当前包含 **109 个 cowfile**：82 个 30×16 兼容变体、3 个 30×16 经典线画，以及 24 个 59×30 / 79×40 历史实验。所有 cowfile 都按 **尺寸 → 终端主题 → 转换方法** 分类，每个类别目录都有自己的 README。
 
 | 参考插画（含空白气泡） | 暗色终端 · 推荐 tc | 亮色终端 · 推荐 tc |
 | --- | --- | --- |
@@ -32,10 +32,10 @@ cowthink -f "$PWD/cowfiles/30x16/dark/brailleopt-fgbg/mutsumi-brailleopt-fgbg-da
 python tools/compact/choose.py --unicode --theme dark --fg tc --bg tc
 # → .../cowfiles/30x16/dark/brailleopt-fgbg/mutsumi-brailleopt-fgbg-dark-tc.cow
 
-python tools/compact/choose.py --unicode --fg 256 --bg none
-# 仅前景色，256 色
+python tools/compact/choose.py --unicode --fg 8 --bg none
+# 仅前景色，8-bit（256 色）
 
-python tools/compact/choose.py --fg none --bg 256 --no-default-fg
+python tools/compact/choose.py --fg none --bg 8 --no-default-fg
 # 不能依赖默认前景色：返回纯背景色块版本
 
 python tools/compact/choose.py --fg none --bg none --ascii
@@ -47,7 +47,7 @@ python tools/compact/choose.py --fg none --bg none --ascii
 | 目录 | 内容 |
 | --- | --- |
 | [`cowfiles/`](cowfiles/README.md) | **所有 cowfile**，按尺寸 / 主题 / 方法分类；每个类别都有 README |
-| [`cowfiles/30x16/`](cowfiles/30x16/README.md) | 当前主交付：66 个兼容变体 + 3 个经典线画 |
+| [`cowfiles/30x16/`](cowfiles/30x16/README.md) | 当前主交付：82 个兼容变体 + 3 个经典线画 |
 | [`cowfiles/59x30/`](cowfiles/59x30/README.md) | 早期大尺寸实验（11 个变体，保留作对照） |
 | [`cowfiles/79x40/`](cowfiles/79x40/README.md) | 早期大尺寸实验（13 个变体，保留作对照） |
 | [`previews/`](previews/README.md) | 与 `cowfiles/` 对应的 PNG 预览、总览图和对比图 |
@@ -65,7 +65,8 @@ cowfiles/<size>/<theme>/<method>/<cowfile>
 - **size**：`30x16`（当前）、`59x30` / `79x40`（历史实验）。
 - **theme**：`light`（亮色终端）、`dark`（暗色终端）、`mono`（无 ANSI 的单色文件，亮暗通用）。
 - **method**：转换方式与颜色通道的组合，如 `brailleopt-fgbg`、`halfblock-fgbg`、`ascii-fg`、`mosaic-bgonly`、`legacy-lineart`。
-- **深度**：写在文件名里，`tc` / `256` / `16` / `8`；单色文件没有深度后缀。
+- **深度**：写在文件名里，位深档为 `tc`（24-bit）/ `16`（16-bit）/ `8`（8-bit），
+  ANSI 调色板档为 `16c`（16 色）/ `8c`（8 色）；单色文件没有深度后缀。
 
 ## 终端能力选择
 
@@ -78,16 +79,16 @@ cowfiles/<size>/<theme>/<method>/<cowfile>
 | 不支持文字颜色，暗色终端 | [`dark/mosaic-bgonly/`](cowfiles/30x16/dark/mosaic-bgonly/README.md) | 亮色背景块、无字符、无前景色依赖 |
 | 没有颜色 / 不支持 ANSI | [`mono/braille-mono/`](cowfiles/30x16/mono/braille-mono/README.md) 或 [`mono/ascii-mono/`](cowfiles/30x16/mono/ascii-mono/README.md) | 完全无 ESC 序列 |
 | 不支持 Unicode | `ascii-*` 方法 | 全部为 7-bit ASCII |
-| 不支持 24-bit | 把文件名里的 `tc` 换成 `256` / `16` / `8` | 256 色较稳；16 / 8 色会明显降级 |
+| 不支持 24-bit | 把文件名里的 `tc` 换成 `16` / `8`（位深）或 `16c` / `8c`（ANSI 调色板） | 16-bit 近乎无损；8-bit（256 色）取最接近色；16c / 8c 是固定 16 / 8 色调色板，限制明显 |
 | 像素画风格 | [`halfblock-fgbg`](cowfiles/30x16/dark/halfblock-fgbg/README.md) | 上下半块字符，色块完整 |
 | 线稿风格 | [`braille-fgbg`](cowfiles/30x16/dark/braille-fgbg/README.md) | Braille 点阵轮廓 + 背景块 |
 | 经典线画（无背景） | [`legacy-lineart`](cowfiles/30x16/light/legacy-lineart/README.md) | 根目录初版，仅前景色 / 黑白 |
 
-其中 `{theme}` 为 `light` / `dark`，`{depth}` 为 `tc` / `256` / `16` / `8`。`mono` 没有主题和深度；`bgonly` 的线稿版只有 `light`；`mosaic` 和 `halfblock` 同时有 `light` / `dark`。
+其中 `{theme}` 为 `light` / `dark`，`{depth}` 为 `tc` / `16` / `8` / `16c` / `8c`。`mono` 没有主题和深度；`bgonly` 的线稿版只有 `light`；`mosaic` 和 `halfblock` 同时有 `light` / `dark`。旧名称 `256` 等价于 `8`。
 
 ## 效果总览
 
-下面两张总览图展示 30×16 真彩色（`tc`）下的主要 profile；完整 66 个文件的 256 / 16 / 8 色版本见各方法目录的 README。
+下面两张总览图展示 30×16 真彩色（`tc`）下的主要 profile；完整 82 个文件的 16-bit / 8-bit / ANSI 16 / 8 色版本见各方法目录的 README。
 
 **亮色终端（`tc`）**
 
@@ -126,15 +127,40 @@ cowthink -f "$PWD/cowfiles/30x16/mono/legacy-lineart/portrait-mono.cow" "黑白"
 
 ![颜色深度损失](previews/30x16/depth-loss.png)
 
+这里的深度后缀是**位深**，不是 ANSI 调色板的颜色数：
+
+| 后缀 | 含义 | 输出方式 |
+| --- | --- | --- |
+| `-tc` | 24-bit truecolor | `38;2` / `48;2`，每通道 8 位 |
+| `-16` | 16-bit RGB565（65536 色） | `38;2` / `48;2`，R/B 5 位、G 6 位 |
+| `-8` | 8-bit（256 色调色板） | `38;5` / `48;5`，取最接近的 xterm 颜色 |
+| `-16c` | ANSI 16 色（4-bit） | 30–37 / 90–97 |
+| `-8c` | ANSI 8 色（3-bit） | 仅 30–37 / 40–47 |
+
+`-8` 只使用 xterm 中索引 16–255 的 240 个固定颜色，避开会被终端主题改写的 0–15 号色，
+因此在定制主题（例如本项目测试机的 Ghostty Noctalia 主题）上也能得到预期的颜色。
+匹配采用 CIELAB 最近色，并额外轻微约束色度，避免低饱和的浅绿被拉成米白；每一步只选
+一个最接近的调色板颜色，**不做空间混色或抖动**。旧名称 `-256` 对应现在的 `-8`，
+选择器仍接受 `--fg 256` / `--bg 256` 作为别名。
+
+16-bit 档仍用 24-bit SGR 写出，只是颜色值被限制为 RGB565 的 32/64/32 级，因此它要求
+终端支持 truecolor 序列；它表达的是色深档，而不是“只支持 16-bit 的终端”这种独立能力档。
+真正只支持固定 ANSI 调色板的终端请用 `16c` / `8c`。
+
 相对同 profile 的 `tc` 版本，按 720×768 画布统计：
 
 | 深度 | 平均 ΔE76 | 最大 ΔE76 | 平均 SSIM |
 | --- | ---: | ---: | ---: |
-| 256 | 9.87 | 14.08 | 0.9845 |
-| 16 | 21.25 | 28.85 | 0.9469 |
-| 8 | 21.65 | 29.20 | 0.9391 |
+| 16-bit（RGB565） | 1.07 | 1.46 | 0.9998 |
+| 8-bit（256 色） | 7.50 | 11.04 | 0.9784 |
+| ANSI 16 色（4-bit） | 18.93 | 26.28 | 0.9543 |
+| ANSI 8 色（3-bit） | 21.13 | 28.57 | 0.9472 |
 
-`256` 能保留大部分鲜艳色，是推荐降级档；`16` / `8` 会明显失去色相和层次，仅用于确实只支持这些调色板的终端。
+`16-bit` 几乎与 `tc` 无法区分；`8-bit` 能从 256 色中选到相近色，头发、肤色、眼睛和领结的
+色相基本保留，是低颜色深度下的推荐档。`16c` / `8c` 受固定 ANSI 调色板限制（只有 16 / 8 个
+槽位，且每个终端主题可以重新定义），浅绿和肤色只能落入灰白/橄榄等有限色，属于老终端的
+兜底档。若需要在这些终端上保留更多颜色，只能使用支持 256 色或真彩色的模式，或自定义
+终端调色板后重新取色。
 
 ### 暗色终端：亮色内部 + 暗色页面
 
@@ -172,7 +198,7 @@ cowthink -f "$PWD/cowfiles/30x16/mono/legacy-lineart/portrait-mono.cow" "黑白"
 依赖 Python 3 + NumPy + Pillow + scikit-image + SciPy（见 [`requirements.txt`](requirements.txt)）；预览使用本机的等宽字体（生成脚本默认 MesloLGS，缺失时可替换 `LABEL_FONT`）。
 
 ```bash
-# 30x16 capability matrix：生成 66 个 cowfile 和每个文件的 PNG 预览
+# 30x16 capability matrix：生成 82 个 cowfile 和每个文件的 PNG 预览
 python tools/compact/generate_compact.py
 
 # 真实 cowsay + cowthink 与能力断言
@@ -201,12 +227,12 @@ python3 tools/build_readmes.py
 当前校验结果：
 
 ```text
-All 66 compact cowfiles pass cowsay + cowthink and the capability assertions.
+All 82 compact cowfiles pass cowsay + cowthink and the capability assertions.
 All 24 cowfiles pass cowsay and cowthink.
 ```
 
 - 经典线画（`light` / `dark` / `mono`）同样通过 `tools/classic/verify.py` 的真实 `cowsay` / `cowthink` 校验。
-- `verify_compact.py` 断言 mono 无 ESC、`fg` 无背景 SGR、`bgonly` 无前景 SGR，并检查 `tc` / `256` / `16` / `8` 各自使用的 SGR 形式与 ASCII profile 的字符集。
+- `verify_compact.py` 断言 mono 无 ESC、`fg` 无背景 SGR、`bgonly` 无前景 SGR，并检查 `tc` / `16` / `8` / `16c` / `8c` 各自使用的 SGR 形式与 ASCII profile 的字符集；其中 `8` 的索引必须在 16–255，`16` 的三个通道必须分别属于 RGB565 的 32/64/32 级。
 - `data/30x16/manifest.json` 记录每个文件的能力、字节数、`expected_art` 和对应预览；`data/30x16/metrics.md` / `metrics.json` 保存基准结果。
 - 生成器为所有深度生成单独预览；完整设计说明与指标表见 [`docs/30x16-report.md`](docs/30x16-report.md)。
 

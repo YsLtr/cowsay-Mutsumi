@@ -4,8 +4,8 @@
 
 | 路径 | 说明 |
 | --- | --- |
-| [`30x16/manifest.json`](30x16/manifest.json) | 66 个 30×16 兼容变体的元数据：`file`、`previews`、`profile`、`theme`、`depth`、`fg_mode`、`bg_mode`、`ansi`、`unicode`、`kind`、`cols`、`rows`、`bytes`、`nonblank_cells`、`expected_art`。 |
-| [`30x16/metrics.md`](30x16/metrics.md) / [`metrics.json`](30x16/metrics.json) | 30×16 profile 的 SSIM / 边缘 / ΔE 指标，以及 256 / 16 / 8 色相对 `tc` 的颜色深度损失。 |
+| [`30x16/manifest.json`](30x16/manifest.json) | 82 个 30×16 兼容变体的元数据：`file`、`previews`、`profile`、`theme`、`depth`、`depth_bits`、`depth_colors`、`fg_mode`、`bg_mode`、`ansi`、`unicode`、`kind`、`cols`、`rows`、`bytes`、`nonblank_cells`、`expected_art`。 |
+| [`30x16/metrics.md`](30x16/metrics.md) / [`metrics.json`](30x16/metrics.json) | 30×16 profile 的 SSIM / 边缘 / ΔE 指标，以及 16-bit / 8-bit / ANSI 16 色 / ANSI 8 色相对 `tc` 的颜色深度损失。 |
 | [`large/manifest.json`](large/manifest.json) | 24 个 59×30 / 79×40 历史变体的元数据（字段与 30×16 类似，另含 `mode`、`dark`、`preview`）。 |
 | [`large/metrics.md`](large/metrics.md) / [`metrics.json`](large/metrics.json) | 大尺寸方法调查的指标表，包含 30×16 / 59×30 / 79×40 的对照行。 |
 | [`classic/portrait.txt`](classic/portrait.txt) | 根目录经典版拟合出的字符画本体（16 行 × 30 列）。 |

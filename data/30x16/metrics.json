@@ -214,355 +214,472 @@
     {
       "profile": "ascii-fg",
       "theme": "light",
-      "depth": "256",
-      "ssim": 0.9969555124897039,
-      "de76": 0.8138393759727478
-    },
-    {
-      "profile": "ascii-fg",
-      "theme": "light",
       "depth": "16",
-      "ssim": 0.9949857689405687,
-      "de76": 1.4081989526748657
+      "ssim": 0.9999898468002113,
+      "de76": 0.05121571198105812
     },
     {
       "profile": "ascii-fg",
       "theme": "light",
       "depth": "8",
-      "ssim": 0.9946107862779304,
-      "de76": 1.4075111150741577
+      "ssim": 0.9964886193739473,
+      "de76": 0.7763529419898987
     },
     {
       "profile": "ascii-fg",
-      "theme": "dark",
-      "depth": "256",
-      "ssim": 0.9999022403106541,
-      "de76": 0.24502147734165192
+      "theme": "light",
+      "depth": "16c",
+      "ssim": 0.9936887020578936,
+      "de76": 1.4167813062667847
+    },
+    {
+      "profile": "ascii-fg",
+      "theme": "light",
+      "depth": "8c",
+      "ssim": 0.9934560908762547,
+      "de76": 1.4270942211151123
     },
     {
       "profile": "ascii-fg",
       "theme": "dark",
       "depth": "16",
-      "ssim": 0.9986067958990065,
-      "de76": 2.646336555480957
+      "ssim": 0.9999964216716739,
+      "de76": 0.0548865832388401
     },
     {
       "profile": "ascii-fg",
       "theme": "dark",
       "depth": "8",
+      "ssim": 0.9998549577038958,
+      "de76": 0.21261700987815857
+    },
+    {
+      "profile": "ascii-fg",
+      "theme": "dark",
+      "depth": "16c",
+      "ssim": 0.9939801909731011,
+      "de76": 1.7494734525680542
+    },
+    {
+      "profile": "ascii-fg",
+      "theme": "dark",
+      "depth": "8c",
       "ssim": 0.9986150490589258,
       "de76": 2.6451306343078613
     },
     {
       "profile": "braille-fg",
       "theme": "light",
-      "depth": "256",
-      "ssim": 0.9956938221337363,
-      "de76": 2.388143301010132
-    },
-    {
-      "profile": "braille-fg",
-      "theme": "light",
       "depth": "16",
-      "ssim": 0.9889072259428324,
-      "de76": 4.348634719848633
+      "ssim": 0.9999852843602733,
+      "de76": 0.15013213455677032
     },
     {
       "profile": "braille-fg",
       "theme": "light",
       "depth": "8",
-      "ssim": 0.9867534414259677,
-      "de76": 4.228537559509277
+      "ssim": 0.99508896283867,
+      "de76": 2.1444687843322754
     },
     {
       "profile": "braille-fg",
-      "theme": "dark",
-      "depth": "256",
-      "ssim": 0.999789648721915,
-      "de76": 0.7033485174179077
+      "theme": "light",
+      "depth": "16c",
+      "ssim": 0.9854798075899702,
+      "de76": 4.12475061416626
+    },
+    {
+      "profile": "braille-fg",
+      "theme": "light",
+      "depth": "8c",
+      "ssim": 0.9845846573760829,
+      "de76": 4.172573566436768
     },
     {
       "profile": "braille-fg",
       "theme": "dark",
       "depth": "16",
-      "ssim": 0.9965912307351565,
-      "de76": 7.204895496368408
+      "ssim": 0.9999905920393631,
+      "de76": 0.16807420551776886
     },
     {
       "profile": "braille-fg",
       "theme": "dark",
       "depth": "8",
+      "ssim": 0.9996715489186173,
+      "de76": 0.6705101728439331
+    },
+    {
+      "profile": "braille-fg",
+      "theme": "dark",
+      "depth": "16c",
+      "ssim": 0.9865892919357342,
+      "de76": 5.084383487701416
+    },
+    {
+      "profile": "braille-fg",
+      "theme": "dark",
+      "depth": "8c",
       "ssim": 0.9956135880882521,
       "de76": 7.256042003631592
     },
     {
       "profile": "ascii-bgonly",
       "theme": "light",
-      "depth": "256",
-      "ssim": 0.9935077541061507,
-      "de76": 12.132401466369629
-    },
-    {
-      "profile": "ascii-bgonly",
-      "theme": "light",
       "depth": "16",
-      "ssim": 0.9687433976977506,
-      "de76": 25.320798873901367
+      "ssim": 0.9996633144843778,
+      "de76": 1.4093317985534668
     },
     {
       "profile": "ascii-bgonly",
       "theme": "light",
       "depth": "8",
-      "ssim": 0.9633290571884128,
-      "de76": 26.499629974365234
+      "ssim": 0.9919121878541624,
+      "de76": 8.784177780151367
+    },
+    {
+      "profile": "ascii-bgonly",
+      "theme": "light",
+      "depth": "16c",
+      "ssim": 0.9719541234115031,
+      "de76": 23.22530746459961
+    },
+    {
+      "profile": "ascii-bgonly",
+      "theme": "light",
+      "depth": "8c",
+      "ssim": 0.9603666498320589,
+      "de76": 26.162948608398438
     },
     {
       "profile": "braille-bgonly",
       "theme": "light",
-      "depth": "256",
-      "ssim": 0.9981903479741074,
-      "de76": 11.27021312713623
-    },
-    {
-      "profile": "braille-bgonly",
-      "theme": "light",
       "depth": "16",
-      "ssim": 0.9809509998729672,
-      "de76": 23.640064239501953
+      "ssim": 0.9998913907381269,
+      "de76": 1.3204900026321411
     },
     {
       "profile": "braille-bgonly",
       "theme": "light",
       "depth": "8",
-      "ssim": 0.9725170652724671,
-      "de76": 24.810630798339844
+      "ssim": 0.9948889392653979,
+      "de76": 8.53447437286377
+    },
+    {
+      "profile": "braille-bgonly",
+      "theme": "light",
+      "depth": "16c",
+      "ssim": 0.982949636396245,
+      "de76": 21.627111434936523
+    },
+    {
+      "profile": "braille-bgonly",
+      "theme": "light",
+      "depth": "8c",
+      "ssim": 0.9663118304099618,
+      "de76": 24.462984085083008
     },
     {
       "profile": "mosaic-bgonly",
       "theme": "light",
-      "depth": "256",
-      "ssim": 0.9771711353688578,
-      "de76": 14.075401306152344
-    },
-    {
-      "profile": "mosaic-bgonly",
-      "theme": "light",
       "depth": "16",
-      "ssim": 0.8736171655600103,
-      "de76": 28.84813690185547
+      "ssim": 0.9996998654019704,
+      "de76": 1.4076273441314697
     },
     {
       "profile": "mosaic-bgonly",
       "theme": "light",
       "depth": "8",
-      "ssim": 0.8612711326852598,
-      "de76": 29.204435348510742
+      "ssim": 0.9750785440133346,
+      "de76": 11.03654670715332
+    },
+    {
+      "profile": "mosaic-bgonly",
+      "theme": "light",
+      "depth": "16c",
+      "ssim": 0.9311552742102505,
+      "de76": 26.281253814697266
+    },
+    {
+      "profile": "mosaic-bgonly",
+      "theme": "light",
+      "depth": "8c",
+      "ssim": 0.9201910511826319,
+      "de76": 28.571060180664062
     },
     {
       "profile": "mosaic-bgonly",
       "theme": "dark",
-      "depth": "256",
-      "ssim": 0.9707192568225128,
-      "de76": 14.075401306152344
-    },
-    {
-      "profile": "mosaic-bgonly",
-      "theme": "dark",
       "depth": "16",
-      "ssim": 0.8639546294919629,
-      "de76": 28.84813690185547
+      "ssim": 0.9996701334296894,
+      "de76": 1.4076273441314697
     },
     {
       "profile": "mosaic-bgonly",
       "theme": "dark",
       "depth": "8",
-      "ssim": 0.8515848850828387,
-      "de76": 29.204435348510742
+      "ssim": 0.9686282340969358,
+      "de76": 11.03654670715332
+    },
+    {
+      "profile": "mosaic-bgonly",
+      "theme": "dark",
+      "depth": "16c",
+      "ssim": 0.9224940287723437,
+      "de76": 26.281253814697266
+    },
+    {
+      "profile": "mosaic-bgonly",
+      "theme": "dark",
+      "depth": "8c",
+      "ssim": 0.9115229488481605,
+      "de76": 28.571060180664062
     },
     {
       "profile": "ascii-fgbg",
       "theme": "light",
-      "depth": "256",
-      "ssim": 0.9892668444822413,
-      "de76": 13.052656173706055
-    },
-    {
-      "profile": "ascii-fgbg",
-      "theme": "light",
       "depth": "16",
-      "ssim": 0.9634678712371232,
-      "de76": 26.399503707885742
+      "ssim": 0.9996497080711525,
+      "de76": 1.4553542137145996
     },
     {
       "profile": "ascii-fgbg",
       "theme": "light",
       "depth": "8",
-      "ssim": 0.9571645558096564,
-      "de76": 27.342805862426758
+      "ssim": 0.9875812457070334,
+      "de76": 9.522920608520508
+    },
+    {
+      "profile": "ascii-fgbg",
+      "theme": "light",
+      "depth": "16c",
+      "ssim": 0.9638695164650082,
+      "de76": 23.97567367553711
+    },
+    {
+      "profile": "ascii-fgbg",
+      "theme": "light",
+      "depth": "8c",
+      "ssim": 0.9513982795316928,
+      "de76": 26.862905502319336
     },
     {
       "profile": "ascii-fgbg",
       "theme": "dark",
-      "depth": "256",
-      "ssim": 0.9956599618398663,
-      "de76": 11.948585510253906
-    },
-    {
-      "profile": "ascii-fgbg",
-      "theme": "dark",
       "depth": "16",
-      "ssim": 0.9724108561815044,
-      "de76": 25.485618591308594
+      "ssim": 0.9997833546170016,
+      "de76": 1.3801814317703247
     },
     {
       "profile": "ascii-fgbg",
       "theme": "dark",
       "depth": "8",
-      "ssim": 0.9675118235074577,
-      "de76": 26.799083709716797
+      "ssim": 0.995975831209817,
+      "de76": 8.846569061279297
     },
     {
-      "profile": "braille-fgbg",
-      "theme": "light",
-      "depth": "256",
-      "ssim": 0.9628964207102588,
-      "de76": 13.866997718811035
+      "profile": "ascii-fgbg",
+      "theme": "dark",
+      "depth": "16c",
+      "ssim": 0.9788158679961251,
+      "de76": 22.671964645385742
+    },
+    {
+      "profile": "ascii-fgbg",
+      "theme": "dark",
+      "depth": "8c",
+      "ssim": 0.9695647558511538,
+      "de76": 26.4927978515625
     },
     {
       "profile": "braille-fgbg",
       "theme": "light",
       "depth": "16",
-      "ssim": 0.9276076441395485,
-      "de76": 27.72736930847168
+      "ssim": 0.9998456019085524,
+      "de76": 1.4399192333221436
     },
     {
       "profile": "braille-fgbg",
       "theme": "light",
       "depth": "8",
-      "ssim": 0.9202227763113522,
-      "de76": 28.752317428588867
+      "ssim": 0.9565252290306395,
+      "de76": 10.759257316589355
+    },
+    {
+      "profile": "braille-fgbg",
+      "theme": "light",
+      "depth": "16c",
+      "ssim": 0.9379020081803563,
+      "de76": 25.13376235961914
+    },
+    {
+      "profile": "braille-fgbg",
+      "theme": "light",
+      "depth": "8c",
+      "ssim": 0.9183910909770184,
+      "de76": 27.969280242919922
     },
     {
       "profile": "braille-fgbg",
       "theme": "dark",
-      "depth": "256",
-      "ssim": 0.9966183547989251,
-      "de76": 12.503366470336914
-    },
-    {
-      "profile": "braille-fgbg",
-      "theme": "dark",
       "depth": "16",
-      "ssim": 0.9721051818134887,
-      "de76": 27.144712448120117
+      "ssim": 0.9998937347418237,
+      "de76": 1.3820899724960327
     },
     {
       "profile": "braille-fgbg",
       "theme": "dark",
       "depth": "8",
-      "ssim": 0.9668592092427835,
-      "de76": 28.38737678527832
+      "ssim": 0.9949817335949314,
+      "de76": 9.354397773742676
     },
     {
-      "profile": "brailleopt-fgbg",
-      "theme": "light",
-      "depth": "256",
-      "ssim": 0.9630128628833539,
-      "de76": 12.59374713897705
+      "profile": "braille-fgbg",
+      "theme": "dark",
+      "depth": "16c",
+      "ssim": 0.976344597094041,
+      "de76": 23.446430206298828
+    },
+    {
+      "profile": "braille-fgbg",
+      "theme": "dark",
+      "depth": "8c",
+      "ssim": 0.9634556394142473,
+      "de76": 27.97596549987793
     },
     {
       "profile": "brailleopt-fgbg",
       "theme": "light",
       "depth": "16",
-      "ssim": 0.9116633648304184,
-      "de76": 26.465450286865234
+      "ssim": 0.9994087625600222,
+      "de76": 1.3669657707214355
     },
     {
       "profile": "brailleopt-fgbg",
       "theme": "light",
       "depth": "8",
-      "ssim": 0.9044708257346209,
-      "de76": 26.66725730895996
+      "ssim": 0.9477266989078812,
+      "de76": 9.527311325073242
     },
     {
       "profile": "brailleopt-fgbg",
-      "theme": "dark",
-      "depth": "256",
-      "ssim": 0.9500226662899975,
-      "de76": 13.897263526916504
+      "theme": "light",
+      "depth": "16c",
+      "ssim": 0.9161711310421872,
+      "de76": 23.918943405151367
+    },
+    {
+      "profile": "brailleopt-fgbg",
+      "theme": "light",
+      "depth": "8c",
+      "ssim": 0.9087181643129499,
+      "de76": 26.00802230834961
     },
     {
       "profile": "brailleopt-fgbg",
       "theme": "dark",
       "depth": "16",
-      "ssim": 0.8851691571285001,
-      "de76": 28.560222625732422
+      "ssim": 0.9994806276247926,
+      "de76": 1.352433443069458
     },
     {
       "profile": "brailleopt-fgbg",
       "theme": "dark",
       "depth": "8",
-      "ssim": 0.8886136583033757,
-      "de76": 28.326583862304688
+      "ssim": 0.9328124209522035,
+      "de76": 10.61715030670166
     },
     {
-      "profile": "halfblock-fgbg",
-      "theme": "light",
-      "depth": "256",
-      "ssim": 0.9818282550388993,
-      "de76": 12.208483695983887
+      "profile": "brailleopt-fgbg",
+      "theme": "dark",
+      "depth": "16c",
+      "ssim": 0.8853955402355087,
+      "de76": 25.244205474853516
+    },
+    {
+      "profile": "brailleopt-fgbg",
+      "theme": "dark",
+      "depth": "8c",
+      "ssim": 0.8991884319634316,
+      "de76": 27.02898406982422
     },
     {
       "profile": "halfblock-fgbg",
       "theme": "light",
       "depth": "16",
-      "ssim": 0.9273563046339834,
-      "de76": 27.976078033447266
+      "ssim": 0.9995647292509602,
+      "de76": 1.4069669246673584
     },
     {
       "profile": "halfblock-fgbg",
       "theme": "light",
       "depth": "8",
-      "ssim": 0.8994128128813088,
-      "de76": 27.415884017944336
+      "ssim": 0.9593548914144153,
+      "de76": 9.06922721862793
     },
     {
       "profile": "halfblock-fgbg",
-      "theme": "dark",
-      "depth": "256",
-      "ssim": 0.9804505224442758,
-      "de76": 12.208483695983887
+      "theme": "light",
+      "depth": "16c",
+      "ssim": 0.9232124471715966,
+      "de76": 24.369918823242188
+    },
+    {
+      "profile": "halfblock-fgbg",
+      "theme": "light",
+      "depth": "8c",
+      "ssim": 0.9090137338350152,
+      "de76": 26.21169090270996
     },
     {
       "profile": "halfblock-fgbg",
       "theme": "dark",
       "depth": "16",
-      "ssim": 0.9243676348860123,
-      "de76": 27.976078033447266
+      "ssim": 0.9995554492830783,
+      "de76": 1.4069669246673584
     },
     {
       "profile": "halfblock-fgbg",
       "theme": "dark",
       "depth": "8",
-      "ssim": 0.8962863498257714,
-      "de76": 27.415884017944336
+      "ssim": 0.9578194582518067,
+      "de76": 9.06922721862793
+    },
+    {
+      "profile": "halfblock-fgbg",
+      "theme": "dark",
+      "depth": "16c",
+      "ssim": 0.9195129581344631,
+      "de76": 24.369918823242188
+    },
+    {
+      "profile": "halfblock-fgbg",
+      "theme": "dark",
+      "depth": "8c",
+      "ssim": 0.9052912563188913,
+      "de76": 26.21169090270996
     }
   ],
   "depth_summary": {
-    "256": {
-      "mean_de76": 9.873959613032639,
-      "max_de76": 14.075401306152344,
-      "mean_ssim": 0.984480350400966
-    },
     "16": {
-      "mean_de76": 21.25001472979784,
-      "max_de76": 28.84813690185547,
-      "mean_ssim": 0.9469065768119271
+      "mean_de76": 1.072516439948231,
+      "max_de76": 1.4553542137145996,
+      "mean_ssim": 0.9997543010614418
     },
     "8": {
-      "mean_de76": 21.647721610963345,
-      "max_de76": 29.204435348510742,
-      "mean_ssim": 0.9390523135435238
+      "mean_de76": 7.49760970659554,
+      "max_de76": 11.03654670715332,
+      "mean_ssim": 0.9783993439458556
+    },
+    "16c": {
+      "mean_de76": 18.932570800185204,
+      "max_de76": 26.281253814697266,
+      "mean_ssim": 0.9543446951041454
+    },
+    "8c": {
+      "mean_de76": 21.126889422535896,
+      "max_de76": 28.571060180664062,
+      "mean_ssim": 0.9472302011172956
     }
   }
 }

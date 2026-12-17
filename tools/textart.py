@@ -20,6 +20,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
+from functools import lru_cache
 import re
 
 import numpy as np
@@ -705,8 +706,79 @@ def _xterm256_palette() -> np.ndarray:
 
 
 XTERM256_RGB = _xterm256_palette()
-PALETTES = {'8': ANSI8_RGB, '16': ANSI16_RGB, '256': XTERM256_RGB}
-COLOR_MODES = ('none', '8', '16', '256', 'tc')
+# The lower 16 xterm entries are the terminal's theme-dependent ANSI palette.
+# An 8-bit (256-colour) variant should look the same on every terminal, so it
+# quantises against the 240 deterministic entries 16..255 only.  This is the
+# "240-colour mode" recommended by chafa for the same reason.
+XTERM240_RGB = XTERM256_RGB[16:]
+XTERM_INDEX_BASE = 16
+
+# Depth suffixes in this project mean bit depths, not ANSI palette sizes:
+#   16 = 16-bit RGB565, 8 = 8-bit (xterm 256-colour palette),
+#   16c = 4-bit ANSI 16-colour palette, 8c = 3-bit ANSI 8-colour palette.
+PALETTES = {
+    '8': XTERM240_RGB,
+    '16c': ANSI16_RGB,
+    '8c': ANSI8_RGB,
+}
+# CIELAB coordinates of each palette, used for perceptual nearest-colour
+# matching.  RGB Euclidean distance collapses pastel greens to grey; Lab
+# distance keeps hue/chroma differences better.
+PALETTE_LAB = {
+    name: color.rgb2lab(palette.astype(np.float64) / 255.0)
+    for name, palette in PALETTES.items()
+}
+COLOR_MODES = ('none', '8c', '16c', '8', '16', 'tc')
+
+
+def rgb_to_lab(rgb_col) -> np.ndarray:
+    """sRGB tuple -> CIELAB (D65) 3-vector."""
+    rgb = np.asarray(rgb_col, dtype=np.float64).reshape(1, 1, 3) / 255.0
+    return color.rgb2lab(rgb).reshape(3)
+
+
+def _quantize_channel(value, levels: int) -> int:
+    """Round one 8-bit channel to ``levels`` evenly spaced values."""
+    value = max(0, min(255, int(value)))
+    return int(round(round(value * (levels - 1) / 255.0) * 255.0 / (levels - 1)))
+
+
+def quantize_rgb565(rgb_col):
+    """Quantise RGB to 16-bit RGB565 and return the 8-bit RGB values.
+
+    The terminal still receives 24-bit SGR values (there is no 16-bit SGR
+    sequence); the values are simply restricted to 32/64/32 levels so the
+    rendered colour depth is exactly 16 bit.
+    """
+    if rgb_col is None:
+        return None
+    r, g, b = (int(v) for v in rgb_col)
+    return (_quantize_channel(r, 32), _quantize_channel(g, 64),
+            _quantize_channel(b, 32))
+
+
+def palette_distances(rgb_col, mode: str, chroma_weight: float = 0.0):
+    """Perceptual distances to every palette entry.
+
+    The base metric is CIELAB ΔE76.  For the 8-bit xterm cube, a small
+    extra term on the chroma difference stops pastel greens from collapsing
+    to a lighter cream/grey entry; the actual weighted mismatch is tiny
+    (see docs/30x16-report.md), while hue and colourfulness survive better.
+    Set ``chroma_weight=0`` for a plain ΔE76 nearest-colour mapping.
+    """
+    lab = rgb_to_lab(rgb_col)
+    palette_lab = PALETTE_LAB[mode]
+    distance = np.sqrt(((palette_lab - lab) ** 2).sum(axis=1))
+    if chroma_weight:
+        target_chroma = float(np.hypot(lab[1], lab[2]))
+        palette_chroma = np.hypot(palette_lab[:, 1], palette_lab[:, 2])
+        distance = distance + chroma_weight * np.abs(palette_chroma - target_chroma)
+    return distance
+
+
+@lru_cache(maxsize=16384)
+def _nearest_palette_index(rgb_tuple, mode: str) -> int:
+    return int(np.argmin(palette_distances(rgb_tuple, mode)))
 
 
 def escape_art_char(ch: str) -> str:
@@ -717,8 +789,10 @@ def escape_art_char(ch: str) -> str:
 def quantize_color(rgb_col, mode: str):
     """Return a colour representation for a colour-capability mode.
 
-    ``tc`` keeps the RGB tuple, ``256``/``16``/``8`` return a palette index,
-    and ``none`` returns None (use the terminal default).
+    ``tc`` keeps the RGB tuple; ``16`` returns the RGB565-quantised tuple;
+    ``8``/``16c``/``8c`` return a palette index; ``none`` returns None (use
+    the terminal default).  Palette matching is nearest in CIELAB, never a
+    spatial dither.
     """
     if mode not in COLOR_MODES:
         raise ValueError(f'unknown colour mode: {mode}')
@@ -726,41 +800,45 @@ def quantize_color(rgb_col, mode: str):
         return None
     if mode == 'tc':
         return tuple(int(v) for v in rgb_col)
-    palette = PALETTES[mode]
-    d = ((palette - np.asarray(rgb_col, dtype=np.float32)) ** 2).sum(axis=1)
-    return int(np.argmin(d))
+    if mode == '16':
+        return quantize_rgb565(rgb_col)
+    rgb_tuple = tuple(int(v) for v in rgb_col)
+    return _nearest_palette_index(rgb_tuple, mode)
 
 
 def palette_rgb(value, mode: str):
     """Convert a quantised value back to RGB (for previews/metrics)."""
     if value is None or mode == 'none':
         return None
-    if mode == 'tc':
+    if mode in ('tc', '16'):
         return tuple(int(v) for v in value)
+    if mode == '8':
+        return tuple(int(v) for v in
+                     XTERM256_RGB[XTERM_INDEX_BASE + int(value)])
     return tuple(int(v) for v in PALETTES[mode][int(value)])
 
 
 def sgr_fg(value, mode: str) -> str:
-    if mode == 'tc':
+    if mode in ('tc', '16'):
         return '\\e[38;2;%d;%d;%dm' % value
-    if mode == '256':
-        return '\\e[38;5;%dm' % value
-    if mode in ('16', '8'):
+    if mode == '8':
+        return '\\e[38;5;%dm' % (XTERM_INDEX_BASE + int(value))
+    if mode in ('16c', '8c'):
         i = int(value)
-        if mode == '16' and i >= 8:
+        if mode == '16c' and i >= 8:
             return '\\e[%dm' % (90 + i - 8)
         return '\\e[%dm' % (30 + i)
     raise ValueError(mode)
 
 
 def sgr_bg(value, mode: str) -> str:
-    if mode == 'tc':
+    if mode in ('tc', '16'):
         return '\\e[48;2;%d;%d;%dm' % value
-    if mode == '256':
-        return '\\e[48;5;%dm' % value
-    if mode in ('16', '8'):
+    if mode == '8':
+        return '\\e[48;5;%dm' % (XTERM_INDEX_BASE + int(value))
+    if mode in ('16c', '8c'):
         i = int(value)
-        if mode == '16' and i >= 8:
+        if mode == '16c' and i >= 8:
             return '\\e[%dm' % (100 + i - 8)
         return '\\e[%dm' % (40 + i)
     raise ValueError(mode)

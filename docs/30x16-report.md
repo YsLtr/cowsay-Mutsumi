@@ -2,7 +2,7 @@
 
 本报告只研究 **30×16**（30 列 × 16 行）的小范围版本，并提供按终端能力分层的 cowfile。上一轮 59×30 / 79×40 实验保留在 [`large-sizes-report.md`](large-sizes-report.md)，不是当前推荐。
 
-当前 66 个 30×16 cowfile 按主题和转换方法分类位于 `cowfiles/30x16/`，已通过真实 `cowsay` / `cowthink` 和能力断言校验。完整元数据见 [`data/30x16/manifest.json`](../data/30x16/manifest.json)，指标见 [`data/30x16/metrics.md`](../data/30x16/metrics.md) / [`metrics.json`](../data/30x16/metrics.json)。每个转换方法目录下的 README 按主题和颜色深度展示对应的 PNG 预览。
+当前 82 个 30×16 cowfile 按主题和转换方法分类位于 `cowfiles/30x16/`，已通过真实 `cowsay` / `cowthink` 和能力断言校验。完整元数据见 [`data/30x16/manifest.json`](../data/30x16/manifest.json)，指标见 [`data/30x16/metrics.md`](../data/30x16/metrics.md) / [`metrics.json`](../data/30x16/metrics.json)。每个转换方法目录下的 README 按主题和颜色深度展示对应的 PNG 预览。
 
 ## 1. 当前设计要点
 
@@ -13,7 +13,7 @@
   - Braille 最优版 / 半块 / mosaic 直接在“亮色内部 + 深色页面”的 target 上重新取色，不是把亮色版直接叠加。
 - **背景色块不使用暗色**：之前尝试过把深色填充压到 L*≈32–45，用户指出应当使用亮色，现已改为亮色填充。暗色只来自终端页面和透明 cutout。
 - **无前景色（bgonly）**：亮色终端使用亮色背景块 + 默认深色文字（线稿）；暗色终端上“亮色背景块 + 默认浅色文字”无法同时保证可读，因此暗色 no-fg 的需求由 **`mosaic-bgonly-*-dark`**（纯亮背景色块、不画字符）承担，`bgonly` 本身只生成 light 版本。
-- **颜色深度**：`tc`（24-bit）、`256`、`16`、`8`。256/16/8 是对调色板的近似，尤其 16/8 对鲜艳色仍有明显损失；优先使用 `tc`。
+- **颜色深度**：后缀表示**位深**，不是 ANSI 调色板的颜色数。`tc`（24-bit）、`16`（16-bit RGB565）、`8`（8-bit，256 色）；固定 ANSI 调色板兜底档显式命名为 `16c`（4-bit，16 色）和 `8c`（3-bit，8 色）。所有档位都只取最接近的颜色，不做空间混色或抖动。旧的 `256` 等价于 `8`。
 - **当前矩阵只生成 30×16**：59×30 / 79×40 的旧实验仍保留在 `cowfiles/` 下作为对照，不属于本次矩阵；本报告只讨论 30×16。
 
 ## 2. 能力矩阵
@@ -28,7 +28,7 @@
 | 不支持文字颜色（暗色终端） | `mutsumi-mosaic-bgonly-dark-{depth}.cow` | 亮色背景块、无字符（无前景色需求）；默认浅色文字不再参与 |
 | 没有颜色 / 不支持 ANSI | `mutsumi-ascii-mono.cow` / `mutsumi-braille-mono.cow` | 无 ESC；mono 无主题 |
 | 不支持 Unicode | 用 `ascii-*` | 全部 7-bit ASCII |
-| 不支持 24-bit 真彩色 | 把 `-tc` 换成 `-256` / `-16` / `-8` | 颜色近似；16/8 明显降级 |
+| 不支持 24-bit 真彩色 | 把 `-tc` 换成 `-16` / `-8`（位深）或 `-16c` / `-8c`（ANSI 调色板） | 16-bit 近乎无损；8-bit（256 色）取最接近色；16c / 8c 是固定 16 / 8 色兜底档 |
 | 亮/暗主题 | 带 `-light` / `-dark` 的文件 | mono 没有主题；`fg`/`fgbg`/`brailleopt`/`mosaic`/`halfblock` 都有 light/dark；`bgonly` 只有 light |
 
 选择器：
@@ -37,10 +37,10 @@
 python tools/compact/choose.py --unicode --theme dark --fg tc --bg tc
 # → cowfiles/30x16/dark/brailleopt-fgbg/mutsumi-brailleopt-fgbg-dark-tc.cow
 
-python tools/compact/choose.py --unicode --fg 256 --bg none
-# 前景色 only，256 色
+python tools/compact/choose.py --unicode --fg 8 --bg none
+# 前景色 only，8-bit（256 色）
 
-python tools/compact/choose.py --fg none --bg 256 --no-default-fg
+python tools/compact/choose.py --fg none --bg 8 --no-default-fg
 # 亮背景无文字；暗色终端会自动走 mosaic
 
 python tools/compact/choose.py --fg none --bg none --ascii
@@ -89,6 +89,24 @@ L* 不变，a/b × 3.5，再转回 sRGB 并 clamp
 - 暗色 `mosaic` / `halfblock` 不绘制依赖默认文字颜色的 glyph，因此不存在“默认文字 vs 亮背景块”的冲突。
 - 亮度对比和鲜艳度是两回事：鲜艳度只增加色度，不改变 L*，所以不会破坏上述亮度对比（实际取色后再做对比度约束）。
 
+### 3.4 颜色深度与最近色匹配
+
+后缀的语义：
+
+| 后缀 | 位深 | 颜色表示 | SGR |
+| --- | ---: | --- | --- |
+| `tc` | 24 | truecolor，16,777,216 色 | `38;2` / `48;2` |
+| `16` | 16 | RGB565，65,536 色 | `38;2` / `48;2`，R/B 32 级、G 64 级 |
+| `8` | 8 | 256 色调色板 | `38;5` / `48;5` |
+| `16c` | 4 | ANSI 16 色调色板 | 30–37 / 90–97 |
+| `8c` | 3 | ANSI 8 色调色板 | 仅在 30–37 / 40–47 |
+
+- **不做空间混色**：低像素下抖动/棋盘混色会制造高频噪点，且不增加实际颜色数；每个字符单元只取一个最接近的颜色。
+- **8-bit 避开 0–15 号色**：xterm 调色板的 0–15 号是终端主题可重定义的颜色（本项目测试机的 Ghostty Noctalia 主题就把它们换成了另一套色）。`-8` 只使用固定的 16–255 号（240 色），因此在定制主题上结果一致。
+- **8-bit 匹配**：先按 CIELAB ΔE76 找最近色，再加 `0.5 × |ΔC|` 的色度保持项。对浅绿头发，这个很小的约束把选色从米白 (255,255,215) 改成薄荷绿 (215,255,215)，ΔE 仅从 10.98 增加到约 11.4，但色相被保留。
+- **16c / 8c 匹配**：用纯 CIELAB ΔE76 最近色，尽量保留线条的色相；固定调色板只有 16 / 8 个槽位，浅绿和肤色仍会落入灰白/橄榄，这是调色板本身的限制，不是取整误差。
+- **16-bit**：直接量化到 RGB565，不做调色板搜索。虽然用 24-bit SGR 写出（终端没有独立的 16-bit SGR），颜色值只占 16 位精度。
+
 ## 4. 指标
 
 ### 4.1 亮色终端、真彩色（30×16）
@@ -122,31 +140,35 @@ L* 不变，a/b × 3.5，再转回 sRGB 并 clamp
 
 ### 4.2 颜色深度损失（相对同 profile 的 tc 版本）
 
-同一个 profile、同一个主题，把 256/16/8 与 tc 比较，按 720×768 画布统计。
+同一个 profile、同一个主题，把 16-bit / 8-bit / ANSI 16 色 / ANSI 8 色与 tc 比较，按 720×768 画布统计。
 
 | 深度 | 平均 ΔE76 | 最大 ΔE76 | 平均 SSIM |
 | --- | ---: | ---: | ---: |
-| 256 | 9.87 | 14.08 | 0.9845 |
-| 16 | 21.25 | 28.85 | 0.9469 |
-| 8 | 21.65 | 29.20 | 0.9391 |
+| 16-bit（RGB565） | 1.07 | 1.46 | 0.9998 |
+| 8-bit（256 色） | 7.50 | 11.04 | 0.9784 |
+| ANSI 16 色（4-bit） | 18.93 | 26.28 | 0.9543 |
+| ANSI 8 色（3-bit） | 21.13 | 28.57 | 0.9472 |
 
 代表 profile：
 
-| profile / theme | 256 | 16 | 8 |
-| --- | ---: | ---: | ---: |
-| brailleopt-fgbg / light | 12.59 | 26.47 | 26.67 |
-| brailleopt-fgbg / dark | 13.90 | 28.56 | 28.33 |
-| halfblock-fgbg / light | 12.21 | 27.98 | 27.42 |
-| halfblock-fgbg / dark | 12.21 | 27.98 | 27.42 |
-| braille-fg / light | 2.39 | 4.35 | 4.23 |
-| braille-fg / dark | 0.70 | 7.20 | 7.26 |
-| ascii-bgonly / light | 12.13 | 25.32 | 26.50 |
+| profile / theme | 16-bit | 8-bit | ANSI 16 色 | ANSI 8 色 |
+| --- | ---: | ---: | ---: | ---: |
+| brailleopt-fgbg / light | 1.37 | 9.53 | 23.92 | 26.01 |
+| brailleopt-fgbg / dark | 1.35 | 10.62 | 25.24 | 27.03 |
+| halfblock-fgbg / light | 1.41 | 9.07 | 24.37 | 26.21 |
+| halfblock-fgbg / dark | 1.41 | 9.07 | 24.37 | 26.21 |
+| braille-fg / light | 0.15 | 2.14 | 4.12 | 4.17 |
+| braille-fg / dark | 0.17 | 0.67 | 5.08 | 7.26 |
+| ascii-bgonly / light | 1.41 | 8.78 | 23.23 | 26.16 |
 
 ![颜色深度损失](../previews/30x16/depth-loss.png)
 
-`256` 能大致保留鲜艳色，但 `16/8` 会明显降级；只支持 16/8 色的终端建议优先测试 256 或接受粗色块效果。
+`16-bit` 的误差已接近量化下限；`8-bit` 的 ΔE 从旧 RGB 最近色的 9.87 降到 7.50，浅绿头发
+不再被拉成米白，同时保持无抖动、单色单格的输出。`16c` / `8c` 的误差主要来自固定 ANSI
+调色板缺少粉彩色：这一档只能保留线条色相，填充色仍会趋近灰白或橄榄。需要更好颜色时
+应使用 `8-bit` 以上，或为终端自定义 16 色调色板后重新取色。
 
-各转换方法目录的 README 给出了全部 66 个文件在各自支持的明暗主题与颜色深度下的单独预览；这里只列出代表 profile 的对照。
+各转换方法目录的 README 给出了全部 82 个文件在各自支持的明暗主题与颜色深度下的单独预览；这里只列出代表 profile 的对照。
 
 ### 4.3 无前景色场景
 
@@ -160,18 +182,18 @@ L* 不变，a/b × 3.5，再转回 sRGB 并 clamp
 
 ## 5. 文件与使用
 
-66 个文件（30×16）按 `cowfiles/30x16/<theme>/<profile>/` 分类：
+82 个文件（30×16）按 `cowfiles/30x16/<theme>/<profile>/` 分类：
 
 - `mutsumi-ascii-mono.cow`
 - `mutsumi-braille-mono.cow`
-- `mutsumi-{ascii,braille}-fg-{light,dark}-{tc,256,16,8}.cow`（16 个）
-- `mutsumi-{ascii,braille}-bgonly-light-{tc,256,16,8}.cow`（8 个，仅 light）
-- `mutsumi-mosaic-bgonly-{light,dark}-{tc,256,16,8}.cow`（8 个）
-- `mutsumi-{ascii,braille}-fgbg-{light,dark}-{tc,256,16,8}.cow`（16 个）
-- `mutsumi-brailleopt-fgbg-{light,dark}-{tc,256,16,8}.cow`（8 个）
-- `mutsumi-halfblock-fgbg-{light,dark}-{tc,256,16,8}.cow`（8 个）
+- `mutsumi-{ascii,braille}-fg-{light,dark}-{tc,16,8,16c,8c}.cow`（20 个）
+- `mutsumi-{ascii,braille}-bgonly-light-{tc,16,8,16c,8c}.cow`（10 个，仅 light）
+- `mutsumi-mosaic-bgonly-{light,dark}-{tc,16,8,16c,8c}.cow`（10 个）
+- `mutsumi-{ascii,braille}-fgbg-{light,dark}-{tc,16,8,16c,8c}.cow`（20 个）
+- `mutsumi-brailleopt-fgbg-{light,dark}-{tc,16,8,16c,8c}.cow`（10 个）
+- `mutsumi-halfblock-fgbg-{light,dark}-{tc,16,8,16c,8c}.cow`（10 个）
 
-合计：2（mono）+ 16（fg）+ 8（bgonly）+ 8（mosaic）+ 16（ascii/braille fgbg）+ 8（brailleopt）+ 8（halfblock）= 66 个。
+合计：2（mono）+ 20（fg）+ 10（bgonly）+ 10（mosaic）+ 20（ascii/braille fgbg）+ 10（brailleopt）+ 10（halfblock）= 82 个。
 
 ```bash
 cowsay -f "$PWD/cowfiles/30x16/dark/brailleopt-fgbg/mutsumi-brailleopt-fgbg-dark-tc.cow" "Hello"
@@ -185,13 +207,13 @@ cowthink -f "$PWD/cowfiles/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-l
 ```bash
 python tools/compact/verify_compact.py
 python tools/compact/benchmark_compact.py
-python tools/compact/generate_compact.py --depths tc,256,16
+python tools/compact/generate_compact.py --depths tc,16,8
 ```
 
 当前校验结果：
 
 ```text
-All 66 compact cowfiles pass cowsay + cowthink and the capability assertions.
+All 82 compact cowfiles pass cowsay + cowthink and the capability assertions.
 ```
 
 `verify_compact.py` 除几何外还检查：
@@ -199,16 +221,19 @@ All 66 compact cowfiles pass cowsay + cowthink and the capability assertions.
 - mono 文件无 ESC；
 - `fg` 文件不出现 background SGR；
 - `bgonly` 文件不出现 foreground SGR；
-- `tc` 使用 `38;2`/`48;2`；`256` 使用 `38;5`/`48;5`；`16` 使用标准 30-97；`8` 只使用 30-37/40-47；
+- `tc` 与 `16` 使用 `38;2`/`48;2`（`16` 的 R/B 只能落在 5-bit 的 32 级、G 只能落在 6-bit 的 64 级）；
+  `8` 使用 `38;5`/`48;5` 且索引限制在 16–255；`16c` 使用标准 30-97；`8c` 只使用 30-37/40-47；
 - ASCII profile 的字符画全部是 ASCII。
 
 ## 7. 局限
 
 - **鲜艳度是主动的艺术增强**：`VIVID_FACTOR=3.5` 会拉高相对源图的 ΔE；要更接近源图粉彩色，把 `VIVID_FACTOR` 调回 1.0 后重新生成。
 - **暗色无前景色线稿不可得**：亮背景块 + 默认浅色文字在暗色终端上无法同时保证对比度；本矩阵用 `mosaic-bgonly-dark` 作为无前景色的暗色版本，牺牲线稿保留亮色块。
-- **16/8 色**：调色板限制明显；要鲜艳和细节请用 `tc`/`256`。
+- **ANSI 16 / 8 色**：固定调色板只有 16 / 8 个槽位，且 0–15 号可被终端主题重定义；颜色保真度受限，属于老终端兜底档。要鲜艳和细节请用 8-bit（256 色）或 16-bit / tc。
+- **8-bit 调色板的粉彩限制**：xterm 256 色是 6×6×6 立方 + 灰度，缺少连续的粉彩绿；`-8` 用 CIELAB 最近色加少量色度保持项，能保住头发/肤色的色相，但不可能逐格等于真彩色。
+- **16-bit 仍要求 truecolor SGR**：终端没有独立的 16-bit 颜色能力档；`-16` 只是把 24-bit SGR 的数值量化到 RGB565。
 - **Unicode 支持**：Braille/半块需要字库覆盖；Ghostty 内部 sprite 已验证，无 Unicode 时用 `ascii-*`。
-- **混合颜色深度**：矩阵中 fg/bg 使用同一深度；例如前景 24-bit、背景仅 256 色的组合未生成。
+- **混合颜色深度**：矩阵中 fg/bg 使用同一深度；例如前景 24-bit、背景仅 8-bit 的组合未生成。
 - **仅 30×16**：保留原裁剪，因此仍有约 4.5% 的横向比例压缩；59×30 / 79×40 的旧实验见 [`large-sizes-report.md`](large-sizes-report.md)，不属于本次范围。
 - **单色**：`ascii-mono` 指标更好，`braille-mono` 点阵更细；两者都不含 ANSI 颜色。
 
@@ -216,20 +241,20 @@ All 66 compact cowfiles pass cowsay + cowthink and the capability assertions.
 
 ```text
 cowsay-Mutsumi/
-├── cowfiles/30x16/<theme>/<profile>/*.cow   # 66 个 30x16 cowfile
+├── cowfiles/30x16/<theme>/<profile>/*.cow   # 82 个 30x16 cowfile
 ├── cowfiles/30x16/<theme>/legacy-lineart/   # 根目录经典线画（3 个）
 ├── previews/30x16/                          # 每个 cowfile 的预览 + 总览图
 ├── data/30x16/manifest.json                 # 元数据 + expected_art
 ├── data/30x16/metrics.md / metrics.json     # 指标
 ├── tools/compact/compactlib.py              # 30x16 profile、鲜艳度、亮色背景/暗色描边适配
 ├── tools/compact/choose.py                  # 按能力参数选文件
-├── tools/compact/generate_compact.py        # 生成 66 个 cow + 预览
+├── tools/compact/generate_compact.py        # 生成 82 个 cow + 预览
 ├── tools/compact/verify_compact.py          # cowsay/cowthink + 能力断言
 ├── tools/compact/benchmark_compact.py       # 指标 / 颜色深度损失
 └── docs/30x16-report.md                     # 本文件
 ```
 
-生成矩阵（`{theme}` = `light` / `dark`，`{depth}` = `tc` / `256` / `16` / `8`；文件位于 `cowfiles/30x16/{theme}/{profile}/`）：
+生成矩阵（`{theme}` = `light` / `dark`，`{depth}` = `tc` / `16` / `8` / `16c` / `8c`；文件位于 `cowfiles/30x16/{theme}/{profile}/`）：
 
 | 形状 | 文件模式 |
 | --- | --- |

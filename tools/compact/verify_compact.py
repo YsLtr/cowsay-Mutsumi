@@ -3,8 +3,9 @@
 Besides geometry, this verifies the capability promises in manifest.json:
   * mono files contain no ESC bytes at all;
   * fg-only files contain no background SGR, and bg-only files no foreground SGR;
-  * tc files use 38;2/48;2, 256 files use 38;5/48;5, 16 files use 30-97,
-    8 files use only 30-37/40-47;
+  * tc and 16-bit files use 38;2/48;2; 8-bit files use 38;5/48;5 with
+    deterministic xterm indices 16-255; ANSI 16-colour files use 30-97; ANSI
+    8-colour files use only 30-37/40-47;
   * ASCII-only profiles contain no non-ASCII art characters.
 """
 from __future__ import annotations
@@ -31,9 +32,72 @@ BG_PATTERNS = [
     re.compile(r'\x1b\[10[0-7]m'),
 ]
 
+# RGB565 channel values emitted in 16-bit SGR codes.
+RGB565_5BIT = frozenset(int(round(i * 255 / 31)) for i in range(32))
+RGB565_6BIT = frozenset(int(round(i * 255 / 63)) for i in range(64))
+
 
 def any_match(patterns, text):
     return any(p.search(text) for p in patterns)
+
+
+def check_channel(text, mode, channel):
+    """Check the SGR promises for one colour channel."""
+    errors = []
+    if channel == 'fg':
+        prefix = '38'
+        basic = FG_PATTERNS[2]
+        basic_or_bright = [FG_PATTERNS[2], FG_PATTERNS[3]]
+        bright = FG_PATTERNS[3]
+        all_patterns = FG_PATTERNS
+    else:
+        prefix = '48'
+        basic = BG_PATTERNS[2]
+        basic_or_bright = [BG_PATTERNS[2], BG_PATTERNS[3]]
+        bright = BG_PATTERNS[3]
+        all_patterns = BG_PATTERNS
+    if mode == 'none':
+        if any_match(all_patterns, text):
+            errors.append(f'{channel}_mode=none but {channel} SGR present')
+        return errors
+    if mode in ('tc', '16'):
+        if f'{prefix};2;' not in text:
+            errors.append(f'{channel} {mode} missing {prefix};2')
+        if f'{prefix};5;' in text:
+            errors.append(f'{channel} {mode} contains 256-colour SGR')
+        if mode == '16':
+            pat = re.compile(rf'\x1b\[{prefix};2;(\d+);(\d+);(\d+)m')
+            for r, g, b in pat.findall(text):
+                if (int(r) not in RGB565_5BIT or int(g) not in RGB565_6BIT
+                        or int(b) not in RGB565_5BIT):
+                    errors.append(f'{channel} 16-bit code not RGB565: '
+                                  f'{r};{g};{b}')
+                    break
+    elif mode == '8':
+        if f'{prefix};5;' not in text:
+            errors.append(f'{channel} 8 missing {prefix};5')
+        if f'{prefix};2;' in text:
+            errors.append(f'{channel} 8 contains truecolor')
+        if any_match(basic_or_bright, text):
+            errors.append(f'{channel} 8 contains theme-dependent ANSI code')
+        pat = re.compile(rf'\x1b\[{prefix};5;(\d+)m')
+        for value in pat.findall(text):
+            if not 16 <= int(value) <= 255:
+                errors.append(f'{channel} 8 index outside 16..255: {value}')
+                break
+    elif mode == '16c':
+        if f'{prefix};5;' in text or f'{prefix};2;' in text:
+            errors.append(f'{channel} 16c contains 256/truecolor code')
+        if not any_match(basic_or_bright, text):
+            errors.append(f'{channel} 16c missing basic/bright SGR')
+    elif mode == '8c':
+        if f'{prefix};' in text or any_match([bright], text):
+            errors.append(f'{channel} 8c contains non-basic SGR')
+        if not any_match([basic], text):
+            errors.append(f'{channel} 8c missing basic SGR')
+    else:
+        errors.append(f'unknown {channel}_mode: {mode}')
+    return errors
 
 
 def check_capability(item, text):
@@ -47,47 +111,8 @@ def check_capability(item, text):
         if '\x1b' in text:
             errors.append('no-ANSI profile emitted ESC')
         return errors
-    if fg_mode == 'none' and any_match(FG_PATTERNS, text):
-        errors.append('fg_mode=none but foreground SGR present')
-    if bg_mode == 'none' and any_match(BG_PATTERNS, text):
-        errors.append('bg_mode=none but background SGR present')
-    # Colour-depth promises for each enabled channel.
-    if fg_mode != 'none':
-        if fg_mode == 'tc' and '38;2;' not in text:
-            errors.append('fg tc missing 38;2')
-        if fg_mode == '256':
-            if '38;5;' not in text:
-                errors.append('fg 256 missing 38;5')
-            if '38;2;' in text:
-                errors.append('fg 256 contains truecolor')
-        if fg_mode == '16':
-            if '38;5;' in text or '38;2;' in text:
-                errors.append('fg 16 contains 256/truecolor code')
-            if not any_match([FG_PATTERNS[2], FG_PATTERNS[3]], text):
-                errors.append('fg 16 missing basic/bright SGR')
-        if fg_mode == '8':
-            if '38;' in text or any_match([FG_PATTERNS[3]], text):
-                errors.append('fg 8 contains non-basic SGR')
-            if not any_match([FG_PATTERNS[2]], text):
-                errors.append('fg 8 missing basic SGR')
-    if bg_mode != 'none':
-        if bg_mode == 'tc' and '48;2;' not in text:
-            errors.append('bg tc missing 48;2')
-        if bg_mode == '256':
-            if '48;5;' not in text:
-                errors.append('bg 256 missing 48;5')
-            if '48;2;' in text:
-                errors.append('bg 256 contains truecolor')
-        if bg_mode == '16':
-            if '48;5;' in text or '48;2;' in text:
-                errors.append('bg 16 contains 256/truecolor code')
-            if not any_match([BG_PATTERNS[2], BG_PATTERNS[3]], text):
-                errors.append('bg 16 missing basic/bright SGR')
-        if bg_mode == '8':
-            if '48;' in text or any_match([BG_PATTERNS[3]], text):
-                errors.append('bg 8 contains non-basic SGR')
-            if not any_match([BG_PATTERNS[2]], text):
-                errors.append('bg 8 missing basic SGR')
+    errors += check_channel(text, fg_mode, 'fg')
+    errors += check_channel(text, bg_mode, 'bg')
     return errors
 
 

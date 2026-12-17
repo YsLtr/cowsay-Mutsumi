@@ -9,18 +9,18 @@ cowfiles/<size>/<theme>/<method>/<cowfile>
 - **size**：`30x16`（当前主交付）、`59x30` / `79x40`（早期大尺寸实验）。
 - **theme**：`light`（亮色终端）、`dark`（暗色终端）、`mono`（主题无关的单色文件）。
 - **method**：转换方式与颜色通道的组合，如 `brailleopt-fgbg`、`halfblock-fgbg`、`ascii-fg`、`legacy-lineart`。
-- **深度**：写在文件名里，`tc` / `256` / `16` / `8`；单色文件没有深度后缀。
+- **深度**：写在文件名里，位深为 `tc`（24-bit）/ `16`（16-bit）/ `8`（8-bit），ANSI 调色板档为 `16c`（16 色）/ `8c`（8 色）；单色文件没有深度后缀。
 
 每个尺寸、主题和方法目录都有一份 README，说明能力、文件、预览和注意事项。推荐首选是 `30x16/dark/brailleopt-fgbg/mutsumi-brailleopt-fgbg-dark-tc.cow`（亮色终端用 `light` 版本）。
 
 ## 30×16
 
-当前主交付：30 列 × 16 行，按终端能力提供完整兼容矩阵。（共 69 个文件）
+当前主交付：30 列 × 16 行，按终端能力提供完整兼容矩阵。（共 85 个文件）
 
 | 主题 | 方法 | 文件数 |
 | --- | --- | ---: |
-| [`light`](30x16/light/README.md) | [`brailleopt-fgbg`](30x16/light/brailleopt-fgbg/README.md) · [`halfblock-fgbg`](30x16/light/halfblock-fgbg/README.md) · [`braille-fgbg`](30x16/light/braille-fgbg/README.md) · [`ascii-fgbg`](30x16/light/ascii-fgbg/README.md) · [`braille-fg`](30x16/light/braille-fg/README.md) · [`ascii-fg`](30x16/light/ascii-fg/README.md) · [`mosaic-bgonly`](30x16/light/mosaic-bgonly/README.md) · [`braille-bgonly`](30x16/light/braille-bgonly/README.md) · [`ascii-bgonly`](30x16/light/ascii-bgonly/README.md) · [`legacy-lineart`](30x16/light/legacy-lineart/README.md) | 37 |
-| [`dark`](30x16/dark/README.md) | [`brailleopt-fgbg`](30x16/dark/brailleopt-fgbg/README.md) · [`halfblock-fgbg`](30x16/dark/halfblock-fgbg/README.md) · [`braille-fgbg`](30x16/dark/braille-fgbg/README.md) · [`ascii-fgbg`](30x16/dark/ascii-fgbg/README.md) · [`braille-fg`](30x16/dark/braille-fg/README.md) · [`ascii-fg`](30x16/dark/ascii-fg/README.md) · [`mosaic-bgonly`](30x16/dark/mosaic-bgonly/README.md) · [`legacy-lineart`](30x16/dark/legacy-lineart/README.md) | 29 |
+| [`light`](30x16/light/README.md) | [`brailleopt-fgbg`](30x16/light/brailleopt-fgbg/README.md) · [`halfblock-fgbg`](30x16/light/halfblock-fgbg/README.md) · [`braille-fgbg`](30x16/light/braille-fgbg/README.md) · [`ascii-fgbg`](30x16/light/ascii-fgbg/README.md) · [`braille-fg`](30x16/light/braille-fg/README.md) · [`ascii-fg`](30x16/light/ascii-fg/README.md) · [`mosaic-bgonly`](30x16/light/mosaic-bgonly/README.md) · [`braille-bgonly`](30x16/light/braille-bgonly/README.md) · [`ascii-bgonly`](30x16/light/ascii-bgonly/README.md) · [`legacy-lineart`](30x16/light/legacy-lineart/README.md) | 46 |
+| [`dark`](30x16/dark/README.md) | [`brailleopt-fgbg`](30x16/dark/brailleopt-fgbg/README.md) · [`halfblock-fgbg`](30x16/dark/halfblock-fgbg/README.md) · [`braille-fgbg`](30x16/dark/braille-fgbg/README.md) · [`ascii-fgbg`](30x16/dark/ascii-fgbg/README.md) · [`braille-fg`](30x16/dark/braille-fg/README.md) · [`ascii-fg`](30x16/dark/ascii-fg/README.md) · [`mosaic-bgonly`](30x16/dark/mosaic-bgonly/README.md) · [`legacy-lineart`](30x16/dark/legacy-lineart/README.md) | 36 |
 | [`mono`](30x16/mono/README.md) | [`ascii-mono`](30x16/mono/ascii-mono/README.md) · [`braille-mono`](30x16/mono/braille-mono/README.md) · [`legacy-lineart`](30x16/mono/legacy-lineart/README.md) | 3 |
 
 尺寸总览：[`30x16/README.md`](30x16/README.md)
@@ -53,12 +53,15 @@ cowfiles/<size>/<theme>/<method>/<cowfile>
 | 后缀 | 含义 |
 | --- | --- |
 | `-tc` | 24-bit truecolor（`38;2` / `48;2`） |
-| `-256` | 256 色（`38;5` / `48;5`） |
-| `-16` | 16 色（标准 30–97 / 40–107） |
-| `-8` | 8 色（仅 30–37 / 40–47） |
+| `-16` | 16-bit RGB565（`38;2` / `48;2`，每通道 5/6/5 位） |
+| `-8` | 8-bit，256 色调色板（`38;5` / `48;5`，使用固定索引 16–255） |
+| `-16c` | ANSI 16 色 / 4-bit（标准 30–97 / 40–107） |
+| `-8c` | ANSI 8 色 / 3-bit（仅 30–37 / 40–47） |
 | `-mono` | 无 ANSI 颜色，主题无关 |
 
-单色文件没有主题后缀；紧凑矩阵没有暗色 `bgonly` 线稿版（暗色无前景色场景由 `mosaic-bgonly` 承担）。大尺寸 `59x30` / `79x40` 只提供 truecolor（`79x40` 另有 2 个 mono 文件），没有 256 / 16 / 8 色降级版本。
+`-16` / `-8` 是**位深**档；`-16c` / `-8c` 才是固定 ANSI 调色板档。旧名称 `-256` 等价于 `-8`（选择器仍接受 `--fg 256` 作为别名）。所有档位都只取最接近的颜色，不做空间混色或抖动。
+
+单色文件没有主题后缀；紧凑矩阵没有暗色 `bgonly` 线稿版（暗色无前景色场景由 `mosaic-bgonly` 承担）。大尺寸 `59x30` / `79x40` 只提供 truecolor（`79x40` 另有 2 个 mono 文件），没有 16-bit / 8-bit / ANSI 16 / 8 色降级版本。
 
 ## 相关
 

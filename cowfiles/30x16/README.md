@@ -2,7 +2,7 @@
 
 > 当前主交付：30 列 × 16 行，按终端能力提供完整兼容矩阵。
 
-- 包含 66 个 capability-matrix 变体（ASCII / Braille / 最优双色 Braille / 半块 / 马赛克），以及 3 个根目录经典线画文件（`legacy-lineart`）。
+- 包含 82 个 capability-matrix 变体（ASCII / Braille / 最优双色 Braille / 半块 / 马赛克），以及 3 个根目录经典线画文件（`legacy-lineart`）。
 - 亮色、暗色终端分别取色和适配；单色文件集中放在 `mono/`，主题无关。
 - 推荐首选：暗色终端 `dark/brailleopt-fgbg` 的 `tc`，亮色终端 `light/brailleopt-fgbg` 的 `tc`。
 
@@ -10,8 +10,8 @@
 
 | 主题 | 方法数 | 文件数 | 说明 |
 | --- | ---: | ---: | --- |
-| [`light`（亮色终端）](light/README.md) | 10 | 37 | 按亮色页面取色。彩色变体保留源图的亮色填充，深色墨线压在亮色背景上。 |
-| [`dark`（暗色终端）](dark/README.md) | 8 | 29 | 按暗色页面（默认假设 `#1e1e1e`）重新取色；亮色内部填充保留，透明区域由终端暗色页面承担。 |
+| [`light`（亮色终端）](light/README.md) | 10 | 46 | 按亮色页面取色。彩色变体保留源图的亮色填充，深色墨线压在亮色背景上。 |
+| [`dark`（暗色终端）](dark/README.md) | 8 | 36 | 按暗色页面（默认假设 `#1e1e1e`）重新取色；亮色内部填充保留，透明区域由终端暗色页面承担。 |
 | [`mono`（单色）](mono/README.md) | 3 | 3 | 不含任何 ANSI 颜色，同一文件在亮色和暗色终端上通用。 |
 
 ## 转换方法一览
@@ -31,7 +31,7 @@
 ## 生成与验证
 
 ```bash
-python tools/compact/generate_compact.py   # 重新生成 66 个变体和预览
+python tools/compact/generate_compact.py   # 重新生成全部 30×16 变体和预览
 python tools/compact/verify_compact.py     # cowsay/cowthink + 能力断言
 python tools/compact/benchmark_compact.py  # 指标与颜色深度损失
 ```

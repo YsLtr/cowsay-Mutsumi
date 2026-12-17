@@ -62,6 +62,9 @@ def main():
               f"{n['ssim_edge']:.4f} {n['de76_fg']:.2f}")
 
     # ---------------- colour depth loss vs truecolor ----------------------
+    # 16 and 8 are bit depths (16-bit RGB565 / 8-bit 256-colour palette);
+    # 16c and 8c are the ANSI palette fallbacks.
+    DEPTHS = ('16', '8', '16c', '8c')
     depth_rows = []
     for profile, info in cl.PROFILES.items():
         if not (info['fg'] or info['bg']):
@@ -71,14 +74,14 @@ def main():
         for theme in themes:
             tc = ta.render(cl.render_candidate(profile, theme, 'tc'),
                            paper=paper(profile, theme))
-            for depth in ('256', '16', '8'):
+            for depth in DEPTHS:
                 q = ta.render(cl.render_candidate(profile, theme, depth),
                               paper=paper(profile, theme))
                 s, de = img_diff(q, tc)
                 depth_rows.append({'profile': profile, 'theme': theme,
                                    'depth': depth, 'ssim': s, 'de76': de})
     depth_summary = {}
-    for depth in ('256', '16', '8'):
+    for depth in DEPTHS:
         vals = [r for r in depth_rows if r['depth'] == depth]
         depth_summary[depth] = {
             'mean_de76': float(np.mean([r['de76'] for r in vals])),
@@ -104,12 +107,15 @@ def main():
     lines += ['', '颜色深度相对同 profile 真彩色版本的损失（越高越差）：', '',
               '| 深度 | 平均 ΔE76 | 最大 ΔE76 | 平均 SSIM |',
               '| --- | ---: | ---: | ---: |']
-    for depth in ('256', '16', '8'):
+    depth_label = {'16': '16-bit (RGB565)', '8': '8-bit (256-colour)',
+                   '16c': 'ANSI 16-colour (4-bit)', '8c': 'ANSI 8-colour (3-bit)'}
+    for depth in DEPTHS:
         s = depth_summary[depth]
-        lines.append(f"| {depth} | {s['mean_de76']:.2f} | {s['max_de76']:.2f} | "
+        lines.append(f"| {depth_label[depth]} | {s['mean_de76']:.2f} | {s['max_de76']:.2f} | "
                      f"{s['mean_ssim']:.4f} |")
     lines += ['', '代表 profile 的逐深度 ΔE76（越低越好）：', '',
-              '| profile / theme | 256 | 16 | 8 |', '| --- | ---: | ---: | ---: |']
+              '| profile / theme | 16-bit | 8-bit | ANSI 16 色 | ANSI 8 色 |',
+              '| --- | ---: | ---: | ---: | ---: |']
     for profile in ('brailleopt-fgbg', 'halfblock-fgbg', 'braille-fg',
                     'ascii-bgonly'):
         info = cl.PROFILES[profile]
@@ -117,7 +123,7 @@ def main():
                   profile not in cl.LIGHT_ONLY_PROFILES else ('light',))
         for theme in themes:
             vals = []
-            for depth in ('256', '16', '8'):
+            for depth in DEPTHS:
                 d = [r for r in depth_rows if r['profile'] == profile
                      and r['theme'] == theme and r['depth'] == depth][0]
                 vals.append(f"{d['de76']:.2f}")

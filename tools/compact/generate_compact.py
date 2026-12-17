@@ -2,7 +2,7 @@
 
 Examples:
     python tools/compact/generate_compact.py
-    python tools/compact/generate_compact.py --depths tc,256,16
+    python tools/compact/generate_compact.py --depths tc,16,8
     python tools/compact/generate_compact.py --no-sheets
 
 All files stay 30 columns x 16 rows.  See docs/30x16-report.md for the
@@ -98,11 +98,13 @@ def panel(profile: str, theme: str, depth: str, label: str):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--depths', default='tc,256,16,8',
-                    help='comma separated colour depths (default: tc,256,16,8)')
+    ap.add_argument('--depths', default='tc,16,8,16c,8c',
+                    help='comma separated colour depths: tc,16,8,16c,8c '
+                         '(default: all; 256 is accepted as an alias for 8)')
     ap.add_argument('--no-sheets', action='store_true')
     args = ap.parse_args()
-    depths = tuple(d.strip() for d in args.depths.split(',') if d.strip())
+    raw_depths = tuple(d.strip() for d in args.depths.split(',') if d.strip())
+    depths = tuple(dict.fromkeys(cl.normalize_depth(d) for d in raw_depths))
     for d in depths:
         if d not in cl.DEPTHS:
             raise SystemExit(f'unknown depth: {d}')
@@ -145,6 +147,8 @@ def main():
             'profile': profile,
             'theme': theme,
             'depth': depth,
+            'depth_bits': cl.DEPTH_BITS[depth],
+            'depth_colors': cl.DEPTH_COLORS[depth],
             'fg_mode': fg_mode,
             'bg_mode': bg_mode,
             'ansi': ansi,
@@ -224,16 +228,22 @@ def main():
 
     # ---------------- colour-depth comparison ----------------------------
     depth_entries = []
-    for depth in ('tc', '256', '16', '8'):
-        depth_entries.append((f'Optimal Braille dark / {depth}',
-                              render_profile('brailleopt-fgbg', 'dark', depth, DARK)))
-    for depth in ('tc', '256', '16', '8'):
-        depth_entries.append((f'Half-block dark / {depth}',
-                              render_profile('halfblock-fgbg', 'dark', depth, DARK)))
-    for depth in ('tc', '256', '16', '8'):
-        depth_entries.append((f'ASCII fg only dark / {depth}',
-                              render_profile('ascii-fg', 'dark', depth, DARK)))
-    make_sheet(depth_entries, PREVIEWS / 'depth-loss.png', DARK, cols=4)
+    depth_labels = {
+        'tc': 'tc (24-bit)',
+        '16': '16-bit',
+        '8': '8-bit',
+        '16c': '16c ANSI',
+        '8c': '8c ANSI',
+    }
+    depth_order = ('tc', '16', '8', '16c', '8c')
+    for title, profile in (('Optimal Braille', 'brailleopt-fgbg'),
+                           ('Half-block', 'halfblock-fgbg'),
+                           ('ASCII fg only', 'ascii-fg')):
+        for depth in depth_order:
+            depth_entries.append(
+                (f'{title} dark / {depth_labels[depth]}',
+                 render_profile(profile, 'dark', depth, DARK)))
+    make_sheet(depth_entries, PREVIEWS / 'depth-loss.png', DARK, cols=5)
 
 
 if __name__ == '__main__':

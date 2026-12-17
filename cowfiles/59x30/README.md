@@ -3,7 +3,7 @@
 > 早期大尺寸实验：59 列 × 30 行，11 个变体，保留作对照。
 
 - 不是当前推荐；用于观察更大网格对线稿和色彩的改善，以及各转换方法的取舍。
-- 只提供 truecolor（`tc`）文件，没有 256 / 16 / 8 色降级版本。
+- 只提供 truecolor（`tc`）文件，没有 16-bit / 8-bit / ANSI 16 / 8 色降级版本。
 - 方法背景、指标和失败方案见 [`docs/large-sizes-report.md`](../../docs/large-sizes-report.md)。
 
 ## 主题

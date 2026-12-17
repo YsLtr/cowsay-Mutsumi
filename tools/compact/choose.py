@@ -4,11 +4,15 @@ Examples:
     # dark Ghostty: truecolor fg+bg and Unicode
     python tools/compact/choose.py --unicode --theme dark --fg tc --bg tc
     # no background blocks, Unicode, foreground only
-    python tools/compact/choose.py --unicode --fg 256 --bg none
+    python tools/compact/choose.py --unicode --fg 8 --bg none
     # only background colours, no foreground colours, no default-fg reliance
-    python tools/compact/choose.py --fg none --bg 256 --no-default-fg
+    python tools/compact/choose.py --fg none --bg 8 --no-default-fg
     # maximum compatibility: no colour, no ANSI, no Unicode
     python tools/compact/choose.py --fg none --bg none --ascii
+
+Depth suffixes mean bit depths: ``tc`` (24-bit), ``16`` (16-bit RGB565),
+``8`` (8-bit, 256-colour palette), plus the ANSI palette fallbacks ``16c``
+(16 colours) and ``8c`` (8 colours).  The legacy alias ``256`` maps to ``8``.
 
 ``choose()`` returns a repository-relative path under
 ``cowfiles/30x16/<theme>/<profile>/``; the CLI prints it as an absolute path.
@@ -28,6 +32,10 @@ ROOT = HERE.parents[1]
 def choose(fg: str, bg: str, unicode_ok: bool, theme: str,
            style: str = 'auto', default_fg_ok: bool = True) -> str:
     """Return the repository-relative path of the matching 30x16 cowfile."""
+    aliases = {'256': '8'}
+    fg = aliases.get(fg, fg)
+    bg = aliases.get(bg, bg)
+
     def path(profile: str, theme_dir: str, name: str) -> str:
         return f'cowfiles/30x16/{theme_dir}/{profile}/{name}'
 
@@ -73,10 +81,14 @@ def choose(fg: str, bg: str, unicode_ok: bool, theme: str,
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--fg', default='tc', choices=('none', 'tc', '256', '16', '8'),
-                    help='foreground-colour capability (default tc)')
-    ap.add_argument('--bg', default='tc', choices=('none', 'tc', '256', '16', '8'),
-                    help='background-colour capability (default tc)')
+    ap.add_argument('--fg', default='tc',
+                    choices=('none', 'tc', '16', '8', '16c', '8c', '256'),
+                    help='foreground colour depth: tc/16/8/16c/8c or none '
+                         '(256 is an alias for 8)')
+    ap.add_argument('--bg', default='tc',
+                    choices=('none', 'tc', '16', '8', '16c', '8c', '256'),
+                    help='background colour depth: tc/16/8/16c/8c or none '
+                         '(256 is an alias for 8)')
     ap.add_argument('--unicode', action='store_true',
                     help='terminal/font can display Braille and block characters')
     ap.add_argument('--ascii', action='store_true', help='ASCII-only terminal')

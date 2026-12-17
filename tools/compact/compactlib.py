@@ -16,8 +16,11 @@ must support:
 * ``brailleopt``  : per-cell optimal two-colour Braille; best overall compact
                     fidelity when both colours are available.
 
-Colour depth is chosen separately: ``tc`` (24-bit), ``256``, ``16`` and
-``8``.  ``ansi_line`` in textart.py emits the corresponding SGR codes.
+Colour depth is chosen separately.  The suffixes are bit depths:
+``tc`` (24-bit), ``16`` (16-bit RGB565), ``8`` (8-bit, 256-colour xterm
+palette).  The two ANSI-palette fallbacks are named explicitly: ``16c``
+(4-bit ANSI, 16 colours) and ``8c`` (3-bit ANSI, 8 colours).  ``ansi_line``
+in textart.py emits the corresponding SGR codes.
 """
 from __future__ import annotations
 
@@ -40,7 +43,19 @@ import textart as ta  # noqa: E402
 
 COLS, ROWS = 30, 16
 # The compact set is intentionally 30x16 only.
-DEPTHS = ('tc', '256', '16', '8')
+DEPTHS = ('tc', '16', '8', '16c', '8c')
+# ``256`` was the old name for the 8-bit/256-colour tier.  Keep it as an
+# input alias so existing commands keep working, but never generate a
+# duplicate -256 file.
+DEPTH_ALIASES = {'256': '8'}
+DEPTH_BITS = {'tc': 24, '16': 16, '8': 8, '16c': 4, '8c': 3, 'mono': 0}
+DEPTH_COLORS = {'tc': 16777216, '16': 65536, '8': 256,
+                '16c': 16, '8c': 8, 'mono': 1}
+
+
+def normalize_depth(depth: str) -> str:
+    """Return the canonical suffix for a colour depth (``256`` -> ``8``)."""
+    return DEPTH_ALIASES.get(depth, depth)
 
 # Assumed terminal defaults when the profile does not set a colour.
 DEFAULT_LIGHT_FG = (30, 30, 30)     # dark text on a light terminal
@@ -352,17 +367,21 @@ def _no_fg(candidate: ta.Candidate, bg=None) -> ta.Candidate:
 
 
 def snap_to_palette(color, depth: str, against=None, min_ratio: float = 4.5):
-    """Nearest palette colour, optionally constrained by contrast against ``against``.
+    """Perceptually nearest palette colour, optionally constrained by
+    contrast against ``against``.
 
-    Used for the 256/16/8-colour fallbacks.  For bgonly profiles the 4.5:1
-    contrast against the assumed terminal default foreground is preserved even
-    after palette reduction; a plain nearest-colour mapping would otherwise
-    map many darkised fills to mid-grey and make default-fg line art unreadable.
+    Used only for the palette depths (8-bit / ANSI 16 / ANSI 8).  For bgonly
+    profiles the contrast against the assumed terminal default foreground is
+    preserved even after palette reduction.  There is deliberately no
+    dithering: every cell gets one nearest palette colour.  The 8-bit xterm
+    cube adds a small chroma-preservation term so pastel greens stay green
+    instead of collapsing to cream; the ANSI fallback levels use plain ΔE76.
     """
-    if color is None or depth in ('tc', 'none'):
+    if color is None or depth in ('tc', '16', 'none'):
         return color
     palette = ta.PALETTES[depth]
-    distance = ((palette - np.asarray(color, dtype=np.float32)) ** 2).sum(axis=1)
+    distance = ta.palette_distances(color, depth,
+                                    chroma_weight=0.5 if depth == '8' else 0.0)
     order = np.argsort(distance)
     for idx in order:
         rgb = tuple(int(v) for v in palette[idx])
@@ -576,9 +595,10 @@ def build_candidate(profile: str, theme: str = 'light',
 def modes_for(profile: str, depth: str):
     """Return (fg_mode, bg_mode) SGR modes for a profile and colour depth."""
     info = PROFILES[profile]
+    depth = normalize_depth(depth)
     if depth == 'mono':
         if info['fg'] or info['bg']:
-            raise ValueError(f'{profile} has colour; use tc/256/16/8, not mono')
+            raise ValueError(f'{profile} has colour; use tc/16/8/16c/8c, not mono')
         return ('none', 'none')
     if depth not in DEPTHS:
         raise ValueError(depth)
@@ -593,22 +613,32 @@ def prepare_candidate(profile: str, theme: str = 'light', depth: str = 'tc') -> 
     whether a palette entry still has enough contrast against the assumed
     terminal paper/default foreground.  This pass fixes that while keeping
     the RGB values exact palette entries, so the writer maps them back to the
-    intended indices.
+    intended indices.  Palette matching is nearest in CIELAB; 16-bit is a
+    direct RGB565 quantisation; nothing is dithered.
     """
+    depth = normalize_depth(depth)
     c = build_candidate(profile, theme)
     info = PROFILES[profile]
     if depth in ('tc', 'mono'):
         return c
+    if depth == '16':
+        fg = [[ta.quantize_rgb565(v) if v is not None else None for v in row]
+              for row in c.fg]
+        bg = [[ta.quantize_rgb565(v) if v is not None else None for v in row]
+              for row in c.bg]
+        return ta.Candidate(c.name, profile, c.cols, c.rows, c.dark, c.art, fg, bg,
+                            kind=c.kind, colored=c.colored, unicode=c.unicode,
+                            meta=dict(c.meta))
     fg_mode, bg_mode = modes_for(profile, depth)
     dark = theme == 'dark' if info['theme'] else False
     fg = [row[:] for row in c.fg]
     bg = [row[:] for row in c.bg]
     if profile.endswith('bgonly'):
         target = DEFAULT_DARK_FG if dark else DEFAULT_LIGHT_FG
-        # 256 has enough dark/light entries for 4.5:1.  The 16- and 8-colour
+        # 8-bit has enough dark/light entries for 4.5:1.  The ANSI 16- and 8-colour
         # palettes have very few usable hues; forcing 4.5:1 there produced a
         # magenta/brown patchwork, so those last-resort depths use 3:1.
-        bg_ratio = 4.5 if depth == '256' else 3.0
+        bg_ratio = 4.5 if depth == '8' else 3.0
         bg_new = []
         for y in range(c.rows):
             row = []
@@ -690,8 +720,9 @@ def variant_stem(profile: str, depth: str, theme: Optional[str] = None) -> str:
     return f'mutsumi-{profile}-{depth}'
 
 
-def variant_specs(depths=('tc', '256', '16')):
+def variant_specs(depths=DEPTHS):
     """Yield (stem, profile, theme, depth) for the curated compact set."""
+    depths = tuple(dict.fromkeys(normalize_depth(d) for d in depths))
     for profile, info in PROFILES.items():
         if not info['fg'] and not info['bg']:
             # mono profiles have no colour depth and no theme

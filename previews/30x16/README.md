@@ -16,7 +16,7 @@ previews/30x16/<theme>/<method>/<cowfile 同名>.png
 | [`overview-dark.png`](overview-dark.png) | 暗色终端、真彩色（`tc`）下主要 profile 的总览。 |
 | [`no-fg.png`](no-fg.png) | 无前景色场景：`bgonly` 与 `mosaic-bgonly`（亮色页面）。 |
 | [`no-fg-dark.png`](no-fg-dark.png) | 无前景色场景在暗色页面上的效果。 |
-| [`depth-loss.png`](depth-loss.png) | 同 profile 的 256 / 16 / 8 色相对 `tc` 的颜色深度损失。 |
+| [`depth-loss.png`](depth-loss.png) | 同 profile 的 16-bit / 8-bit（256 色）/ ANSI 16 色 / ANSI 8 色相对 `tc` 的颜色深度损失。 |
 | [`bright-target.png`](bright-target.png) | 暗色适配目标：亮色内部填充 + 暗色页面（`#1e1e1e`）。 |
 
 ## 目录

@@ -16,7 +16,7 @@ uv pip install --python /tmp/cowsay-venv/bin/python -r requirements.txt
 | 文件 | 作用 |
 | --- | --- |
 | [`compact/compactlib.py`](compact/compactlib.py) | 30×16 profile 定义、Lab 鲜艳度提升、亮/暗取色、能力矩阵参数。 |
-| [`compact/generate_compact.py`](compact/generate_compact.py) | 生成 66 个 cowfile（`cowfiles/30x16/<theme>/<profile>/`）、逐文件预览、总览图和 `data/30x16/manifest.json`。 |
+| [`compact/generate_compact.py`](compact/generate_compact.py) | 生成 82 个 cowfile（`cowfiles/30x16/<theme>/<profile>/`）、逐文件预览、总览图和 `data/30x16/manifest.json`。 |
 | [`compact/choose.py`](compact/choose.py) | 按终端能力选择文件；打印仓库内的绝对路径。 |
 | [`compact/verify_compact.py`](compact/verify_compact.py) | 用真实 `cowsay` / `cowthink` 校验几何与能力断言（mono 无 ESC、fg 无背景 SGR 等）。 |
 | [`compact/benchmark_compact.py`](compact/benchmark_compact.py) | 计算 SSIM / ΔE 指标与颜色深度损失，写入 `data/30x16/metrics.*`。 |
@@ -31,7 +31,7 @@ python tools/compact/benchmark_compact.py
 选择器参数：
 
 - `--theme light|dark`（默认 `dark`）
-- `--fg` / `--bg`：`tc|256|16|8|none`
+- `--fg` / `--bg`：`tc|16|8|16c|8c|none`（`256` 仍可作为 `8` 的别名）
 - `--unicode` 或 `--ascii`
 - `--style auto|opt|lineart|pixel`
 - `--no-default-fg`：无前景色时返回 `mosaic-bgonly`，不依赖终端默认文字颜色

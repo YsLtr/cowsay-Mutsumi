@@ -11,17 +11,18 @@
 | 转换方法 | `mosaic-bgonly` |
 | 字符集 | 仅空格 |
 | 颜色通道 | 仅背景色 |
-| 颜色深度 | tc（24-bit） / 256 色 / 16 色 / 8 色 |
-| 文件数 | 4 |
+| 颜色深度 | tc（24-bit） / 16-bit（RGB565） / 8-bit（256 色） / ANSI 16 色（4-bit） / ANSI 8 色（3-bit） |
+| 文件数 | 5 |
 
 ## 文件与预览
 
 | 深度 | 文件 | 大小 | 预览 |
 | --- | --- | ---: | --- |
 | tc（24-bit） | [`mutsumi-mosaic-bgonly-light-tc.cow`](mutsumi-mosaic-bgonly-light-tc.cow) | 4,369 B | ![mutsumi-mosaic-bgonly-light-tc](../../../../previews/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-tc.png) |
-| 256 色 | [`mutsumi-mosaic-bgonly-light-256.cow`](mutsumi-mosaic-bgonly-light-256.cow) | 2,467 B | ![mutsumi-mosaic-bgonly-light-256](../../../../previews/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-256.png) |
-| 16 色 | [`mutsumi-mosaic-bgonly-light-16.cow`](mutsumi-mosaic-bgonly-light-16.cow) | 1,661 B | ![mutsumi-mosaic-bgonly-light-16](../../../../previews/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-16.png) |
-| 8 色 | [`mutsumi-mosaic-bgonly-light-8.cow`](mutsumi-mosaic-bgonly-light-8.cow) | 1,509 B | ![mutsumi-mosaic-bgonly-light-8](../../../../previews/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-8.png) |
+| 16-bit（RGB565） | [`mutsumi-mosaic-bgonly-light-16.cow`](mutsumi-mosaic-bgonly-light-16.cow) | 4,096 B | ![mutsumi-mosaic-bgonly-light-16](../../../../previews/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-16.png) |
+| 8-bit（256 色） | [`mutsumi-mosaic-bgonly-light-8.cow`](mutsumi-mosaic-bgonly-light-8.cow) | 2,450 B | ![mutsumi-mosaic-bgonly-light-8](../../../../previews/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-8.png) |
+| ANSI 16 色（4-bit） | [`mutsumi-mosaic-bgonly-light-16c.cow`](mutsumi-mosaic-bgonly-light-16c.cow) | 1,623 B | ![mutsumi-mosaic-bgonly-light-16c](../../../../previews/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-16c.png) |
+| ANSI 8 色（3-bit） | [`mutsumi-mosaic-bgonly-light-8c.cow`](mutsumi-mosaic-bgonly-light-8c.cow) | 1,512 B | ![mutsumi-mosaic-bgonly-light-8c](../../../../previews/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-8c.png) |
 
 ## 用法
 
