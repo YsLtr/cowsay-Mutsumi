@@ -1,7 +1,7 @@
-"""Compact 30x16 capability profiles for cowsay-Mutsumi.
+"""Capability profiles shared by every supported cowfile size.
 
-Every profile is a 30x16 cowfile, but the profiles differ in what the terminal
-must support:
+The same matrix is generated for 30x16, 59x30 and 79x40; only the grid
+resolution changes.  Profiles differ in what the terminal must support:
 
 * ``*-mono``      : no ANSI at all, no colour.
 * ``*-fg``        : foreground colour only (no background blocks).
@@ -41,8 +41,9 @@ if str(TOOLS) not in sys.path:
 
 import textart as ta  # noqa: E402
 
-COLS, ROWS = 30, 16
-# The compact set is intentionally 30x16 only.
+SIZES = {'30x16': (30, 16), '59x30': (59, 30), '79x40': (79, 40)}
+DEFAULT_SIZE = '30x16'
+COLS, ROWS = SIZES[DEFAULT_SIZE]
 DEPTHS = ('tc', '16', '8', '16c', '8c')
 # ``256`` was the old name for the 8-bit/256-colour tier.  Keep it as an
 # input alias so existing commands keep working, but never generate a
@@ -328,7 +329,7 @@ def adapt_bg_for_default_fg(bg, theme: str, min_ratio: float = 4.5):
 
 def mosaic_bg(cols: int = COLS, rows: int = ROWS, threshold: float = 0.2,
               target_rgb=None):
-    """30x16 colour mosaic: median of all interior pixels per cell.
+    """Colour mosaic: median of all interior pixels per cell.
 
     Unlike ``fill_colors`` this deliberately includes ink pixels, so dark
     eyes/outlines survive as darker cells instead of disappearing.
@@ -390,11 +391,13 @@ def snap_to_palette(color, depth: str, against=None, min_ratio: float = 4.5):
     return tuple(int(v) for v in palette[int(order[0])])
 
 
-def _mosaic_candidate(theme: str = 'light', name: str = 'mosaic-bgonly') -> ta.Candidate:
-    bg = mosaic_bg(target_rgb=(DARK_TARGET_RGB if theme == 'dark' else None))
-    art = [' ' * COLS for _ in range(ROWS)]
-    return ta.Candidate(name, 'mosaic', COLS, ROWS, False, art,
-                        _all_none(COLS, ROWS), bg,
+def _mosaic_candidate(theme: str = 'light', name: str = 'mosaic-bgonly',
+                      cols: int = COLS, rows: int = ROWS) -> ta.Candidate:
+    bg = mosaic_bg(cols, rows,
+                   target_rgb=(DARK_TARGET_RGB if theme == 'dark' else None))
+    art = [' ' * cols for _ in range(rows)]
+    return ta.Candidate(name, 'mosaic', cols, rows, False, art,
+                        _all_none(cols, rows), bg,
                         kind='text', colored=True, unicode=False)
 
 
@@ -413,7 +416,8 @@ def current_candidate(theme: str = 'light') -> ta.Candidate:
                         unicode=False)
 
 
-def build_dark_candidate(profile: str) -> ta.Candidate:
+def build_dark_candidate(profile: str, cols: int = COLS,
+                         rows: int = ROWS) -> ta.Candidate:
     """Re-author a profile against the dark-terminal target image.
 
     Shapes (the skeleton/edge masks) stay identical to the light drawing,
@@ -422,76 +426,76 @@ def build_dark_candidate(profile: str) -> ta.Candidate:
     not the light palette pasted on #1e1e1e.
     """
     if profile == 'ascii-fg':
-        art = ta.lineart_art(COLS, ROWS)
-        fg = dark_ink_colors(ta.D)
-        bg = _all_none(COLS, ROWS)
-        return ta.Candidate('dark-ascii-fg', profile, COLS, ROWS, True, art, fg, bg,
+        art = ta.lineart_art(cols, rows)
+        fg = dark_ink_colors(ta.D, cols, rows)
+        bg = _all_none(cols, rows)
+        return ta.Candidate('dark-ascii-fg', profile, cols, rows, True, art, fg, bg,
                             kind='text', colored=True, unicode=False)
     if profile == 'braille-fg':
-        art, _, _ = ta.braille_art(COLS, ROWS, threshold=0.2)
-        fg = dark_ink_colors(ta.D | ta.E)
-        bg = _all_none(COLS, ROWS)
-        return ta.Candidate('dark-braille-fg', profile, COLS, ROWS, True, art, fg, bg,
+        art, _, _ = ta.braille_art(cols, rows, threshold=0.2)
+        fg = dark_ink_colors(ta.D | ta.E, cols, rows)
+        bg = _all_none(cols, rows)
+        return ta.Candidate('dark-braille-fg', profile, cols, rows, True, art, fg, bg,
                             kind='text', colored=True, unicode=True)
     if profile == 'ascii-bgonly':
-        art = ta.lineart_art(COLS, ROWS)
-        bright = bright_fill_colors(ta.D | ta.E)
+        art = ta.lineart_art(cols, rows)
+        bright = bright_fill_colors(ta.D | ta.E, cols, rows)
         dark_fill = [[adapt_bg_for_default_fg(v, 'dark') for v in row]
-                     for row in dark_fill_colors(ta.D | ta.E)]
+                     for row in dark_fill_colors(ta.D | ta.E, cols, rows)]
         # Blank cells show the bright fill; glyph cells need a dark block so
         # the terminal's default light foreground stays readable.
         bg = [[(bright[y][x] if art[y][x] == ' '
                  else (dark_fill[y][x] if dark_fill[y][x] is not None
                        else DARK_PAPER))
-               for x in range(COLS)] for y in range(ROWS)]
-        return ta.Candidate('dark-ascii-bgonly', profile, COLS, ROWS, True, art,
-                            _all_none(COLS, ROWS), bg, kind='text',
+               for x in range(cols)] for y in range(rows)]
+        return ta.Candidate('dark-ascii-bgonly', profile, cols, rows, True, art,
+                            _all_none(cols, rows), bg, kind='text',
                             colored=True, unicode=False)
     if profile == 'braille-bgonly':
-        art, _, _ = ta.braille_art(COLS, ROWS, threshold=0.4)
-        bright = bright_fill_colors(ta.D | ta.E)
+        art, _, _ = ta.braille_art(cols, rows, threshold=0.4)
+        bright = bright_fill_colors(ta.D | ta.E, cols, rows)
         dark_fill = [[adapt_bg_for_default_fg(v, 'dark') for v in row]
-                     for row in dark_fill_colors(ta.D | ta.E)]
+                     for row in dark_fill_colors(ta.D | ta.E, cols, rows)]
         bg = [[(bright[y][x] if art[y][x] == ' '
                  else (dark_fill[y][x] if dark_fill[y][x] is not None
                        else DARK_PAPER))
-               for x in range(COLS)] for y in range(ROWS)]
-        return ta.Candidate('dark-braille-bgonly', profile, COLS, ROWS, True, art,
-                            _all_none(COLS, ROWS), bg, kind='text',
+               for x in range(cols)] for y in range(rows)]
+        return ta.Candidate('dark-braille-bgonly', profile, cols, rows, True, art,
+                            _all_none(cols, rows), bg, kind='text',
                             colored=True, unicode=True)
     if profile == 'ascii-fgbg':
-        art = ta.lineart_art(COLS, ROWS)
-        bg = bright_fill_colors(ta.D | ta.E)
-        fg_dark = ta.colors_ink(COLS, ROWS, ta.D)
-        fg_light = dark_ink_colors(ta.D)
+        art = ta.lineart_art(cols, rows)
+        bg = bright_fill_colors(ta.D | ta.E, cols, rows)
+        fg_dark = ta.colors_ink(cols, rows, ta.D)
+        fg_light = dark_ink_colors(ta.D, cols, rows)
         fg = [[(fg_dark[y][x] if bg[y][x] is not None else fg_light[y][x])
-               for x in range(COLS)] for y in range(ROWS)]
-        return ta.Candidate('dark-ascii-fgbg', profile, COLS, ROWS, True, art, fg, bg,
+               for x in range(cols)] for y in range(rows)]
+        return ta.Candidate('dark-ascii-fgbg', profile, cols, rows, True, art, fg, bg,
                             kind='text', colored=True, unicode=False)
     if profile == 'braille-fgbg':
-        art, _, _ = ta.braille_art(COLS, ROWS, threshold=0.4)
+        art, _, _ = ta.braille_art(cols, rows, threshold=0.4)
         mask = ta.D | ta.E
-        bg = bright_fill_colors(mask)
-        fg_dark = ta.colors_ink(COLS, ROWS, mask)
-        fg_light = dark_ink_colors(mask)
+        bg = bright_fill_colors(mask, cols, rows)
+        fg_dark = ta.colors_ink(cols, rows, mask)
+        fg_light = dark_ink_colors(mask, cols, rows)
         fg = [[(fg_dark[y][x] if bg[y][x] is not None else fg_light[y][x])
-               for x in range(COLS)] for y in range(ROWS)]
-        return ta.Candidate('dark-braille-fgbg', profile, COLS, ROWS, True, art, fg, bg,
+               for x in range(cols)] for y in range(rows)]
+        return ta.Candidate('dark-braille-fgbg', profile, cols, rows, True, art, fg, bg,
                             kind='text', colored=True, unicode=True)
     if profile == 'brailleopt-fgbg':
         art, fg, bg = ta.braille_opt_art(
-            COLS, ROWS, source_image=BRIGHT_TARGET_IMAGE,
+            cols, rows, source_image=BRIGHT_TARGET_IMAGE,
             interior_mask=ta.INTERIOR)
-        return ta.Candidate('dark-brailleopt-fgbg', profile, COLS, ROWS, True,
+        return ta.Candidate('dark-brailleopt-fgbg', profile, cols, rows, True,
                             art, fg, bg, kind='text', colored=True, unicode=True)
     if profile == 'halfblock-fgbg':
-        art, fg, bg = ta.halfblock_art(COLS, ROWS)
-        return ta.Candidate('dark-halfblock-fgbg', profile, COLS, ROWS, True,
+        art, fg, bg = ta.halfblock_art(cols, rows)
+        return ta.Candidate('dark-halfblock-fgbg', profile, cols, rows, True,
                             art, fg, bg, kind='halfblock', colored=True,
                             unicode=True)
     if profile == 'mosaic-bgonly':
-        c = _mosaic_candidate('light')
-        return ta.Candidate(c.name, profile, COLS, ROWS, True, c.art, c.fg, c.bg,
+        c = _mosaic_candidate('light', cols=cols, rows=rows)
+        return ta.Candidate(c.name, profile, cols, rows, True, c.art, c.fg, c.bg,
                             kind='text', colored=True, unicode=False)
     raise ValueError(profile)
 
@@ -525,8 +529,9 @@ def _enforce_dark_contrast(c: ta.Candidate) -> ta.Candidate:
 
 
 def build_candidate(profile: str, theme: str = 'light',
-                    name: Optional[str] = None) -> ta.Candidate:
-    """Build a 30x16 candidate for a capability profile.
+                    name: Optional[str] = None,
+                    cols: int = COLS, rows: int = ROWS) -> ta.Candidate:
+    """Build a candidate of the given grid size for a capability profile.
 
     ``theme`` is ignored only by the theme-independent mono profiles; all
     colour profiles, including mosaic and halfblock, have light/dark variants.
@@ -535,51 +540,51 @@ def build_candidate(profile: str, theme: str = 'light',
     theme = theme if info['theme'] else 'light'
     dark = theme == 'dark'
     if dark:
-        c = build_dark_candidate(profile)
+        c = build_dark_candidate(profile, cols, rows)
     elif profile == 'ascii-mono':
-        c = ta.make_candidate('lineart-mono', COLS, ROWS)
+        c = ta.make_candidate('lineart-mono', cols, rows)
     elif profile == 'braille-mono':
-        c = ta.make_candidate('braille-mono', COLS, ROWS)
+        c = ta.make_candidate('braille-mono', cols, rows)
     elif profile == 'ascii-fg':
         # Keep the committed light-theme colours for the light variant.
-        c = ta.make_candidate('legacy-lineart', COLS, ROWS)
-        c = ta.Candidate(c.name, profile, COLS, ROWS, dark, c.art, c.fg,
-                         _all_none(COLS, ROWS), kind='text', colored=True,
+        c = ta.make_candidate('legacy-lineart', cols, rows)
+        c = ta.Candidate(c.name, profile, cols, rows, dark, c.art, c.fg,
+                         _all_none(cols, rows), kind='text', colored=True,
                          unicode=False)
     elif profile == 'braille-fg':
-        c = ta.make_candidate('braille-fg', COLS, ROWS, dark=False)
-        c = ta.Candidate(c.name, profile, COLS, ROWS, dark, c.art, c.fg,
-                         _all_none(COLS, ROWS), kind='text', colored=True,
+        c = ta.make_candidate('braille-fg', cols, rows, dark=False)
+        c = ta.Candidate(c.name, profile, cols, rows, dark, c.art, c.fg,
+                         _all_none(cols, rows), kind='text', colored=True,
                          unicode=True)
     elif profile == 'ascii-bgonly':
-        base = ta.make_candidate('ascii-bg', COLS, ROWS, dark=False)
+        base = ta.make_candidate('ascii-bg', cols, rows, dark=False)
         bg = [[adapt_bg_for_default_fg(v, theme) for v in row] for row in base.bg]
         c = _no_fg(base, bg)
-        c = ta.Candidate(c.name, profile, COLS, ROWS, dark, c.art, c.fg, c.bg,
+        c = ta.Candidate(c.name, profile, cols, rows, dark, c.art, c.fg, c.bg,
                          kind='text', colored=True, unicode=False)
     elif profile == 'braille-bgonly':
-        base = ta.make_candidate('braille-bg', COLS, ROWS, dark=False)
+        base = ta.make_candidate('braille-bg', cols, rows, dark=False)
         bg = [[adapt_bg_for_default_fg(v, theme) for v in row] for row in base.bg]
         c = _no_fg(base, bg)
-        c = ta.Candidate(c.name, profile, COLS, ROWS, dark, c.art, c.fg, c.bg,
+        c = ta.Candidate(c.name, profile, cols, rows, dark, c.art, c.fg, c.bg,
                          kind='text', colored=True, unicode=True)
     elif profile == 'mosaic-bgonly':
-        c = _mosaic_candidate(theme)
+        c = _mosaic_candidate(theme, cols=cols, rows=rows)
     elif profile == 'ascii-fgbg':
-        c = ta.make_candidate('ascii-bg', COLS, ROWS, dark=dark)
-        c = ta.Candidate(c.name, profile, COLS, ROWS, dark, c.art, c.fg, c.bg,
+        c = ta.make_candidate('ascii-bg', cols, rows, dark=dark)
+        c = ta.Candidate(c.name, profile, cols, rows, dark, c.art, c.fg, c.bg,
                          kind='text', colored=True, unicode=False)
     elif profile == 'braille-fgbg':
-        c = ta.make_candidate('braille-bg', COLS, ROWS, dark=dark)
-        c = ta.Candidate(c.name, profile, COLS, ROWS, dark, c.art, c.fg, c.bg,
+        c = ta.make_candidate('braille-bg', cols, rows, dark=dark)
+        c = ta.Candidate(c.name, profile, cols, rows, dark, c.art, c.fg, c.bg,
                          kind='text', colored=True, unicode=True)
     elif profile == 'brailleopt-fgbg':
-        c = ta.make_candidate('braille-opt', COLS, ROWS, dark=dark)
-        c = ta.Candidate(c.name, profile, COLS, ROWS, dark, c.art, c.fg, c.bg,
+        c = ta.make_candidate('braille-opt', cols, rows, dark=dark)
+        c = ta.Candidate(c.name, profile, cols, rows, dark, c.art, c.fg, c.bg,
                          kind='text', colored=True, unicode=True)
     elif profile == 'halfblock-fgbg':
-        c = ta.make_candidate('halfblock', COLS, ROWS)
-        c = ta.Candidate(c.name, profile, COLS, ROWS, False, c.art, c.fg, c.bg,
+        c = ta.make_candidate('halfblock', cols, rows)
+        c = ta.Candidate(c.name, profile, cols, rows, False, c.art, c.fg, c.bg,
                          kind='halfblock', colored=True, unicode=True)
     else:
         raise ValueError(profile)
@@ -606,7 +611,8 @@ def modes_for(profile: str, depth: str):
             depth if info['bg'] else 'none')
 
 
-def prepare_candidate(profile: str, theme: str = 'light', depth: str = 'tc') -> ta.Candidate:
+def prepare_candidate(profile: str, theme: str = 'light', depth: str = 'tc',
+                      cols: int = COLS, rows: int = ROWS) -> ta.Candidate:
     """Build a profile and pre-snap colours for a palette depth.
 
     The colour-depth writer can emit 38;5/30-37 itself, but it does not know
@@ -617,7 +623,7 @@ def prepare_candidate(profile: str, theme: str = 'light', depth: str = 'tc') -> 
     direct RGB565 quantisation; nothing is dithered.
     """
     depth = normalize_depth(depth)
-    c = build_candidate(profile, theme)
+    c = build_candidate(profile, theme, cols=cols, rows=rows)
     info = PROFILES[profile]
     if depth in ('tc', 'mono'):
         return c
@@ -697,9 +703,10 @@ def prepare_candidate(profile: str, theme: str = 'light', depth: str = 'tc') -> 
                         meta=dict(c.meta))
 
 
-def render_candidate(profile: str, theme: str = 'light', depth: str = 'tc'):
+def render_candidate(profile: str, theme: str = 'light', depth: str = 'tc',
+                     cols: int = COLS, rows: int = ROWS):
     """Quantised candidate for previews and metrics."""
-    c = prepare_candidate(profile, theme, depth)
+    c = prepare_candidate(profile, theme, depth, cols=cols, rows=rows)
     fg_mode, bg_mode = modes_for(profile, depth)
     return ta.quantized_candidate(c, fg_mode, bg_mode)
 

@@ -18,11 +18,11 @@
 
 | 深度 | 文件 | 大小 | 预览 |
 | --- | --- | ---: | --- |
-| tc（24-bit） | [`mutsumi-braille-fgbg-dark-tc.cow`](mutsumi-braille-fgbg-dark-tc.cow) | 5,886 B | ![mutsumi-braille-fgbg-dark-tc](../../../../previews/30x16/dark/braille-fgbg/mutsumi-braille-fgbg-dark-tc.png) |
-| 16-bit（RGB565） | [`mutsumi-braille-fgbg-dark-16.cow`](mutsumi-braille-fgbg-dark-16.cow) | 5,351 B | ![mutsumi-braille-fgbg-dark-16](../../../../previews/30x16/dark/braille-fgbg/mutsumi-braille-fgbg-dark-16.png) |
-| 8-bit（256 色） | [`mutsumi-braille-fgbg-dark-8.cow`](mutsumi-braille-fgbg-dark-8.cow) | 3,124 B | ![mutsumi-braille-fgbg-dark-8](../../../../previews/30x16/dark/braille-fgbg/mutsumi-braille-fgbg-dark-8.png) |
-| ANSI 16 色（4-bit） | [`mutsumi-braille-fgbg-dark-16c.cow`](mutsumi-braille-fgbg-dark-16c.cow) | 2,097 B | ![mutsumi-braille-fgbg-dark-16c](../../../../previews/30x16/dark/braille-fgbg/mutsumi-braille-fgbg-dark-16c.png) |
-| ANSI 8 色（3-bit） | [`mutsumi-braille-fgbg-dark-8c.cow`](mutsumi-braille-fgbg-dark-8c.cow) | 1,932 B | ![mutsumi-braille-fgbg-dark-8c](../../../../previews/30x16/dark/braille-fgbg/mutsumi-braille-fgbg-dark-8c.png) |
+| tc（24-bit） | [`mutsumi-braille-fgbg-dark-tc.cow`](mutsumi-braille-fgbg-dark-tc.cow) | 5,898 B | ![mutsumi-braille-fgbg-dark-tc](../../../../previews/30x16/dark/braille-fgbg/mutsumi-braille-fgbg-dark-tc.png) |
+| 16-bit（RGB565） | [`mutsumi-braille-fgbg-dark-16.cow`](mutsumi-braille-fgbg-dark-16.cow) | 5,363 B | ![mutsumi-braille-fgbg-dark-16](../../../../previews/30x16/dark/braille-fgbg/mutsumi-braille-fgbg-dark-16.png) |
+| 8-bit（256 色） | [`mutsumi-braille-fgbg-dark-8.cow`](mutsumi-braille-fgbg-dark-8.cow) | 3,136 B | ![mutsumi-braille-fgbg-dark-8](../../../../previews/30x16/dark/braille-fgbg/mutsumi-braille-fgbg-dark-8.png) |
+| ANSI 16 色（4-bit） | [`mutsumi-braille-fgbg-dark-16c.cow`](mutsumi-braille-fgbg-dark-16c.cow) | 2,109 B | ![mutsumi-braille-fgbg-dark-16c](../../../../previews/30x16/dark/braille-fgbg/mutsumi-braille-fgbg-dark-16c.png) |
+| ANSI 8 色（3-bit） | [`mutsumi-braille-fgbg-dark-8c.cow`](mutsumi-braille-fgbg-dark-8c.cow) | 1,944 B | ![mutsumi-braille-fgbg-dark-8c](../../../../previews/30x16/dark/braille-fgbg/mutsumi-braille-fgbg-dark-8c.png) |
 
 ## 用法
 
@@ -34,7 +34,7 @@ cowsay -f "$PWD/cowfiles/30x16/dark/braille-fgbg/mutsumi-braille-fgbg-dark-tc.co
 
 - 同时输出前景 SGR 与背景 SGR；Braille 点阵勾勒线稿。
 - 比 `brailleopt-fgbg` 更接近传统线稿观感，但整体指标略低。
-- 详细设计、颜色与指标见 [`docs/30x16-report.md`](../../../../docs/30x16-report.md)
+- 详细设计、颜色与指标见 [`docs/capability-matrix-report.md`](../../../../docs/capability-matrix-report.md)
 
 ## 相关
 

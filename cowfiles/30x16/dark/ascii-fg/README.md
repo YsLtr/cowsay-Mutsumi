@@ -18,11 +18,11 @@
 
 | 深度 | 文件 | 大小 | 预览 |
 | --- | --- | ---: | --- |
-| tc（24-bit） | [`mutsumi-ascii-fg-dark-tc.cow`](mutsumi-ascii-fg-dark-tc.cow) | 2,812 B | ![mutsumi-ascii-fg-dark-tc](../../../../previews/30x16/dark/ascii-fg/mutsumi-ascii-fg-dark-tc.png) |
-| 16-bit（RGB565） | [`mutsumi-ascii-fg-dark-16.cow`](mutsumi-ascii-fg-dark-16.cow) | 2,672 B | ![mutsumi-ascii-fg-dark-16](../../../../previews/30x16/dark/ascii-fg/mutsumi-ascii-fg-dark-16.png) |
-| 8-bit（256 色） | [`mutsumi-ascii-fg-dark-8.cow`](mutsumi-ascii-fg-dark-8.cow) | 1,773 B | ![mutsumi-ascii-fg-dark-8](../../../../previews/30x16/dark/ascii-fg/mutsumi-ascii-fg-dark-8.png) |
-| ANSI 16 色（4-bit） | [`mutsumi-ascii-fg-dark-16c.cow`](mutsumi-ascii-fg-dark-16c.cow) | 1,335 B | ![mutsumi-ascii-fg-dark-16c](../../../../previews/30x16/dark/ascii-fg/mutsumi-ascii-fg-dark-16c.png) |
-| ANSI 8 色（3-bit） | [`mutsumi-ascii-fg-dark-8c.cow`](mutsumi-ascii-fg-dark-8c.cow) | 1,008 B | ![mutsumi-ascii-fg-dark-8c](../../../../previews/30x16/dark/ascii-fg/mutsumi-ascii-fg-dark-8c.png) |
+| tc（24-bit） | [`mutsumi-ascii-fg-dark-tc.cow`](mutsumi-ascii-fg-dark-tc.cow) | 2,824 B | ![mutsumi-ascii-fg-dark-tc](../../../../previews/30x16/dark/ascii-fg/mutsumi-ascii-fg-dark-tc.png) |
+| 16-bit（RGB565） | [`mutsumi-ascii-fg-dark-16.cow`](mutsumi-ascii-fg-dark-16.cow) | 2,684 B | ![mutsumi-ascii-fg-dark-16](../../../../previews/30x16/dark/ascii-fg/mutsumi-ascii-fg-dark-16.png) |
+| 8-bit（256 色） | [`mutsumi-ascii-fg-dark-8.cow`](mutsumi-ascii-fg-dark-8.cow) | 1,785 B | ![mutsumi-ascii-fg-dark-8](../../../../previews/30x16/dark/ascii-fg/mutsumi-ascii-fg-dark-8.png) |
+| ANSI 16 色（4-bit） | [`mutsumi-ascii-fg-dark-16c.cow`](mutsumi-ascii-fg-dark-16c.cow) | 1,347 B | ![mutsumi-ascii-fg-dark-16c](../../../../previews/30x16/dark/ascii-fg/mutsumi-ascii-fg-dark-16c.png) |
+| ANSI 8 色（3-bit） | [`mutsumi-ascii-fg-dark-8c.cow`](mutsumi-ascii-fg-dark-8c.cow) | 1,020 B | ![mutsumi-ascii-fg-dark-8c](../../../../previews/30x16/dark/ascii-fg/mutsumi-ascii-fg-dark-8c.png) |
 
 ## 用法
 
@@ -34,7 +34,7 @@ cowsay -f "$PWD/cowfiles/30x16/dark/ascii-fg/mutsumi-ascii-fg-dark-tc.cow" "Hell
 
 - 不输出任何背景 SGR（48/49）。
 - `light` 主题取原图墨色；`dark` 主题改用浅色墨线，以适应暗色页面。
-- 详细设计、颜色与指标见 [`docs/30x16-report.md`](../../../../docs/30x16-report.md)
+- 详细设计、颜色与指标见 [`docs/capability-matrix-report.md`](../../../../docs/capability-matrix-report.md)
 
 ## 相关
 

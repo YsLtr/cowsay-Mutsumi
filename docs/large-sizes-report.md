@@ -1,8 +1,35 @@
 # cowsay-Mutsumi：从 30×16 线画到高还原字符画
 
-> 后续研究已收敛到 **30×16**，并按终端能力做了兼容矩阵；请优先查看 [`30x16-report.md`](30x16-report.md)。本文保留 59×30 / 79×40 的对照实验和失败方案记录。
+> **历史报告（仅作方法调查归档）**：本文写于能力矩阵统一之前，记录 30×16 → 59×30 / 79×40 的表示方法调查、失败方案与当时的指标。**当前版本的权威说明是 [`capability-matrix-report.md`](capability-matrix-report.md)**：30×16、59×30、79×40 三种尺寸现已共享同一套能力矩阵（每尺寸 85 个 cowfile，共 255 个），本文中的旧方法名和旧实验文件已被当前 profile / 文件取代。本文保留研究过程与历史数据，供回溯方法选择。
 
-> **路径说明**：本报告写于项目整理之前，文中的文件现已按 `tools/`、`cowfiles/<size>/<theme>/<mode>/`、`previews/`、`data/large/` 分类；`tools/classic/fit_ascii.py:NN` 的行号指整理前版本。当前入口见根目录 [README](../README.md)。
+> **路径说明**：本报告写于项目整理与能力矩阵统一之前。早期实验的 `tools/large/generate.py`、`tools/large/verify_variants.py`、`data/large/manifest.json`，以及 `cowfiles/<size>/<theme>/<mode>/` 下的 24 个旧变体均已移除；当前结构为 `cowfiles/<size>/<theme>/<profile>/`。`tools/large/benchmark.py` 与 `data/large/metrics.*` 保留，用于复现本文的指标表；`tools/classic/fit_ascii.py:NN` 的行号指整理前版本。当前入口见 [`capability-matrix-report.md`](capability-matrix-report.md) 与根目录 [README](../README.md)。
+
+## 旧方法 / 旧文件 → 当前矩阵的映射
+
+下表用于把本文中的旧方法名和旧实验文件对应到当前能力矩阵（`<size>` 为 `30x16` / `59x30` / `79x40`，`<theme>` 为 `light` / `dark`）。当前同一 profile 还提供 `16` / `8` / `16c` / `8c` 颜色深度；这里给出 `tc` 代表路径。
+
+| 旧方法 / 旧文件 | 当前矩阵等价物 |
+| --- | --- |
+| `lineart`（亮色） | `cowfiles/<size>/light/ascii-fg/mutsumi-ascii-fg-light-tc.cow`；需要经典粉彩取色（不做鲜艳度提升）时用 `cowfiles/<size>/light/legacy-lineart/portrait-color.cow` |
+| `lineart`（暗色） | `cowfiles/<size>/dark/ascii-fg/mutsumi-ascii-fg-dark-tc.cow`；经典暗色取色用 `cowfiles/<size>/dark/legacy-lineart/portrait-dark-color.cow` |
+| `lineart-mono` | `cowfiles/<size>/mono/legacy-lineart/portrait-mono.cow`（经典）或 `cowfiles/<size>/mono/ascii-mono/mutsumi-ascii-mono.cow`（矩阵版） |
+| `ascii-bg` | `cowfiles/<size>/<theme>/ascii-fgbg/mutsumi-ascii-fgbg-<theme>-tc.cow` |
+| `braille-bg` | `cowfiles/<size>/<theme>/braille-fgbg/mutsumi-braille-fgbg-<theme>-tc.cow` |
+| `braille-opt` | `cowfiles/<size>/<theme>/brailleopt-fgbg/mutsumi-brailleopt-fgbg-<theme>-tc.cow` |
+| `halfblock` | `cowfiles/<size>/<theme>/halfblock-fgbg/mutsumi-halfblock-fgbg-<theme>-tc.cow` |
+| `braille-fg` | `cowfiles/<size>/<theme>/braille-fg/mutsumi-braille-fg-<theme>-tc.cow`（profile 不变） |
+| `braille-mono` | `cowfiles/<size>/mono/braille-mono/mutsumi-braille-mono.cow`（profile 不变） |
+
+文中的旧实验文件名示例及其当前对应物：
+
+| 旧实验文件 | 当前矩阵等价物 |
+| --- | --- |
+| `mutsumi-braille-opt-79x40-dark.cow` | `cowfiles/79x40/dark/brailleopt-fgbg/mutsumi-brailleopt-fgbg-dark-tc.cow` |
+| `mutsumi-braille-bg-79x40-dark.cow` | `cowfiles/79x40/dark/braille-fgbg/mutsumi-braille-fgbg-dark-tc.cow` |
+| `mutsumi-ascii-bg-79x40-dark.cow` | `cowfiles/79x40/dark/ascii-fgbg/mutsumi-ascii-fgbg-dark-tc.cow` |
+| `mutsumi-lineart-79x40.cow` / `mutsumi-lineart-79x40-dark.cow` | `cowfiles/79x40/{light,dark}/ascii-fg/mutsumi-ascii-fg-{light,dark}-tc.cow`；经典取色用 `cowfiles/79x40/{light,dark}/legacy-lineart/portrait-{color,dark-color}.cow` |
+| `mutsumi-lineart-mono-79x40.cow` | `cowfiles/79x40/mono/legacy-lineart/portrait-mono.cow`（或 `cowfiles/79x40/mono/ascii-mono/mutsumi-ascii-mono.cow`） |
+| `mutsumi-halfblock-79x40.cow` | `cowfiles/79x40/{light,dark}/halfblock-fgbg/mutsumi-halfblock-fgbg-{light,dark}-tc.cow` |
 
 本报告分析现有 `tools/classic/fit_ascii.py` 的转换流程，调查并实测了几类更合适的图像 → 字符画方法，最后给出按使用场景分层的建议。所有实验都使用同一张 `assets/Mutsumi.jpg` 和同一个裁剪区域，因此数字可以直接横向比较。
 
@@ -14,15 +41,15 @@
 - **整体色彩/连续色调还原最好的是 half-block**：`halfblock-79x40` 为归一化 SSIM 0.815、ΔE 3.90，但边缘 SSIM 只有 0.683，观感更接近像素画而不是线画。
 - **强烈建议保留纯 ASCII 版本作为兼容性默认，同时提供 Unicode/truecolor 的高还原变体**。当前机器是 Ghostty + MesloLGS Nerd Font Mono，Ghostty 用内部 sprite 渲染 Braille、方块、制表符等字符（`ghostty +show-face --cp=0x2800` 会报告 internal sprites），因此这些变体在本机没有缺字/字体回退风险；换到其他终端则需要确认 Unicode 与 truecolor 支持。
 
-推荐文件（都位于 `cowfiles/`，已在真实 `cowsay`/`cowthink` 上校验）：
+当时的推荐文件（旧实验文件已移除；下表同时给出它们在当前矩阵中的等价物，实际路径为 `cowfiles/<size>/<theme>/<profile>/...-<theme>-tc.cow`）：
 
-| 目标 | 推荐 | 备选 |
+| 目标 | 当时推荐（旧文件） | 当前矩阵等价物 |
 | --- | --- | --- |
-| 最大还原度，仍是字符画 | `mutsumi-braille-opt-79x40-dark.cow` | 59×30 紧凑版 |
-| 线稿感 + 色彩 | `mutsumi-braille-bg-79x40-dark.cow` | `braille-fg-79x40-dark.cow` |
-| 坚持纯 ASCII 字符 | `mutsumi-ascii-bg-79x40-dark.cow` | `lineart-79x40-dark.cow` |
-| 最大色彩还原（像素画） | `mutsumi-halfblock-79x40.cow` | 59×30 版 |
-| 原项目兼容/小终端 | 现有的 `portrait-*.cow`（30×16） | `lineart-59x30` |
+| 最大还原度，仍是字符画 | `mutsumi-braille-opt-79x40-dark.cow` | `cowfiles/79x40/dark/brailleopt-fgbg/mutsumi-brailleopt-fgbg-dark-tc.cow`（59×30 同 profile） |
+| 线稿感 + 色彩 | `mutsumi-braille-bg-79x40-dark.cow` | `cowfiles/79x40/dark/braille-fgbg/mutsumi-braille-fgbg-dark-tc.cow`；只要前景则用 `.../dark/braille-fg/...` |
+| 坚持纯 ASCII 字符 | `mutsumi-ascii-bg-79x40-dark.cow` | `cowfiles/79x40/dark/ascii-fgbg/mutsumi-ascii-fgbg-dark-tc.cow`；无背景块用 `.../dark/ascii-fg/...` |
+| 最大色彩还原（像素画） | `mutsumi-halfblock-79x40.cow` | `cowfiles/79x40/dark/halfblock-fgbg/mutsumi-halfblock-fgbg-dark-tc.cow`（亮色终端用 `light` 目录） |
+| 原项目兼容/小终端 | 现有的 `portrait-*.cow`（30×16） | `cowfiles/30x16/{light,dark,mono}/legacy-lineart/portrait-*.cow`；59×30 等价物在 `cowfiles/59x30/...` |
 
 对比图：
 
@@ -138,7 +165,7 @@ FONT_PATH = '/usr/share/fonts/gnu-free/FreeMono.otf'
 
 #### H. 原始实现已经正确处理的部分
 
-- cowfile 是 Perl heredoc，`\`、`$`、`@` 必须转义；原项目 `escape()` 已处理。本报告扩展的手写 writer 在早期版本漏掉了“非彩色模式下对 `\o` 的转义”，cowsay 报 `Missing braces on \o{}`，现已修复并通过校验；这也是为什么 `tools/large/verify_variants.py` 要对每个文件跑真实 cowsay/cowthink。
+- cowfile 是 Perl heredoc，`\`、`$`、`@` 必须转义；原项目 `escape()` 已处理。本报告扩展的手写 writer 在早期版本漏掉了“非彩色模式下对 `\o` 的转义”，cowsay 报 `Missing braces on \o{}`，现已修复并通过校验。当时这也是 `tools/large/verify_variants.py` 要对每个文件跑真实 cowsay/cowthink 的原因；该脚本已随旧实验移除，当前由 `tools/compact/verify_compact.py` 校验全部矩阵文件。
 - `$thoughts` 只在 cowfile 头部出现，替换为 `\` 或 `o`；字符画行不含变量引用（除非转义后的 `$`）。
 - cowsay 只对消息做气泡排版，不会重新排版 cow；因此 79 列字符画可以放进 80 列终端，但气泡/终端宽度仍由用户消息决定。
 
@@ -212,6 +239,8 @@ FONT_PATH = '/usr/share/fonts/gnu-free/FreeMono.otf'
 | `braille-bg-79x40` | 34,746 B |
 | `braille-opt-79x40` | 50,219 B |
 | `halfblock-79x40` | 52,157 B |
+
+表中 `lineart-*` / `ascii-bg-*` / `braille-*` / `halfblock-*` 是当时旧实验文件的大小；这些文件已移除，当前矩阵对应物的字节数见各尺寸 manifest（路径与数值不完全相同）。
 
 Unicode/truecolor 变体因为每格有 BMP 字形和多组 SGR 颜色，文件大于原 ASCII 版本，但最大也只有约 52 KB；对 cowsay 没有实际压力。
 
@@ -382,20 +411,20 @@ Unicode/truecolor 变体因为每格有 BMP 字形和多组 SGR 颜色，文件�
 
 #### 坚持纯 ASCII 字符
 
-1. **小终端/保持原项目兼容**：继续使用现有 `portrait-*.cow`（30×16）。这是最紧凑、可移植、审美的基线。
-2. **想要更好的纯 ASCII 还原**：使用 `mutsumi-ascii-bg-79x40-dark.cow`（亮色终端用无 `-dark` 版本）。字符仍是 ASCII，新增的是 truecolor 背景；颜色和整体相似度提升最大。
-3. **只要线稿、不要色块**：`mutsumi-lineart-79x40-dark.cow`（或 59×30）。注意 79×40 的细线在暗色下颜色偏淡是正常的——暗色模式原项目用的是“浅色填充色”而不是深墨色；强烈需要高对比线稿时用 `ascii-bg`。
-4. **纯单色**：`mutsumi-lineart-mono-79x40.cow`（纯 ASCII，无 ANSI，跟随终端默认前景色）。
+1. **小终端/保持原项目兼容**：继续使用现有 `portrait-*.cow`（30×16）。这是最紧凑、可移植、审美的基线。当前矩阵中 30×16 位于 `cowfiles/30x16/{light,dark,mono}/legacy-lineart/`，59×30 / 79×40 的同类文件位于各自尺寸目录。
+2. **想要更好的纯 ASCII 还原**：使用 `cowfiles/79x40/dark/ascii-fgbg/mutsumi-ascii-fgbg-dark-tc.cow`（亮色终端用 `light` 目录下的同名文件）。字符仍是 ASCII，新增的是 truecolor 背景；颜色和整体相似度提升最大。
+3. **只要线稿、不要色块**：`cowfiles/79x40/dark/ascii-fg/mutsumi-ascii-fg-dark-tc.cow`（或 59×30 同路径）。当时 79×40 的暗色细线偏淡是正常的——旧暗色模式用的是“浅色填充色”而不是深墨色；当前矩阵的暗色 `ascii-fg` 会约束墨线与 `#1e1e1e` 的对比度，需要背景色块时用 `ascii-fgbg`。
+4. **纯单色**：`cowfiles/79x40/mono/legacy-lineart/portrait-mono.cow`（纯 ASCII，无 ANSI，跟随终端默认前景色），或 `cowfiles/79x40/mono/ascii-mono/mutsumi-ascii-mono.cow`（矩阵版）。
 
 #### 接受 Unicode（但仍然想要线画感）
 
-1. **综合推荐**：`mutsumi-braille-bg-79x40-dark.cow`；59×30 终端用 `mutsumi-braille-bg-59x30-dark.cow`。
-2. **只要线、不要背景填充**：`mutsumi-braille-fg-79x40-dark.cow`。
-3. **最大还原度、点阵照片感**：`mutsumi-braille-opt-79x40-dark.cow`（或 59×30 版）。
+1. **综合推荐**：`cowfiles/79x40/dark/braille-fgbg/mutsumi-braille-fgbg-dark-tc.cow`；59×30 终端用 `cowfiles/59x30/dark/braille-fgbg/mutsumi-braille-fgbg-dark-tc.cow`。
+2. **只要线、不要背景填充**：`cowfiles/79x40/dark/braille-fg/mutsumi-braille-fg-dark-tc.cow`。
+3. **最大还原度、点阵照片感**：`cowfiles/79x40/dark/brailleopt-fgbg/mutsumi-brailleopt-fgbg-dark-tc.cow`（或 59×30 同 profile）。
 
 #### 接受像素画（最大色彩/整体还原）
 
-- `mutsumi-halfblock-79x40.cow`，小窗口用 `mutsumi-halfblock-59x30.cow`。它在亮/暗终端都能显示（透明背景 cutout），但深色主题下最外圈深色轮廓对比度较低是位图表示的固有特性。
+- `cowfiles/79x40/dark/halfblock-fgbg/mutsumi-halfblock-fgbg-dark-tc.cow`（亮色终端用 `light` 目录），小窗口用 59×30 对应文件。旧实验只有亮色 halfblock；当前矩阵的 `halfblock-fgbg` 同时提供 light / dark。它在亮/暗终端都能显示（透明背景 cutout），但深色主题下最外圈深色轮廓对比度较低是位图表示的固有特性。
 
 ### 4.2 暗色终端注意事项
 
@@ -404,7 +433,7 @@ Unicode/truecolor 变体因为每格有 BMP 字形和多组 SGR 颜色，文件�
   - 纯线稿/Braille fg：用浅色填充色/提亮颜色，保色相；
   - 带背景色的变体：只提升落在透明终端背景上的 glyph；有浅色背景的单元保持深墨线，避免“白字盖在浅色块上”；
   - cutout 透明背景：不把原图的白页面渲染成大矩形。
-- half-block 没有单独的 dark 变体；它是源图颜色的像素表示，透明区域用终端背景，深色轮廓在深色背景上的可见性由原图颜色决定。需要更强轮廓时请用 Braille/ASCII-bg。
+- half-block 在当时的旧实验中没有单独的 dark 变体；它是源图颜色的像素表示，透明区域用终端背景，深色轮廓在深色背景上的可见性由原图颜色决定。当前矩阵的 `halfblock-fgbg` 已有 light / dark 两套，但两套的像素内容相同（仅主题标记不同），暗色差异来自终端暗页面和透明区域；需要更强轮廓时请用 Braille/ASCII 的 fgbg 版本。
 
 ### 4.3 分辨率选择
 
@@ -412,8 +441,8 @@ Unicode/truecolor 变体因为每格有 BMP 字形和多组 SGR 颜色，文件�
 | --- | --- |
 | 经典 80 列 × 24 行小终端 | 保持 30×16 原版（59×30 加气泡后约 35 行，放不下 24 行终端） |
 | 80 列 × 40+ 行常见终端 | 59×30 平衡；79×40 的宽度正好 80 列，但加气泡后总高度约 45 行 |
-| 大窗口/截图/展示 | 79×40 的 `braille-opt` 或 `halfblock` |
-| CI/脚本嵌入 | 30×16 原版或 `lineart-mono-79x40`（文件小、无 ANSI） |
+| 大窗口/截图/展示 | 79×40 的 `brailleopt-fgbg` 或 `halfblock-fgbg` |
+| CI/脚本嵌入 | 30×16 原版或 `cowfiles/79x40/mono/legacy-lineart/portrait-mono.cow`（旧 `lineart-mono-79x40`；文件小、无 ANSI） |
 
 79 列字符画本身占满 80 列终端（无左右边距），气泡在上方独立排版；如果终端只有 79 列或消息很长，需要 `-W` 控制气泡宽度或改用 59×30。
 
@@ -425,7 +454,7 @@ Unicode/truecolor 变体因为每格有 BMP 字形和多组 SGR 颜色，文件�
 2. 抽出一个 `Candidate`/`render`/`write_cow` 抽象（已在 `textart.py` 给出）；
 3. 如果保留 `alphabet` 默认，用可配置字体；`--check` 的方向测试不要绑定某一字体的固定字号；
 4. 给 `tools/classic/verify.py` 增加 UTF-8 解码、ANSI 去除、背景色/透明背景支持，以及至少一个无颜色的校验分支；
-5. 在 CI 里运行 `benchmark.py` 的指标，防止换图/换字体后回退；再加 `verify_variants.py` 的真实 cowsay 校验。
+5. 在 CI 里运行 `benchmark.py` 的指标，防止换图/换字体后回退；再加真实 cowsay/cowthink 校验（当时建议的 `verify_variants.py` 已移除，当前由 `tools/compact/verify_compact.py` 承担）。
 
 ---
 
@@ -448,29 +477,34 @@ uv venv /tmp/cowsay-venv --python 3.12
 uv pip install --python /tmp/cowsay-venv/bin/python numpy pillow scikit-image scipy
 # 下面的命令把 python 视为 /tmp/cowsay-venv/bin/python，或直接写全路径
 
-python tools/large/benchmark.py      # 指标表 → data/large/metrics.json / metrics.md
-python tools/large/generate.py       # 24 个变体 → cowfiles/<size>/<theme>/<mode>/，预览 → previews/
-python tools/large/verify_variants.py  # 用真实 cowsay/cowthink 校验全部变体
+# 历史方法调查指标（本文表格）→ data/large/metrics.json / metrics.md
+python tools/large/benchmark.py
+
+# 当时生成 / 校验 24 个旧实验变体的脚本已移除；当前矩阵改用：
+python tools/compact/generate_compact.py     # 三种尺寸的矩阵、预览与 manifest
+python tools/compact/verify_compact.py       # 真实 cowsay/cowthink + 能力断言
+python tools/compact/benchmark_compact.py    # data/<size>/metrics.*
+
 python tools/classic/fit_ascii.py --check        # 原生成器自检（已修复字体问题）
 python tools/classic/fit_ascii.py --lineart      # 复现原 30×16 输出；应保持原文件内容
 ```
 
-`tools/large/generate.py` 生成的文件清单和精确字节数见 `data/large/manifest.json`。当前校验结果：24 个 cowfile 全部通过 cowsay 与 cowthink。
+当时 `tools/large/generate.py` 生成的 24 个旧变体与 `data/large/manifest.json` 已移除；本文的指标保留在 `data/large/metrics.*`。当前 255 个 cowfile 的清单、校验结果和指标见 [`capability-matrix-report.md`](capability-matrix-report.md)。
 
 ### 5.3 本报告新增/修改的文件
 
-| 路径 | 说明 |
+| 路径 | 状态 / 说明 |
 | --- | --- |
-| `tools/textart.py` | 核心算法：ASCII 线稿、ASCII+bg、Braille、最优双色 Braille、half-block、cutout、暗色对比度、cow 写出 |
-| `tools/large/benchmark.py` | 指标计算与表格 |
-| `tools/large/generate.py` | 生成变体、预览、对比图、manifest |
-| `tools/large/verify_variants.py` | UTF-8/ANSI/几何校验 |
-| `cowfiles/{59x30,79x40}/<theme>/<mode>/*.cow` | 24 个可用的 cowfile |
-| `previews/compare/compare-*.png` | 浅色/深色/59×30 对比图 |
-| `data/large/metrics.json` / `metrics.md` | 原始指标 |
-| `data/large/manifest.json` | 变体元数据、期望字符画 |
+| `tools/textart.py` | 仍保留；核心算法（ASCII 线稿、ASCII+bg、Braille、最优双色 Braille、half-block、cutout、暗色对比度、cow 写出），当前 compact 生成器也复用它 |
+| `tools/large/benchmark.py` | 仍保留；指标计算与表格 |
+| `tools/large/generate.py` | **已删除**；由 `tools/compact/generate_compact.py` 取代 |
+| `tools/large/verify_variants.py` | **已删除**；由 `tools/compact/verify_compact.py` 取代 |
+| 旧实验的 24 个 cowfile（59×30 / 79×40） | 已移除；当前为 `cowfiles/<size>/<theme>/<profile>/` 下的 255 个文件 |
+| `previews/compare/compare-*.png` | 历史快照，仍保留 |
+| `data/large/metrics.json` / `metrics.md` | 历史指标，仍保留 |
+| `data/large/manifest.json` | **已删除**；当前文件元数据见 `data/{30x16,59x30,79x40}/manifest.json` |
 | `tools/classic/fit_ascii.py` | 修复字体回退和自检；线稿输出不变 |
-| [`README.md`](../README.md) | 增加本研究的入口与推荐 |
+| [`README.md`](../README.md) | 已随当前矩阵重写；当前文档见 [`capability-matrix-report.md`](capability-matrix-report.md) |
 
 ---
 

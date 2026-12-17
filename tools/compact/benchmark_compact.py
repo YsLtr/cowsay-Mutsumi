@@ -1,12 +1,13 @@
-"""Metrics for the 30x16 capability matrix.
+"""Metrics for the capability matrix of every supported size.
 
-Writes metrics.md / metrics.json.  The light-paper table compares each profile
-with the reference illustration; the colour-depth table compares the 256/16/8
-versions with the same profile's truecolor render (so it measures colour loss,
-not image fidelity).
+Writes data/<size>/metrics.md and metrics.json.  The light-paper table
+compares each profile with the reference illustration; the colour-depth table
+compares the 16-bit / 8-bit / ANSI 16 / ANSI 8 versions with the same profile's
+truecolor render (so it measures colour loss, not image fidelity).
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -46,11 +47,12 @@ def img_diff(a: Image.Image, b: Image.Image):
     return s, float(de.mean())
 
 
-def main():
+def run_size(size: str):
+    cols, nrows = cl.SIZES[size]
     # ---------------- light-paper truecolor profile table -----------------
     rows = []
     for profile in cl.PROFILES:
-        cand = cl.render_candidate(profile, 'light', 'tc')
+        cand = cl.render_candidate(profile, 'light', 'tc', cols=cols, rows=nrows)
         img = ta.render(cand, paper=WHITE)
         src = ta.image.resize(img.size, Image.LANCZOS)
         m = metric(img, src)
@@ -72,10 +74,12 @@ def main():
         themes = (('light', 'dark') if info['theme'] and
                   profile not in cl.LIGHT_ONLY_PROFILES else ('light',))
         for theme in themes:
-            tc = ta.render(cl.render_candidate(profile, theme, 'tc'),
+            tc = ta.render(cl.render_candidate(profile, theme, 'tc',
+                                               cols=cols, rows=nrows),
                            paper=paper(profile, theme))
             for depth in DEPTHS:
-                q = ta.render(cl.render_candidate(profile, theme, depth),
+                q = ta.render(cl.render_candidate(profile, theme, depth,
+                                                  cols=cols, rows=nrows),
                               paper=paper(profile, theme))
                 s, de = img_diff(q, tc)
                 depth_rows.append({'profile': profile, 'theme': theme,
@@ -128,14 +132,31 @@ def main():
                      and r['theme'] == theme and r['depth'] == depth][0]
                 vals.append(f"{d['de76']:.2f}")
             lines.append(f"| {profile} / {theme} | " + ' | '.join(vals) + ' |')
-    out = ROOT / 'data' / '30x16'
+    out = ROOT / 'data' / size
     out.mkdir(parents=True, exist_ok=True)
     (out / 'metrics.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     (out / 'metrics.json').write_text(
         json.dumps({'profiles': rows, 'depth_loss': depth_rows,
                     'depth_summary': depth_summary}, indent=2),
         encoding='utf-8')
-    print('\nwrote metrics.md and metrics.json')
+    print(f'wrote data/{size}/metrics.md and metrics.json')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--sizes', '--size', dest='sizes',
+                    default=','.join(cl.SIZES),
+                    help='comma separated sizes (default: all)')
+    args = ap.parse_args()
+    sizes = tuple(dict.fromkeys(
+        s.strip().replace('\u00d7', 'x') for s in args.sizes.split(',')
+        if s.strip()))
+    for size in sizes:
+        if size not in cl.SIZES:
+            raise SystemExit(f'unknown size: {size}')
+    for size in sizes:
+        print(f'== {size} ==')
+        run_size(size)
 
 
 if __name__ == '__main__':

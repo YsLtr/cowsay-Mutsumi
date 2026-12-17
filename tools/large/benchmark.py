@@ -1,4 +1,9 @@
-"""Quantitative comparison of the candidate character-art renderers.
+"""Historical cross-size comparison of the early character-art methods.
+
+This survey predates the unified capability matrix (30x16/59x30/79x40 each
+with the same 82 profiles + legacy line art); current cowfile generation,
+verification and per-size metrics live in ``tools/compact/``.  This script
+remains to reproduce the tables in docs/large-sizes-report.md.
 
 Metrics (all against the same crop, rendered at the candidate's real cell
 resolution and also normalised to 512 px wide so different grid sizes can be

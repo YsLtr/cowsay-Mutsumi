@@ -1,8 +1,10 @@
-"""Pick a 30x16 cowfile for a terminal capability profile.
+"""Pick a cowfile for a terminal capability profile and output size.
 
 Examples:
     # dark Ghostty: truecolor fg+bg and Unicode
     python tools/compact/choose.py --unicode --theme dark --fg tc --bg tc
+    # same profile at the larger 59x30 / 79x40 resolutions
+    python tools/compact/choose.py --size 79x40 --unicode --theme dark --fg tc --bg tc
     # no background blocks, Unicode, foreground only
     python tools/compact/choose.py --unicode --fg 8 --bg none
     # only background colours, no foreground colours, no default-fg reliance
@@ -15,7 +17,8 @@ Depth suffixes mean bit depths: ``tc`` (24-bit), ``16`` (16-bit RGB565),
 (16 colours) and ``8c`` (8 colours).  The legacy alias ``256`` maps to ``8``.
 
 ``choose()`` returns a repository-relative path under
-``cowfiles/30x16/<theme>/<profile>/``; the CLI prints it as an absolute path.
+``cowfiles/<size>/<theme>/<profile>/``; the CLI prints it as an absolute path.
+The default size is 30x16; 59x30 and 79x40 have the same capability matrix.
 Use ``--no-default-fg`` when the terminal's default text colour cannot be
 relied on to contrast with background blocks (e.g. unknown/custom theme);
 the selector then returns the background-only colour mosaic.
@@ -30,14 +33,15 @@ ROOT = HERE.parents[1]
 
 
 def choose(fg: str, bg: str, unicode_ok: bool, theme: str,
-           style: str = 'auto', default_fg_ok: bool = True) -> str:
-    """Return the repository-relative path of the matching 30x16 cowfile."""
+           style: str = 'auto', default_fg_ok: bool = True,
+           size: str = '30x16') -> str:
+    """Return the repository-relative path of the matching cowfile."""
     aliases = {'256': '8'}
     fg = aliases.get(fg, fg)
     bg = aliases.get(bg, bg)
 
     def path(profile: str, theme_dir: str, name: str) -> str:
-        return f'cowfiles/30x16/{theme_dir}/{profile}/{name}'
+        return f'cowfiles/{size}/{theme_dir}/{profile}/{name}'
 
     fg = fg if fg != 'none' else 'none'
     bg = bg if bg != 'none' else 'none'
@@ -94,6 +98,10 @@ def main():
     ap.add_argument('--ascii', action='store_true', help='ASCII-only terminal')
     ap.add_argument('--theme', default='dark', choices=('light', 'dark'),
                     help='terminal background (default dark)')
+    ap.add_argument('--size', default='30x16',
+                    choices=('30x16', '59x30', '79x40'),
+                    help='art resolution (default 30x16); all sizes share the '
+                         'same capability matrix')
     ap.add_argument('--style', default='auto',
                     choices=('auto', 'lineart', 'opt', 'pixel'),
                     help='Unicode art preference for fg+bg (default auto=optimal Braille)')
@@ -105,11 +113,12 @@ def main():
         raise SystemExit('use either --unicode or --ascii')
     unicode_ok = bool(args.unicode) and not args.ascii
     relpath = choose(args.fg, args.bg, unicode_ok, args.theme, args.style,
-                     not args.no_default_fg)
+                     not args.no_default_fg, args.size)
     path = ROOT / relpath
     if not path.exists():
         raise SystemExit(f'missing variant: {path}\n'
-                         f'Regenerate with: python {HERE / "generate_compact.py"}')
+                         f'Regenerate with: python {HERE / "generate_compact.py"} '
+                         f'--sizes {args.size}')
     print(path)
 
 

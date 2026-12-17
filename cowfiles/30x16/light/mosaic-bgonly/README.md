@@ -18,11 +18,11 @@
 
 | 深度 | 文件 | 大小 | 预览 |
 | --- | --- | ---: | --- |
-| tc（24-bit） | [`mutsumi-mosaic-bgonly-light-tc.cow`](mutsumi-mosaic-bgonly-light-tc.cow) | 4,369 B | ![mutsumi-mosaic-bgonly-light-tc](../../../../previews/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-tc.png) |
-| 16-bit（RGB565） | [`mutsumi-mosaic-bgonly-light-16.cow`](mutsumi-mosaic-bgonly-light-16.cow) | 4,096 B | ![mutsumi-mosaic-bgonly-light-16](../../../../previews/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-16.png) |
-| 8-bit（256 色） | [`mutsumi-mosaic-bgonly-light-8.cow`](mutsumi-mosaic-bgonly-light-8.cow) | 2,450 B | ![mutsumi-mosaic-bgonly-light-8](../../../../previews/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-8.png) |
-| ANSI 16 色（4-bit） | [`mutsumi-mosaic-bgonly-light-16c.cow`](mutsumi-mosaic-bgonly-light-16c.cow) | 1,623 B | ![mutsumi-mosaic-bgonly-light-16c](../../../../previews/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-16c.png) |
-| ANSI 8 色（3-bit） | [`mutsumi-mosaic-bgonly-light-8c.cow`](mutsumi-mosaic-bgonly-light-8c.cow) | 1,512 B | ![mutsumi-mosaic-bgonly-light-8c](../../../../previews/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-8c.png) |
+| tc（24-bit） | [`mutsumi-mosaic-bgonly-light-tc.cow`](mutsumi-mosaic-bgonly-light-tc.cow) | 4,381 B | ![mutsumi-mosaic-bgonly-light-tc](../../../../previews/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-tc.png) |
+| 16-bit（RGB565） | [`mutsumi-mosaic-bgonly-light-16.cow`](mutsumi-mosaic-bgonly-light-16.cow) | 4,108 B | ![mutsumi-mosaic-bgonly-light-16](../../../../previews/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-16.png) |
+| 8-bit（256 色） | [`mutsumi-mosaic-bgonly-light-8.cow`](mutsumi-mosaic-bgonly-light-8.cow) | 2,462 B | ![mutsumi-mosaic-bgonly-light-8](../../../../previews/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-8.png) |
+| ANSI 16 色（4-bit） | [`mutsumi-mosaic-bgonly-light-16c.cow`](mutsumi-mosaic-bgonly-light-16c.cow) | 1,635 B | ![mutsumi-mosaic-bgonly-light-16c](../../../../previews/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-16c.png) |
+| ANSI 8 色（3-bit） | [`mutsumi-mosaic-bgonly-light-8c.cow`](mutsumi-mosaic-bgonly-light-8c.cow) | 1,524 B | ![mutsumi-mosaic-bgonly-light-8c](../../../../previews/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-8c.png) |
 
 ## 用法
 
@@ -34,7 +34,7 @@ cowsay -f "$PWD/cowfiles/30x16/light/mosaic-bgonly/mutsumi-mosaic-bgonly-light-t
 
 - 画面由空格和背景色块组成，没有可见字符。
 - 不依赖终端默认前景色，适合未知主题或无前景色能力的终端。
-- 详细设计、颜色与指标见 [`docs/30x16-report.md`](../../../../docs/30x16-report.md)
+- 详细设计、颜色与指标见 [`docs/capability-matrix-report.md`](../../../../docs/capability-matrix-report.md)
 
 ## 相关
 

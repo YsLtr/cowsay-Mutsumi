@@ -17,7 +17,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 701,
+    "bytes": 713,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___",
@@ -56,7 +56,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1153,
+    "bytes": 1165,
     "nonblank_cells": 233,
     "expected_art": [
       "           ⢀⣠⣴⣶⠾⠿⠿⠿⠿⠿⠿⢷⣶⣦⣤⣀⡀",
@@ -94,7 +94,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 2579,
+    "bytes": 2591,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -132,7 +132,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 2393,
+    "bytes": 2405,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -170,7 +170,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1757,
+    "bytes": 1769,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -208,7 +208,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1235,
+    "bytes": 1247,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -246,7 +246,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1232,
+    "bytes": 1244,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -284,7 +284,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 2812,
+    "bytes": 2824,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -322,7 +322,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 2672,
+    "bytes": 2684,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -360,7 +360,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1773,
+    "bytes": 1785,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -398,7 +398,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1335,
+    "bytes": 1347,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -436,7 +436,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1008,
+    "bytes": 1020,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -474,7 +474,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 4459,
+    "bytes": 4471,
     "nonblank_cells": 233,
     "expected_art": [
       "           ⢀⣠⣴⣶⠾⠿⠿⠿⠿⠿⠿⢷⣶⣦⣤⣀⡀  ",
@@ -512,7 +512,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 4033,
+    "bytes": 4045,
     "nonblank_cells": 233,
     "expected_art": [
       "           ⢀⣠⣴⣶⠾⠿⠿⠿⠿⠿⠿⢷⣶⣦⣤⣀⡀  ",
@@ -550,7 +550,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 2699,
+    "bytes": 2711,
     "nonblank_cells": 233,
     "expected_art": [
       "           ⢀⣠⣴⣶⠾⠿⠿⠿⠿⠿⠿⢷⣶⣦⣤⣀⡀  ",
@@ -588,7 +588,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1813,
+    "bytes": 1825,
     "nonblank_cells": 233,
     "expected_art": [
       "           ⢀⣠⣴⣶⠾⠿⠿⠿⠿⠿⠿⢷⣶⣦⣤⣀⡀  ",
@@ -626,7 +626,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1792,
+    "bytes": 1804,
     "nonblank_cells": 233,
     "expected_art": [
       "           ⢀⣠⣴⣶⠾⠿⠿⠿⠿⠿⠿⢷⣶⣦⣤⣀⡀  ",
@@ -664,7 +664,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 4898,
+    "bytes": 4910,
     "nonblank_cells": 233,
     "expected_art": [
       "           ⢀⣠⣴⣶⠾⠿⠿⠿⠿⠿⠿⢷⣶⣦⣤⣀⡀  ",
@@ -702,7 +702,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 4618,
+    "bytes": 4630,
     "nonblank_cells": 233,
     "expected_art": [
       "           ⢀⣠⣴⣶⠾⠿⠿⠿⠿⠿⠿⢷⣶⣦⣤⣀⡀  ",
@@ -740,7 +740,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 3035,
+    "bytes": 3047,
     "nonblank_cells": 233,
     "expected_art": [
       "           ⢀⣠⣴⣶⠾⠿⠿⠿⠿⠿⠿⢷⣶⣦⣤⣀⡀  ",
@@ -778,7 +778,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 2039,
+    "bytes": 2051,
     "nonblank_cells": 233,
     "expected_art": [
       "           ⢀⣠⣴⣶⠾⠿⠿⠿⠿⠿⠿⢷⣶⣦⣤⣀⡀  ",
@@ -816,7 +816,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1454,
+    "bytes": 1466,
     "nonblank_cells": 233,
     "expected_art": [
       "           ⢀⣠⣴⣶⠾⠿⠿⠿⠿⠿⠿⢷⣶⣦⣤⣀⡀  ",
@@ -854,7 +854,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 3382,
+    "bytes": 3394,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -892,7 +892,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 3002,
+    "bytes": 3014,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -930,7 +930,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1822,
+    "bytes": 1834,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -968,7 +968,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1238,
+    "bytes": 1250,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -1006,7 +1006,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1096,
+    "bytes": 1108,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -1044,7 +1044,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 3268,
+    "bytes": 3280,
     "nonblank_cells": 222,
     "expected_art": [
       "           ⢀⣠⣴⣶⠶⠶⠶⠿⠿⠿⠷⠶⣶⣦⣤⣀   ",
@@ -1082,7 +1082,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 3072,
+    "bytes": 3084,
     "nonblank_cells": 222,
     "expected_art": [
       "           ⢀⣠⣴⣶⠶⠶⠶⠿⠿⠿⠷⠶⣶⣦⣤⣀   ",
@@ -1120,7 +1120,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 2250,
+    "bytes": 2262,
     "nonblank_cells": 222,
     "expected_art": [
       "           ⢀⣠⣴⣶⠶⠶⠶⠿⠿⠿⠷⠶⣶⣦⣤⣀   ",
@@ -1158,7 +1158,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1674,
+    "bytes": 1686,
     "nonblank_cells": 222,
     "expected_art": [
       "           ⢀⣠⣴⣶⠶⠶⠶⠿⠿⠿⠷⠶⣶⣦⣤⣀   ",
@@ -1196,7 +1196,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1628,
+    "bytes": 1640,
     "nonblank_cells": 222,
     "expected_art": [
       "           ⢀⣠⣴⣶⠶⠶⠶⠿⠿⠿⠷⠶⣶⣦⣤⣀   ",
@@ -1234,7 +1234,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 4369,
+    "bytes": 4381,
     "nonblank_cells": 0,
     "expected_art": [
       "                              ",
@@ -1272,7 +1272,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 4096,
+    "bytes": 4108,
     "nonblank_cells": 0,
     "expected_art": [
       "                              ",
@@ -1310,7 +1310,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 2450,
+    "bytes": 2462,
     "nonblank_cells": 0,
     "expected_art": [
       "                              ",
@@ -1348,7 +1348,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1623,
+    "bytes": 1635,
     "nonblank_cells": 0,
     "expected_art": [
       "                              ",
@@ -1386,7 +1386,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1512,
+    "bytes": 1524,
     "nonblank_cells": 0,
     "expected_art": [
       "                              ",
@@ -1424,7 +1424,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 4367,
+    "bytes": 4379,
     "nonblank_cells": 0,
     "expected_art": [
       "                              ",
@@ -1462,7 +1462,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 4094,
+    "bytes": 4106,
     "nonblank_cells": 0,
     "expected_art": [
       "                              ",
@@ -1500,7 +1500,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 2448,
+    "bytes": 2460,
     "nonblank_cells": 0,
     "expected_art": [
       "                              ",
@@ -1538,7 +1538,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1621,
+    "bytes": 1633,
     "nonblank_cells": 0,
     "expected_art": [
       "                              ",
@@ -1576,7 +1576,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1510,
+    "bytes": 1522,
     "nonblank_cells": 0,
     "expected_art": [
       "                              ",
@@ -1614,7 +1614,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 5015,
+    "bytes": 5027,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -1652,7 +1652,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 4357,
+    "bytes": 4369,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -1690,7 +1690,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 2619,
+    "bytes": 2631,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -1728,7 +1728,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1519,
+    "bytes": 1531,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -1766,7 +1766,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1402,
+    "bytes": 1414,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -1804,7 +1804,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 4342,
+    "bytes": 4354,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -1842,7 +1842,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 3941,
+    "bytes": 3953,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -1880,7 +1880,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 2301,
+    "bytes": 2313,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -1918,7 +1918,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1499,
+    "bytes": 1511,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -1956,7 +1956,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1424,
+    "bytes": 1436,
     "nonblank_cells": 184,
     "expected_art": [
       "            /__--------___    ",
@@ -1994,7 +1994,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 6095,
+    "bytes": 6107,
     "nonblank_cells": 222,
     "expected_art": [
       "           ⢀⣠⣴⣶⠶⠶⠶⠿⠿⠿⠷⠶⣶⣦⣤⣀   ",
@@ -2032,7 +2032,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 5477,
+    "bytes": 5489,
     "nonblank_cells": 222,
     "expected_art": [
       "           ⢀⣠⣴⣶⠶⠶⠶⠿⠿⠿⠷⠶⣶⣦⣤⣀   ",
@@ -2070,7 +2070,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 3677,
+    "bytes": 3689,
     "nonblank_cells": 222,
     "expected_art": [
       "           ⢀⣠⣴⣶⠶⠶⠶⠿⠿⠿⠷⠶⣶⣦⣤⣀   ",
@@ -2108,7 +2108,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 2213,
+    "bytes": 2225,
     "nonblank_cells": 222,
     "expected_art": [
       "           ⢀⣠⣴⣶⠶⠶⠶⠿⠿⠿⠷⠶⣶⣦⣤⣀   ",
@@ -2146,7 +2146,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 2180,
+    "bytes": 2192,
     "nonblank_cells": 222,
     "expected_art": [
       "           ⢀⣠⣴⣶⠶⠶⠶⠿⠿⠿⠷⠶⣶⣦⣤⣀   ",
@@ -2184,7 +2184,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 5886,
+    "bytes": 5898,
     "nonblank_cells": 222,
     "expected_art": [
       "           ⢀⣠⣴⣶⠶⠶⠶⠿⠿⠿⠷⠶⣶⣦⣤⣀   ",
@@ -2222,7 +2222,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 5351,
+    "bytes": 5363,
     "nonblank_cells": 222,
     "expected_art": [
       "           ⢀⣠⣴⣶⠶⠶⠶⠿⠿⠿⠷⠶⣶⣦⣤⣀   ",
@@ -2260,7 +2260,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 3124,
+    "bytes": 3136,
     "nonblank_cells": 222,
     "expected_art": [
       "           ⢀⣠⣴⣶⠶⠶⠶⠿⠿⠿⠷⠶⣶⣦⣤⣀   ",
@@ -2298,7 +2298,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 2097,
+    "bytes": 2109,
     "nonblank_cells": 222,
     "expected_art": [
       "           ⢀⣠⣴⣶⠶⠶⠶⠿⠿⠿⠷⠶⣶⣦⣤⣀   ",
@@ -2336,7 +2336,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 1932,
+    "bytes": 1944,
     "nonblank_cells": 222,
     "expected_art": [
       "           ⢀⣠⣴⣶⠶⠶⠶⠿⠿⠿⠷⠶⣶⣦⣤⣀   ",
@@ -2374,7 +2374,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 10926,
+    "bytes": 10938,
     "nonblank_cells": 253,
     "expected_art": [
       "           ⢀⣀⠛⢉⠶⠶⠶⠶⠒⠶⠶⠶⡉⠛⣄⣀⡀  ",
@@ -2412,7 +2412,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 10793,
+    "bytes": 10805,
     "nonblank_cells": 253,
     "expected_art": [
       "           ⢀⣀⠛⢉⠶⠶⠶⠶⠒⠶⠶⠶⡉⠛⣄⣀⡀  ",
@@ -2450,7 +2450,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 5948,
+    "bytes": 5960,
     "nonblank_cells": 253,
     "expected_art": [
       "           ⢀⣀⠛⢉⠶⠶⠶⠶⠒⠶⠶⠶⡉⠛⣄⣀⡀  ",
@@ -2488,7 +2488,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 3387,
+    "bytes": 3399,
     "nonblank_cells": 253,
     "expected_art": [
       "           ⢀⣀⠛⢉⠶⠶⠶⠶⠒⠶⠶⠶⡉⠛⣄⣀⡀  ",
@@ -2526,7 +2526,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 3040,
+    "bytes": 3052,
     "nonblank_cells": 253,
     "expected_art": [
       "           ⢀⣀⠛⢉⠶⠶⠶⠶⠒⠶⠶⠶⡉⠛⣄⣀⡀  ",
@@ -2564,7 +2564,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 10453,
+    "bytes": 10465,
     "nonblank_cells": 254,
     "expected_art": [
       "           ⢀⡤⢔⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡂⠤⣄⡀  ",
@@ -2602,7 +2602,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 10253,
+    "bytes": 10265,
     "nonblank_cells": 254,
     "expected_art": [
       "           ⢀⡤⢔⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡂⠤⣄⡀  ",
@@ -2640,7 +2640,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 5914,
+    "bytes": 5926,
     "nonblank_cells": 254,
     "expected_art": [
       "           ⢀⡤⢔⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡂⠤⣄⡀  ",
@@ -2678,7 +2678,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 3289,
+    "bytes": 3301,
     "nonblank_cells": 254,
     "expected_art": [
       "           ⢀⡤⢔⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡂⠤⣄⡀  ",
@@ -2716,7 +2716,7 @@
     "kind": "text",
     "cols": 30,
     "rows": 16,
-    "bytes": 2608,
+    "bytes": 2620,
     "nonblank_cells": 254,
     "expected_art": [
       "           ⢀⡤⢔⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡂⠤⣄⡀  ",
@@ -2754,7 +2754,7 @@
     "kind": "halfblock",
     "cols": 30,
     "rows": 16,
-    "bytes": 11382,
+    "bytes": 11394,
     "nonblank_cells": 425,
     "expected_art": [
       "            ▄▄▄▀▀▀▀▀▀▀▀▄▄▄    ",
@@ -2792,7 +2792,7 @@
     "kind": "halfblock",
     "cols": 30,
     "rows": 16,
-    "bytes": 11138,
+    "bytes": 11150,
     "nonblank_cells": 425,
     "expected_art": [
       "            ▄▄▄▀▀▀▀▀▀▀▀▄▄▄    ",
@@ -2830,7 +2830,7 @@
     "kind": "halfblock",
     "cols": 30,
     "rows": 16,
-    "bytes": 6361,
+    "bytes": 6373,
     "nonblank_cells": 425,
     "expected_art": [
       "            ▄▄▄▀▀▀▀▀▀▀▀▄▄▄    ",
@@ -2868,7 +2868,7 @@
     "kind": "halfblock",
     "cols": 30,
     "rows": 16,
-    "bytes": 3887,
+    "bytes": 3899,
     "nonblank_cells": 425,
     "expected_art": [
       "            ▄▄▄▀▀▀▀▀▀▀▀▄▄▄    ",
@@ -2906,7 +2906,7 @@
     "kind": "halfblock",
     "cols": 30,
     "rows": 16,
-    "bytes": 3442,
+    "bytes": 3454,
     "nonblank_cells": 425,
     "expected_art": [
       "            ▄▄▄▀▀▀▀▀▀▀▀▄▄▄    ",
@@ -2944,7 +2944,7 @@
     "kind": "halfblock",
     "cols": 30,
     "rows": 16,
-    "bytes": 11380,
+    "bytes": 11392,
     "nonblank_cells": 425,
     "expected_art": [
       "            ▄▄▄▀▀▀▀▀▀▀▀▄▄▄    ",
@@ -2982,7 +2982,7 @@
     "kind": "halfblock",
     "cols": 30,
     "rows": 16,
-    "bytes": 11136,
+    "bytes": 11148,
     "nonblank_cells": 425,
     "expected_art": [
       "            ▄▄▄▀▀▀▀▀▀▀▀▄▄▄    ",
@@ -3020,7 +3020,7 @@
     "kind": "halfblock",
     "cols": 30,
     "rows": 16,
-    "bytes": 6359,
+    "bytes": 6371,
     "nonblank_cells": 425,
     "expected_art": [
       "            ▄▄▄▀▀▀▀▀▀▀▀▄▄▄    ",
@@ -3058,7 +3058,7 @@
     "kind": "halfblock",
     "cols": 30,
     "rows": 16,
-    "bytes": 3885,
+    "bytes": 3897,
     "nonblank_cells": 425,
     "expected_art": [
       "            ▄▄▄▀▀▀▀▀▀▀▀▄▄▄    ",
@@ -3096,7 +3096,7 @@
     "kind": "halfblock",
     "cols": 30,
     "rows": 16,
-    "bytes": 3440,
+    "bytes": 3452,
     "nonblank_cells": 425,
     "expected_art": [
       "            ▄▄▄▀▀▀▀▀▀▀▀▄▄▄    ",

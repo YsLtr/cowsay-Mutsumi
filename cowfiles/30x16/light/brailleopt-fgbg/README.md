@@ -18,11 +18,11 @@
 
 | 深度 | 文件 | 大小 | 预览 |
 | --- | --- | ---: | --- |
-| tc（24-bit） | [`mutsumi-brailleopt-fgbg-light-tc.cow`](mutsumi-brailleopt-fgbg-light-tc.cow) | 10,926 B | ![mutsumi-brailleopt-fgbg-light-tc](../../../../previews/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-light-tc.png) |
-| 16-bit（RGB565） | [`mutsumi-brailleopt-fgbg-light-16.cow`](mutsumi-brailleopt-fgbg-light-16.cow) | 10,793 B | ![mutsumi-brailleopt-fgbg-light-16](../../../../previews/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-light-16.png) |
-| 8-bit（256 色） | [`mutsumi-brailleopt-fgbg-light-8.cow`](mutsumi-brailleopt-fgbg-light-8.cow) | 5,948 B | ![mutsumi-brailleopt-fgbg-light-8](../../../../previews/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-light-8.png) |
-| ANSI 16 色（4-bit） | [`mutsumi-brailleopt-fgbg-light-16c.cow`](mutsumi-brailleopt-fgbg-light-16c.cow) | 3,387 B | ![mutsumi-brailleopt-fgbg-light-16c](../../../../previews/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-light-16c.png) |
-| ANSI 8 色（3-bit） | [`mutsumi-brailleopt-fgbg-light-8c.cow`](mutsumi-brailleopt-fgbg-light-8c.cow) | 3,040 B | ![mutsumi-brailleopt-fgbg-light-8c](../../../../previews/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-light-8c.png) |
+| tc（24-bit） | [`mutsumi-brailleopt-fgbg-light-tc.cow`](mutsumi-brailleopt-fgbg-light-tc.cow) | 10,938 B | ![mutsumi-brailleopt-fgbg-light-tc](../../../../previews/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-light-tc.png) |
+| 16-bit（RGB565） | [`mutsumi-brailleopt-fgbg-light-16.cow`](mutsumi-brailleopt-fgbg-light-16.cow) | 10,805 B | ![mutsumi-brailleopt-fgbg-light-16](../../../../previews/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-light-16.png) |
+| 8-bit（256 色） | [`mutsumi-brailleopt-fgbg-light-8.cow`](mutsumi-brailleopt-fgbg-light-8.cow) | 5,960 B | ![mutsumi-brailleopt-fgbg-light-8](../../../../previews/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-light-8.png) |
+| ANSI 16 色（4-bit） | [`mutsumi-brailleopt-fgbg-light-16c.cow`](mutsumi-brailleopt-fgbg-light-16c.cow) | 3,399 B | ![mutsumi-brailleopt-fgbg-light-16c](../../../../previews/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-light-16c.png) |
+| ANSI 8 色（3-bit） | [`mutsumi-brailleopt-fgbg-light-8c.cow`](mutsumi-brailleopt-fgbg-light-8c.cow) | 3,052 B | ![mutsumi-brailleopt-fgbg-light-8c](../../../../previews/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-light-8c.png) |
 
 ## 用法
 
@@ -34,7 +34,7 @@ cowsay -f "$PWD/cowfiles/30x16/light/brailleopt-fgbg/mutsumi-brailleopt-fgbg-lig
 
 - 每格从 Braille 点阵与前景/背景双色组合中优化选择。
 - 本机 Ghostty 暗色终端首选；亮色终端同样推荐。
-- 详细设计、颜色与指标见 [`docs/30x16-report.md`](../../../../docs/30x16-report.md)
+- 详细设计、颜色与指标见 [`docs/capability-matrix-report.md`](../../../../docs/capability-matrix-report.md)
 
 ## 相关
 

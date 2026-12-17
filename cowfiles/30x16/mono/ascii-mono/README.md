@@ -18,7 +18,7 @@
 
 | 文件 | 大小 | 亮色页面 | 暗色页面 |
 | --- | ---: | --- | --- |
-| [`mutsumi-ascii-mono.cow`](mutsumi-ascii-mono.cow) | 701 B | ![亮色页面](../../../../previews/30x16/mono/ascii-mono/mutsumi-ascii-mono-light.png) | ![暗色页面](../../../../previews/30x16/mono/ascii-mono/mutsumi-ascii-mono-dark.png) |
+| [`mutsumi-ascii-mono.cow`](mutsumi-ascii-mono.cow) | 713 B | ![亮色页面](../../../../previews/30x16/mono/ascii-mono/mutsumi-ascii-mono-light.png) | ![暗色页面](../../../../previews/30x16/mono/ascii-mono/mutsumi-ascii-mono-dark.png) |
 
 ## 用法
 
@@ -31,7 +31,7 @@ cowsay -f "$PWD/cowfiles/30x16/mono/ascii-mono/mutsumi-ascii-mono.cow" "Hello"
 - 全部字符为 7-bit ASCII，不依赖 Unicode 字体。
 - 没有 ANSI 转义，亮色和暗色终端共用同一文件。
 - 只保留线稿，不含背景填充。
-- 详细设计、颜色与指标见 [`docs/30x16-report.md`](../../../../docs/30x16-report.md)
+- 详细设计、颜色与指标见 [`docs/capability-matrix-report.md`](../../../../docs/capability-matrix-report.md)
 
 ## 相关
 

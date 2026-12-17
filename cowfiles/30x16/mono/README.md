@@ -12,7 +12,7 @@
 | --- | --- | --- | --- | ---: | --- |
 | [`ASCII 单色线画`](ascii-mono/README.md) | 7-bit ASCII | 无颜色（mono） | mono（无颜色） | 1 | 纯 ASCII 线画，无 ANSI 颜色；亮/暗终端共用。 |
 | [`Braille 单色线画`](braille-mono/README.md) | Unicode Braille | 无颜色（mono） | mono（无颜色） | 1 | Braille 点阵线画，无 ANSI 颜色；需要 Unicode Braille 字体覆盖。 |
-| [`经典线画（根目录版本）`](legacy-lineart/README.md) | 7-bit ASCII | 无颜色（mono） | mono（无颜色） | 1 | 根目录经典版：由 `tools/classic/fit_ascii.py` 生成的 ASCII 线画；仅前景真彩色（或黑白），无背景块。 |
+| [`经典线画`](legacy-lineart/README.md) | 7-bit ASCII | 无颜色（mono） | mono（无颜色） | 1 | 经典版：骨架/PCA 生成的 ASCII 线画；仅前景真彩色（或黑白），无背景块。 |
 
 ## 相关
 

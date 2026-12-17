@@ -18,11 +18,11 @@
 
 | 深度 | 文件 | 大小 | 预览 |
 | --- | --- | ---: | --- |
-| tc（24-bit） | [`mutsumi-braille-fg-dark-tc.cow`](mutsumi-braille-fg-dark-tc.cow) | 4,898 B | ![mutsumi-braille-fg-dark-tc](../../../../previews/30x16/dark/braille-fg/mutsumi-braille-fg-dark-tc.png) |
-| 16-bit（RGB565） | [`mutsumi-braille-fg-dark-16.cow`](mutsumi-braille-fg-dark-16.cow) | 4,618 B | ![mutsumi-braille-fg-dark-16](../../../../previews/30x16/dark/braille-fg/mutsumi-braille-fg-dark-16.png) |
-| 8-bit（256 色） | [`mutsumi-braille-fg-dark-8.cow`](mutsumi-braille-fg-dark-8.cow) | 3,035 B | ![mutsumi-braille-fg-dark-8](../../../../previews/30x16/dark/braille-fg/mutsumi-braille-fg-dark-8.png) |
-| ANSI 16 色（4-bit） | [`mutsumi-braille-fg-dark-16c.cow`](mutsumi-braille-fg-dark-16c.cow) | 2,039 B | ![mutsumi-braille-fg-dark-16c](../../../../previews/30x16/dark/braille-fg/mutsumi-braille-fg-dark-16c.png) |
-| ANSI 8 色（3-bit） | [`mutsumi-braille-fg-dark-8c.cow`](mutsumi-braille-fg-dark-8c.cow) | 1,454 B | ![mutsumi-braille-fg-dark-8c](../../../../previews/30x16/dark/braille-fg/mutsumi-braille-fg-dark-8c.png) |
+| tc（24-bit） | [`mutsumi-braille-fg-dark-tc.cow`](mutsumi-braille-fg-dark-tc.cow) | 4,910 B | ![mutsumi-braille-fg-dark-tc](../../../../previews/30x16/dark/braille-fg/mutsumi-braille-fg-dark-tc.png) |
+| 16-bit（RGB565） | [`mutsumi-braille-fg-dark-16.cow`](mutsumi-braille-fg-dark-16.cow) | 4,630 B | ![mutsumi-braille-fg-dark-16](../../../../previews/30x16/dark/braille-fg/mutsumi-braille-fg-dark-16.png) |
+| 8-bit（256 色） | [`mutsumi-braille-fg-dark-8.cow`](mutsumi-braille-fg-dark-8.cow) | 3,047 B | ![mutsumi-braille-fg-dark-8](../../../../previews/30x16/dark/braille-fg/mutsumi-braille-fg-dark-8.png) |
+| ANSI 16 色（4-bit） | [`mutsumi-braille-fg-dark-16c.cow`](mutsumi-braille-fg-dark-16c.cow) | 2,051 B | ![mutsumi-braille-fg-dark-16c](../../../../previews/30x16/dark/braille-fg/mutsumi-braille-fg-dark-16c.png) |
+| ANSI 8 色（3-bit） | [`mutsumi-braille-fg-dark-8c.cow`](mutsumi-braille-fg-dark-8c.cow) | 1,466 B | ![mutsumi-braille-fg-dark-8c](../../../../previews/30x16/dark/braille-fg/mutsumi-braille-fg-dark-8c.png) |
 
 ## 用法
 
@@ -32,8 +32,9 @@ cowsay -f "$PWD/cowfiles/30x16/dark/braille-fg/mutsumi-braille-fg-dark-tc.cow" "
 
 ## 说明
 
-- 只输出前景色，无背景填充；`dark` 版本用浅色墨线。
-- 详细设计、颜色与指标见 [`docs/30x16-report.md`](../../../../docs/30x16-report.md)
+- 不输出任何背景 SGR（48/49）。
+- `dark` 版本使用浅色墨线；透明区域由终端页面透出。
+- 详细设计、颜色与指标见 [`docs/capability-matrix-report.md`](../../../../docs/capability-matrix-report.md)
 
 ## 相关
 

@@ -1,6 +1,6 @@
 # previews/30x16
 
-30×16 当前主交付的预览。逐文件预览按主题和方法镜像 [`cowfiles/30x16/`](../../cowfiles/30x16/README.md)：
+30×16 完整能力矩阵的预览。逐文件预览按主题和方法镜像 [`cowfiles/30x16/`](../../cowfiles/30x16/README.md)：
 
 ```text
 previews/30x16/<theme>/<method>/<cowfile 同名>.png
@@ -28,5 +28,7 @@ previews/30x16/<theme>/<method>/<cowfile 同名>.png
 对应 cowfile 目录：[`cowfiles/30x16/light/`](../../cowfiles/30x16/light/README.md)、[`dark/`](../../cowfiles/30x16/dark/README.md)、[`mono/`](../../cowfiles/30x16/mono/README.md)。
 
 ```bash
-python tools/compact/generate_compact.py   # 重新生成整个 previews/30x16/
+python tools/compact/generate_compact.py --sizes 30x16   # 重新生成整个 previews/30x16/
+python tools/classic/preview.py                          # 重新生成 legacy-lineart 预览
+python tools/classic/preview.py --dark
 ```

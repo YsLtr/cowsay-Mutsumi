@@ -1,8 +1,8 @@
 # 30×16
 
-> 当前主交付：30 列 × 16 行，按终端能力提供完整兼容矩阵。
+> 完整能力矩阵：30 列 × 16 行，适合 80×24 等小终端（默认尺寸）。
 
-- 包含 82 个 capability-matrix 变体（ASCII / Braille / 最优双色 Braille / 半块 / 马赛克），以及 3 个根目录经典线画文件（`legacy-lineart`）。
+- 包含 82 个 capability-matrix 变体（ASCII / Braille / 最优双色 Braille / 半块 / 马赛克），以及 3 个经典线画文件（`legacy-lineart`）。
 - 亮色、暗色终端分别取色和适配；单色文件集中放在 `mono/`，主题无关。
 - 推荐首选：暗色终端 `dark/brailleopt-fgbg` 的 `tc`，亮色终端 `light/brailleopt-fgbg` 的 `tc`。
 
@@ -31,9 +31,9 @@
 ## 生成与验证
 
 ```bash
-python tools/compact/generate_compact.py   # 重新生成全部 30×16 变体和预览
-python tools/compact/verify_compact.py     # cowsay/cowthink + 能力断言
-python tools/compact/benchmark_compact.py  # 指标与颜色深度损失
+python tools/compact/generate_compact.py --sizes 30x16   # 重新生成全部 30×16 变体和预览
+python tools/compact/verify_compact.py --sizes 30x16     # cowsay/cowthink + 能力断言
+python tools/compact/benchmark_compact.py --sizes 30x16  # 指标与颜色深度损失
 ```
 
 经典线画由 `tools/classic/` 单独生成：

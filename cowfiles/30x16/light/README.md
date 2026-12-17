@@ -19,7 +19,7 @@
 | [`纯背景色马赛克`](mosaic-bgonly/README.md) | 仅空格 | 仅背景色 | tc（24-bit） / 16-bit（RGB565） / 8-bit（256 色） / ANSI 16 色（4-bit） / ANSI 8 色（3-bit） | 5 | 仅用背景色块（空格 + 背景 SGR）拼出马赛克，无字符、无前景色；暗色终端无前景色时的兜底。 |
 | [`Braille 线画 · 仅背景色`](braille-bgonly/README.md) | Unicode Braille | 仅背景色 | tc（24-bit） / 16-bit（RGB565） / 8-bit（256 色） / ANSI 16 色（4-bit） / ANSI 8 色（3-bit） | 5 | Braille 线画 + 仅背景色；不输出前景 SGR，依赖终端默认深色文字，只提供亮色终端版本。 |
 | [`ASCII 线画 · 仅背景色`](ascii-bgonly/README.md) | 7-bit ASCII | 仅背景色 | tc（24-bit） / 16-bit（RGB565） / 8-bit（256 色） / ANSI 16 色（4-bit） / ANSI 8 色（3-bit） | 5 | 纯 ASCII 线画 + 仅背景色；不输出前景 SGR，依赖终端默认深色文字，只提供亮色终端版本。 |
-| [`经典线画（根目录版本）`](legacy-lineart/README.md) | 7-bit ASCII | 仅前景色 | tc（24-bit） | 1 | 根目录经典版：由 `tools/classic/fit_ascii.py` 生成的 ASCII 线画；仅前景真彩色（或黑白），无背景块。 |
+| [`经典线画`](legacy-lineart/README.md) | 7-bit ASCII | 仅前景色 | tc（24-bit） | 1 | 经典版：骨架/PCA 生成的 ASCII 线画；仅前景真彩色（或黑白），无背景块。 |
 
 ## 预览
 

@@ -6,16 +6,16 @@
 cowfiles/<size>/<theme>/<method>/<cowfile>
 ```
 
-- **size**：`30x16`（当前主交付）、`59x30` / `79x40`（早期大尺寸实验）。
+- **size**：`30x16`（小终端默认）、`59x30`（中等窗口）、`79x40`（大窗口）；三种尺寸共享同一套能力矩阵。
 - **theme**：`light`（亮色终端）、`dark`（暗色终端）、`mono`（主题无关的单色文件）。
 - **method**：转换方式与颜色通道的组合，如 `brailleopt-fgbg`、`halfblock-fgbg`、`ascii-fg`、`legacy-lineart`。
 - **深度**：写在文件名里，位深为 `tc`（24-bit）/ `16`（16-bit）/ `8`（8-bit），ANSI 调色板档为 `16c`（16 色）/ `8c`（8 色）；单色文件没有深度后缀。
 
-每个尺寸、主题和方法目录都有一份 README，说明能力、文件、预览和注意事项。推荐首选是 `30x16/dark/brailleopt-fgbg/mutsumi-brailleopt-fgbg-dark-tc.cow`（亮色终端用 `light` 版本）。
+每个尺寸、主题和方法目录都有一份 README，说明能力、文件、预览和注意事项。推荐首选是各尺寸的 `dark/brailleopt-fgbg/*-dark-tc.cow`（亮色终端用 `light` 版本）。
 
 ## 30×16
 
-当前主交付：30 列 × 16 行，按终端能力提供完整兼容矩阵。（共 85 个文件）
+完整能力矩阵：30 列 × 16 行，适合 80×24 等小终端（默认尺寸）。（共 85 个文件）
 
 | 主题 | 方法 | 文件数 |
 | --- | --- | ---: |
@@ -27,24 +27,25 @@ cowfiles/<size>/<theme>/<method>/<cowfile>
 
 ## 59×30
 
-早期大尺寸实验：59 列 × 30 行，11 个变体，保留作对照。（共 11 个文件）
+完整能力矩阵：59 列 × 30 行，适合较高的终端窗口。（共 85 个文件）
 
 | 主题 | 方法 | 文件数 |
 | --- | --- | ---: |
-| [`light`](59x30/light/README.md) | [`braille-opt`](59x30/light/braille-opt/README.md) · [`halfblock`](59x30/light/halfblock/README.md) · [`braille-bg`](59x30/light/braille-bg/README.md) · [`ascii-bg`](59x30/light/ascii-bg/README.md) · [`braille-fg`](59x30/light/braille-fg/README.md) · [`lineart`](59x30/light/lineart/README.md) | 6 |
-| [`dark`](59x30/dark/README.md) | [`braille-opt`](59x30/dark/braille-opt/README.md) · [`braille-bg`](59x30/dark/braille-bg/README.md) · [`ascii-bg`](59x30/dark/ascii-bg/README.md) · [`braille-fg`](59x30/dark/braille-fg/README.md) · [`lineart`](59x30/dark/lineart/README.md) | 5 |
+| [`light`](59x30/light/README.md) | [`brailleopt-fgbg`](59x30/light/brailleopt-fgbg/README.md) · [`halfblock-fgbg`](59x30/light/halfblock-fgbg/README.md) · [`braille-fgbg`](59x30/light/braille-fgbg/README.md) · [`ascii-fgbg`](59x30/light/ascii-fgbg/README.md) · [`braille-fg`](59x30/light/braille-fg/README.md) · [`ascii-fg`](59x30/light/ascii-fg/README.md) · [`mosaic-bgonly`](59x30/light/mosaic-bgonly/README.md) · [`braille-bgonly`](59x30/light/braille-bgonly/README.md) · [`ascii-bgonly`](59x30/light/ascii-bgonly/README.md) · [`legacy-lineart`](59x30/light/legacy-lineart/README.md) | 46 |
+| [`dark`](59x30/dark/README.md) | [`brailleopt-fgbg`](59x30/dark/brailleopt-fgbg/README.md) · [`halfblock-fgbg`](59x30/dark/halfblock-fgbg/README.md) · [`braille-fgbg`](59x30/dark/braille-fgbg/README.md) · [`ascii-fgbg`](59x30/dark/ascii-fgbg/README.md) · [`braille-fg`](59x30/dark/braille-fg/README.md) · [`ascii-fg`](59x30/dark/ascii-fg/README.md) · [`mosaic-bgonly`](59x30/dark/mosaic-bgonly/README.md) · [`legacy-lineart`](59x30/dark/legacy-lineart/README.md) | 36 |
+| [`mono`](59x30/mono/README.md) | [`ascii-mono`](59x30/mono/ascii-mono/README.md) · [`braille-mono`](59x30/mono/braille-mono/README.md) · [`legacy-lineart`](59x30/mono/legacy-lineart/README.md) | 3 |
 
 尺寸总览：[`59x30/README.md`](59x30/README.md)
 
 ## 79×40
 
-早期大尺寸实验：79 列 × 40 行，13 个变体，保留作对照。（共 13 个文件）
+完整能力矩阵：79 列 × 40 行，80 列终端内基本占满一行。（共 85 个文件）
 
 | 主题 | 方法 | 文件数 |
 | --- | --- | ---: |
-| [`light`](79x40/light/README.md) | [`braille-opt`](79x40/light/braille-opt/README.md) · [`halfblock`](79x40/light/halfblock/README.md) · [`braille-bg`](79x40/light/braille-bg/README.md) · [`ascii-bg`](79x40/light/ascii-bg/README.md) · [`braille-fg`](79x40/light/braille-fg/README.md) · [`lineart`](79x40/light/lineart/README.md) | 6 |
-| [`dark`](79x40/dark/README.md) | [`braille-opt`](79x40/dark/braille-opt/README.md) · [`braille-bg`](79x40/dark/braille-bg/README.md) · [`ascii-bg`](79x40/dark/ascii-bg/README.md) · [`braille-fg`](79x40/dark/braille-fg/README.md) · [`lineart`](79x40/dark/lineart/README.md) | 5 |
-| [`mono`](79x40/mono/README.md) | [`braille-mono`](79x40/mono/braille-mono/README.md) · [`lineart-mono`](79x40/mono/lineart-mono/README.md) | 2 |
+| [`light`](79x40/light/README.md) | [`brailleopt-fgbg`](79x40/light/brailleopt-fgbg/README.md) · [`halfblock-fgbg`](79x40/light/halfblock-fgbg/README.md) · [`braille-fgbg`](79x40/light/braille-fgbg/README.md) · [`ascii-fgbg`](79x40/light/ascii-fgbg/README.md) · [`braille-fg`](79x40/light/braille-fg/README.md) · [`ascii-fg`](79x40/light/ascii-fg/README.md) · [`mosaic-bgonly`](79x40/light/mosaic-bgonly/README.md) · [`braille-bgonly`](79x40/light/braille-bgonly/README.md) · [`ascii-bgonly`](79x40/light/ascii-bgonly/README.md) · [`legacy-lineart`](79x40/light/legacy-lineart/README.md) | 46 |
+| [`dark`](79x40/dark/README.md) | [`brailleopt-fgbg`](79x40/dark/brailleopt-fgbg/README.md) · [`halfblock-fgbg`](79x40/dark/halfblock-fgbg/README.md) · [`braille-fgbg`](79x40/dark/braille-fgbg/README.md) · [`ascii-fgbg`](79x40/dark/ascii-fgbg/README.md) · [`braille-fg`](79x40/dark/braille-fg/README.md) · [`ascii-fg`](79x40/dark/ascii-fg/README.md) · [`mosaic-bgonly`](79x40/dark/mosaic-bgonly/README.md) · [`legacy-lineart`](79x40/dark/legacy-lineart/README.md) | 36 |
+| [`mono`](79x40/mono/README.md) | [`ascii-mono`](79x40/mono/ascii-mono/README.md) · [`braille-mono`](79x40/mono/braille-mono/README.md) · [`legacy-lineart`](79x40/mono/legacy-lineart/README.md) | 3 |
 
 尺寸总览：[`79x40/README.md`](79x40/README.md)
 
@@ -61,7 +62,7 @@ cowfiles/<size>/<theme>/<method>/<cowfile>
 
 `-16` / `-8` 是**位深**档；`-16c` / `-8c` 才是固定 ANSI 调色板档。旧名称 `-256` 等价于 `-8`（选择器仍接受 `--fg 256` 作为别名）。所有档位都只取最接近的颜色，不做空间混色或抖动。
 
-单色文件没有主题后缀；紧凑矩阵没有暗色 `bgonly` 线稿版（暗色无前景色场景由 `mosaic-bgonly` 承担）。大尺寸 `59x30` / `79x40` 只提供 truecolor（`79x40` 另有 2 个 mono 文件），没有 16-bit / 8-bit / ANSI 16 / 8 色降级版本。
+单色文件没有主题后缀；所有尺寸的矩阵都没有暗色 `bgonly` 线稿版（暗色无前景色场景由 `mosaic-bgonly` 承担）。`30x16` / `59x30` / `79x40` 各有 82 个 capability 变体和 3 个 `legacy-lineart` 文件，共 85 个。
 
 ## 相关
 

@@ -1,6 +1,6 @@
-# 经典线画（根目录版本）（30×16 · 单色）
+# 经典线画（30×16 · 单色）
 
-> 根目录经典版：由 `tools/classic/fit_ascii.py` 生成的 ASCII 线画；仅前景真彩色（或黑白），无背景块。
+> 经典版：骨架/PCA 生成的 ASCII 线画；仅前景真彩色（或黑白），无背景块。
 
 ## 能力
 
@@ -28,10 +28,10 @@ cowsay -f "$PWD/cowfiles/30x16/mono/legacy-lineart/portrait-mono.cow" "Hello"
 
 ## 说明
 
-- 与 compact 矩阵是两套独立生成流水线：经典版只保留 ASCII 线画 + 前景色。
+- 经典版只保留 ASCII 线画 + 前景色，无背景块，也不做鲜艳度提升。
 - `light` / `dark` 彩色版输出真彩色前景；`mono` 版无 ANSI。
-- 生成脚本：`python tools/classic/fit_ascii.py --lineart`（暗色加 `--dark`）。
-- 详细设计、颜色与指标见 [`docs/30x16-report.md`](../../../../docs/30x16-report.md)
+- 30×16 版本由 `python tools/classic/fit_ascii.py --lineart`（暗色加 `--dark`）生成。
+- 详细设计、颜色与指标见 [`docs/capability-matrix-report.md`](../../../../docs/capability-matrix-report.md)
 
 ## 相关
 

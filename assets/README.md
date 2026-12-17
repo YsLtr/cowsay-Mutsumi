@@ -9,6 +9,7 @@
 
 - 角色：若叶睦（《BanG Dream!》MyGO!!!!!）。版权归原作者及企划方所有。
 - 代码与拟合出的 ASCII 字符画采用 MIT 许可，见根目录 [`LICENSE`](../LICENSE)。
-- 更换自己的图片时，把图片放到本目录并修改脚本顶部的 `SOURCE` / `CROP` / `COLS` / `ROWS`：
+- 更换自己的图片时，把图片放到本目录并修改 `SOURCE` / `CROP`（以及需要时的网格尺寸）：
   - [`tools/classic/fit_ascii.py`](../tools/classic/fit_ascii.py)
   - [`tools/textart.py`](../tools/textart.py)
+  - 三种尺寸的网格定义在 [`tools/compact/compactlib.py`](../tools/compact/compactlib.py) 的 `SIZES`。

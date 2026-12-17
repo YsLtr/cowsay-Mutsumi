@@ -1,42 +1,42 @@
 # 59×30
 
-> 早期大尺寸实验：59 列 × 30 行，11 个变体，保留作对照。
+> 完整能力矩阵：59 列 × 30 行，适合较高的终端窗口。
 
-- 不是当前推荐；用于观察更大网格对线稿和色彩的改善，以及各转换方法的取舍。
-- 只提供 truecolor（`tc`）文件，没有 16-bit / 8-bit / ANSI 16 / 8 色降级版本。
-- 方法背景、指标和失败方案见 [`docs/large-sizes-report.md`](../../docs/large-sizes-report.md)。
+- 与 30×16 使用同一套能力矩阵：82 个 capability-matrix 变体 + 3 个 `legacy-lineart` 文件。
+- 亮/暗主题、`tc` / `16` / `8` / `16c` / `8c` 深度与 30×16 一一对应。
+- 加气泡后约 35 行，适合 80×40 或更高终端；推荐首选同 30×16。
 
 ## 主题
 
 | 主题 | 方法数 | 文件数 | 说明 |
 | --- | ---: | ---: | --- |
-| [`light`（亮色终端）](light/README.md) | 6 | 6 | 按亮色页面取色。彩色变体保留源图的亮色填充，深色墨线压在亮色背景上。 |
-| [`dark`（暗色终端）](dark/README.md) | 5 | 5 | 按暗色页面（默认假设 `#1e1e1e`）重新取色；亮色内部填充保留，透明区域由终端暗色页面承担。 |
+| [`light`（亮色终端）](light/README.md) | 10 | 46 | 按亮色页面取色。彩色变体保留源图的亮色填充，深色墨线压在亮色背景上。 |
+| [`dark`（暗色终端）](dark/README.md) | 8 | 36 | 按暗色页面（默认假设 `#1e1e1e`）重新取色；亮色内部填充保留，透明区域由终端暗色页面承担。 |
+| [`mono`（单色）](mono/README.md) | 3 | 3 | 不含任何 ANSI 颜色，同一文件在亮色和暗色终端上通用。 |
 
 ## 转换方法一览
 
-- **light**：[`braille-opt`](light/braille-opt/README.md) · [`halfblock`](light/halfblock/README.md) · [`braille-bg`](light/braille-bg/README.md) · [`ascii-bg`](light/ascii-bg/README.md) · [`braille-fg`](light/braille-fg/README.md) · [`lineart`](light/lineart/README.md)
-- **dark**：[`braille-opt`](dark/braille-opt/README.md) · [`braille-bg`](dark/braille-bg/README.md) · [`ascii-bg`](dark/ascii-bg/README.md) · [`braille-fg`](dark/braille-fg/README.md) · [`lineart`](dark/lineart/README.md)
+- **light**：[`brailleopt-fgbg`](light/brailleopt-fgbg/README.md) · [`halfblock-fgbg`](light/halfblock-fgbg/README.md) · [`braille-fgbg`](light/braille-fgbg/README.md) · [`ascii-fgbg`](light/ascii-fgbg/README.md) · [`braille-fg`](light/braille-fg/README.md) · [`ascii-fg`](light/ascii-fg/README.md) · [`mosaic-bgonly`](light/mosaic-bgonly/README.md) · [`braille-bgonly`](light/braille-bgonly/README.md) · [`ascii-bgonly`](light/ascii-bgonly/README.md) · [`legacy-lineart`](light/legacy-lineart/README.md)
+- **dark**：[`brailleopt-fgbg`](dark/brailleopt-fgbg/README.md) · [`halfblock-fgbg`](dark/halfblock-fgbg/README.md) · [`braille-fgbg`](dark/braille-fgbg/README.md) · [`ascii-fgbg`](dark/ascii-fgbg/README.md) · [`braille-fg`](dark/braille-fg/README.md) · [`ascii-fg`](dark/ascii-fg/README.md) · [`mosaic-bgonly`](dark/mosaic-bgonly/README.md) · [`legacy-lineart`](dark/legacy-lineart/README.md)
+- **mono**：[`ascii-mono`](mono/ascii-mono/README.md) · [`braille-mono`](mono/braille-mono/README.md) · [`legacy-lineart`](mono/legacy-lineart/README.md)
 
 ## 预览
 
-![大尺寸浅色终端对比](../../previews/compare/compare-light.png)
+![59x30 亮色总览](../../previews/59x30/overview-light.png)
 
-![大尺寸暗色终端对比](../../previews/compare/compare-dark.png)
+![59x30 暗色总览](../../previews/59x30/overview-dark.png)
 
-59×30 暗色终端对照：
-
-![59x30 暗色终端对比](../../previews/compare/compare-59x30-dark.png)
-
-这些图同时包含 30×16 基线和 79×40 / 59×30 变体；细节见 [`docs/large-sizes-report.md`](../../docs/large-sizes-report.md)。
+每个方法目录的 README 还包含该方法的全部深度 / 主题预览；颜色深度损失和无前景色场景见 [`previews/59x30/`](../../previews/59x30/README.md)。
 
 ## 生成与验证
 
 ```bash
-python tools/large/generate.py        # 重新生成 24 个大尺寸变体和预览
-python tools/large/verify_variants.py # cowsay/cowthink 校验
-python tools/large/benchmark.py       # 指标
+python tools/compact/generate_compact.py --sizes 59x30   # 重新生成全部 59×30 变体和预览
+python tools/compact/verify_compact.py --sizes 59x30     # cowsay/cowthink + 能力断言
+python tools/compact/benchmark_compact.py --sizes 59x30  # 指标与颜色深度损失
 ```
+
+59×30 的 `legacy-lineart` 也由同一个生成器一并生成，无需单独运行 `tools/classic/`。
 
 ## 相关
 

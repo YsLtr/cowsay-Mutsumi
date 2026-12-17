@@ -1,4 +1,4 @@
-"""Validate the 30x16 capability matrix with real cowsay/cowthink.
+"""Validate the capability matrix of every size with real cowsay/cowthink.
 
 Besides geometry, this verifies the capability promises in manifest.json:
   * mono files contain no ESC bytes at all;
@@ -10,6 +10,7 @@ Besides geometry, this verifies the capability promises in manifest.json:
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import subprocess
@@ -17,7 +18,16 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-MANIFEST = ROOT / 'data' / '30x16' / 'manifest.json'
+SIZES = {'30x16': (30, 16), '59x30': (59, 30), '79x40': (79, 40)}
+# The committed 30x16 classic line art is verified by tools/classic/verify.py
+# and is the only set of files deliberately absent from a manifest.
+CLASSIC_FILES = {
+    '30x16': {
+        'cowfiles/30x16/light/legacy-lineart/portrait-color.cow',
+        'cowfiles/30x16/dark/legacy-lineart/portrait-dark-color.cow',
+        'cowfiles/30x16/mono/legacy-lineart/portrait-mono.cow',
+    },
+}
 ANSI_RE = re.compile(r'\x1b\[[0-9;]*m')
 FG_PATTERNS = [
     re.compile(r'\x1b\[38[;2;5]'),      # 38;2 / 38;5
@@ -116,14 +126,54 @@ def check_capability(item, text):
     return errors
 
 
-def main():
-    manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
+def load_manifest(size: str):
+    manifest_path = ROOT / 'data' / size / 'manifest.json'
+    return json.loads(manifest_path.read_text(encoding='utf-8'))
+
+
+def check_completeness(size: str, manifest) -> list[str]:
+    """Every cowfile on disk is either in the manifest or a 30x16 classic."""
+    errors = []
+    on_disk = {p.relative_to(ROOT).as_posix()
+               for p in (ROOT / 'cowfiles' / size).rglob('*.cow')}
+    listed = {item['file'] for item in manifest}
+    classic = CLASSIC_FILES.get(size, set())
+    for path in sorted(on_disk - listed - classic):
+        errors.append(f'{size}: cowfile on disk but not in manifest: {path}')
+    for path in sorted(listed - on_disk):
+        errors.append(f'{size}: manifest file missing on disk: {path}')
+    return errors
+
+
+def check_parity(manifests) -> list[str]:
+    """All sizes must carry exactly the same capability matrix."""
+    errors = []
+    sets = {
+        size: {(item['profile'], item['theme'], item['depth'])
+               for item in manifest if item['profile'] != 'legacy-lineart'}
+        for size, manifest in manifests.items()
+    }
+    if not sets:
+        return errors
+    base_size = next(iter(sets))
+    base = sets[base_size]
+    for size, variants in sets.items():
+        if variants != base:
+            only_base = sorted(base - variants)
+            only_size = sorted(variants - base)
+            errors.append(
+                f'{size} capability matrix differs from {base_size}: '
+                f'missing={only_base[:5]} extra={only_size[:5]}')
+    return errors
+
+
+def verify_size(size: str, cols: int, rows: int, manifest):
     failures = []
     for item in manifest:
         path = ROOT / item['file']
         expected = '\n'.join(item['expected_art']) + '\n'
-        if item['cols'] != 30 or item['rows'] != 16:
-            failures.append((item['file'], 'not 30x16'))
+        if item['cols'] != cols or item['rows'] != rows:
+            failures.append((item['file'], f'not {size}'))
         for program in ('cowsay', 'cowthink'):
             try:
                 result = subprocess.run([program, '-f', str(path), 'Hello!'],
@@ -153,8 +203,42 @@ def main():
         for f in failures:
             print(' ', f)
         raise SystemExit(1)
-    print(f'\nAll {len(manifest)} compact cowfiles pass cowsay + cowthink '
+    print(f'All {len(manifest)} {size} cowfiles pass cowsay + cowthink '
           f'and the capability assertions.')
+    return len(manifest)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--sizes', '--size', dest='sizes',
+                    default=','.join(SIZES),
+                    help='comma separated sizes (default: all)')
+    args = ap.parse_args()
+    sizes = tuple(dict.fromkeys(
+        s.strip().replace('\u00d7', 'x') for s in args.sizes.split(',')
+        if s.strip()))
+    for size in sizes:
+        if size not in SIZES:
+            raise SystemExit(f'unknown size: {size}')
+    manifests = {}
+    completeness_failures = []
+    for size in sizes:
+        manifest = load_manifest(size)
+        manifests[size] = manifest
+        completeness_failures += check_completeness(size, manifest)
+    completeness_failures += check_parity(manifests)
+    if completeness_failures:
+        print('COMPLETENESS FAILURES:')
+        for failure in completeness_failures:
+            print(' ', failure)
+        raise SystemExit(1)
+    print()
+    total = 0
+    for size in sizes:
+        print(f'== {size} ==')
+        total += verify_size(size, *SIZES[size], manifests[size])
+    print(f'\nAll {total} cowfiles pass cowsay + cowthink and the capability '
+          f'assertions.')
 
 
 if __name__ == '__main__':

@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""Generate the category READMEs under cowfiles/ from the manifests.
+"""Generate the category READMEs under cowfiles/ from the per-size manifests.
 
 The cowfiles are organised as::
 
     cowfiles/<size>/<theme>/<method>/<cowfile>
 
 This script writes one README for every size, theme and method directory,
-plus the cowfiles/ overview.  It reads data/30x16/manifest.json,
-data/large/manifest.json and the classic files under
-cowfiles/30x16/*/legacy-lineart/.  Root README and the support-directory
-READMEs are hand-written.
+plus the cowfiles/ overview.  It reads data/<size>/manifest.json for each
+size and the classic files under cowfiles/30x16/*/legacy-lineart/.  Root
+README and the support-directory READMEs are hand-written.
 
 Run from the repository root::
 
@@ -28,28 +27,28 @@ PREVIEWS = ROOT / 'previews'
 
 SIZE_INFO = {
     '30x16': {
-        'summary': '当前主交付：30 列 × 16 行，按终端能力提供完整兼容矩阵。',
+        'summary': '完整能力矩阵：30 列 × 16 行，适合 80×24 等小终端（默认尺寸）。',
         'details': [
             '包含 82 个 capability-matrix 变体（ASCII / Braille / 最优双色 Braille / 半块 / 马赛克），'
-            '以及 3 个根目录经典线画文件（`legacy-lineart`）。',
+            '以及 3 个经典线画文件（`legacy-lineart`）。',
             '亮色、暗色终端分别取色和适配；单色文件集中放在 `mono/`，主题无关。',
             '推荐首选：暗色终端 `dark/brailleopt-fgbg` 的 `tc`，亮色终端 `light/brailleopt-fgbg` 的 `tc`。',
         ],
     },
     '59x30': {
-        'summary': '早期大尺寸实验：59 列 × 30 行，11 个变体，保留作对照。',
+        'summary': '完整能力矩阵：59 列 × 30 行，适合较高的终端窗口。',
         'details': [
-            '不是当前推荐；用于观察更大网格对线稿和色彩的改善，以及各转换方法的取舍。',
-            '只提供 truecolor（`tc`）文件，没有 16-bit / 8-bit / ANSI 16 / 8 色降级版本。',
-            '方法背景、指标和失败方案见 [`docs/large-sizes-report.md`](../../docs/large-sizes-report.md)。',
+            '与 30×16 使用同一套能力矩阵：82 个 capability-matrix 变体 + 3 个 `legacy-lineart` 文件。',
+            '亮/暗主题、`tc` / `16` / `8` / `16c` / `8c` 深度与 30×16 一一对应。',
+            '加气泡后约 35 行，适合 80×40 或更高终端；推荐首选同 30×16。',
         ],
     },
     '79x40': {
-        'summary': '早期大尺寸实验：79 列 × 40 行，13 个变体，保留作对照。',
+        'summary': '完整能力矩阵：79 列 × 40 行，80 列终端内基本占满一行。',
         'details': [
-            '不是当前推荐；79 列在 80 列终端中基本占满一行。',
-            '只提供 truecolor（`tc`）文件，没有 16-bit / 8-bit / ANSI 16 / 8 色降级版本。',
-            '方法背景、指标和失败方案见 [`docs/large-sizes-report.md`](../../docs/large-sizes-report.md)。',
+            '与 30×16 使用同一套能力矩阵：82 个 capability-matrix 变体 + 3 个 `legacy-lineart` 文件。',
+            '亮/暗主题、`tc` / `16` / `8` / `16c` / `8c` 深度与 30×16 一一对应。',
+            '加气泡后约 45 行；79 列字符画本身占满 80 列终端，消息较长时用 `-W` 收窄气泡。',
         ],
     },
 }
@@ -84,13 +83,7 @@ METHOD_TITLE = {
     'brailleopt-fgbg': '最优双色 Braille · 前景 + 背景',
     'halfblock-fgbg': '半块像素画 · 前景 + 背景',
     'mosaic-bgonly': '纯背景色马赛克',
-    'legacy-lineart': '经典线画（根目录版本）',
-    'lineart': 'ASCII 线画 · 仅前景色',
-    'ascii-bg': 'ASCII 线画 + 背景',
-    'braille-bg': 'Braille 线画 + 背景',
-    'braille-opt': '最优双色 Braille',
-    'halfblock': '半块像素画',
-    'lineart-mono': 'ASCII 单色线画',
+    'legacy-lineart': '经典线画',
 }
 
 METHOD_SUMMARY = {
@@ -105,14 +98,7 @@ METHOD_SUMMARY = {
     'brailleopt-fgbg': '每格从 Braille 点阵与前景/背景双色组合中优化选择；综合指标最好，首选推荐。',
     'halfblock-fgbg': 'Unicode 上下半块字符拼像素画，色块最完整；适合像素风。',
     'mosaic-bgonly': '仅用背景色块（空格 + 背景 SGR）拼出马赛克，无字符、无前景色；暗色终端无前景色时的兜底。',
-    'legacy-lineart': '根目录经典版：由 `tools/classic/fit_ascii.py` 生成的 ASCII 线画；仅前景真彩色（或黑白），无背景块。',
-    'lineart': 'ASCII 线画 + 仅前景真彩色；大尺寸早期实验。',
-    'ascii-bg': 'ASCII 线画 + 真彩色背景填充。',
-    'braille-fg': 'Braille 点阵线画 + 仅前景色，不输出背景 SGR。',
-    'braille-bg': 'Braille 点阵线画 + 真彩色背景填充。',
-    'braille-opt': '每格最优双色 Braille，真彩色前景 + 背景。',
-    'halfblock': 'Unicode 半块字符真彩色像素画；只生成亮色版本。',
-    'lineart-mono': '纯 ASCII 线画，无 ANSI；仅 79×40 提供。',
+    'legacy-lineart': '经典版：骨架/PCA 生成的 ASCII 线画；仅前景真彩色（或黑白），无背景块。',
 }
 
 METHOD_NOTES = {
@@ -133,10 +119,6 @@ METHOD_NOTES = {
     'braille-fg': [
         '不输出任何背景 SGR（48/49）。',
         '`dark` 版本使用浅色墨线；透明区域由终端页面透出。',
-    ],
-    'braille-opt': [
-        '每格在 Braille 点阵与前景/背景双色之间做优化。',
-        '`dark` 版本在亮色内部 + 暗色页面的目标上重新取色和优化。',
     ],
     'ascii-bgonly': [
         '不输出前景 SGR（38/39），文字使用终端默认深色前景；因此只提供 `light` 版本。',
@@ -167,50 +149,19 @@ METHOD_NOTES = {
         '不依赖终端默认前景色，适合未知主题或无前景色能力的终端。',
     ],
     'legacy-lineart': [
-        '与 compact 矩阵是两套独立生成流水线：经典版只保留 ASCII 线画 + 前景色。',
+        '经典版只保留 ASCII 线画 + 前景色，无背景块，也不做鲜艳度提升。',
         '`light` / `dark` 彩色版输出真彩色前景；`mono` 版无 ANSI。',
-        '生成脚本：`python tools/classic/fit_ascii.py --lineart`（暗色加 `--dark`）。',
-    ],
-    'lineart': [
-        '只输出前景色，无背景填充；`dark` 版本用浅色墨线。',
-    ],
-    'ascii-bg': [
-        '在 ASCII 线画基础上增加真彩色背景填充。',
-    ],
-    'braille-fg': [
-        '只输出前景色，无背景填充；`dark` 版本用浅色墨线。',
-    ],
-    'braille-bg': [
-        'Braille 点阵线画 + 真彩色背景填充。',
-    ],
-    'braille-opt': [
-        '每格最优双色 Braille，真彩色前景 + 背景。',
-    ],
-    'halfblock': [
-        'Unicode 半块字符真彩色像素画；只生成亮色版本。',
-    ],
-    'lineart-mono': [
-        '纯 ASCII 线画，无 ANSI；只提供 79×40。',
-    ],
-    'braille-mono': [
-        '需要 Unicode Braille（U+2800–U+28FF）字体覆盖。',
-        '没有 ANSI 转义，主题无关。',
     ],
 }
 
-# Recommended reading order in the per-theme tables.
+# Recommended reading order in the per-theme tables (same matrix for every size).
 METHOD_ORDER = {
-    ('30x16', 'light'): ['brailleopt-fgbg', 'halfblock-fgbg', 'braille-fgbg', 'ascii-fgbg',
-                          'braille-fg', 'ascii-fg', 'mosaic-bgonly', 'braille-bgonly',
-                          'ascii-bgonly', 'legacy-lineart'],
-    ('30x16', 'dark'): ['brailleopt-fgbg', 'halfblock-fgbg', 'braille-fgbg', 'ascii-fgbg',
-                         'braille-fg', 'ascii-fg', 'mosaic-bgonly', 'legacy-lineart'],
-    ('30x16', 'mono'): ['ascii-mono', 'braille-mono', 'legacy-lineart'],
-    ('59x30', 'light'): ['braille-opt', 'halfblock', 'braille-bg', 'ascii-bg', 'braille-fg', 'lineart'],
-    ('59x30', 'dark'): ['braille-opt', 'braille-bg', 'ascii-bg', 'braille-fg', 'lineart'],
-    ('79x40', 'light'): ['braille-opt', 'halfblock', 'braille-bg', 'ascii-bg', 'braille-fg', 'lineart'],
-    ('79x40', 'dark'): ['braille-opt', 'braille-bg', 'ascii-bg', 'braille-fg', 'lineart'],
-    ('79x40', 'mono'): ['braille-mono', 'lineart-mono'],
+    'light': ['brailleopt-fgbg', 'halfblock-fgbg', 'braille-fgbg', 'ascii-fgbg',
+              'braille-fg', 'ascii-fg', 'mosaic-bgonly', 'braille-bgonly',
+              'ascii-bgonly', 'legacy-lineart'],
+    'dark': ['brailleopt-fgbg', 'halfblock-fgbg', 'braille-fgbg', 'ascii-fgbg',
+             'braille-fg', 'ascii-fg', 'mosaic-bgonly', 'legacy-lineart'],
+    'mono': ['ascii-mono', 'braille-mono', 'legacy-lineart'],
 }
 
 DEPTH_LABEL = {
@@ -254,62 +205,40 @@ def fmt_bytes(n: int) -> str:
 
 
 def read_manifests():
-    compact = json.loads((ROOT / 'data' / '30x16' / 'manifest.json').read_text(encoding='utf-8'))
-    large = json.loads((ROOT / 'data' / 'large' / 'manifest.json').read_text(encoding='utf-8'))
-    return compact, large
+    manifests = {}
+    for size in ('30x16', '59x30', '79x40'):
+        path = ROOT / 'data' / size / 'manifest.json'
+        if path.exists():
+            manifests[size] = json.loads(path.read_text(encoding='utf-8'))
+    return manifests
 
 
 def build_cats():
     """Return {(size, theme, method): {'files': [...]}} with classic entries."""
-    compact, large = read_manifests()
+    manifests = read_manifests()
     cats: dict = defaultdict(lambda: {'files': []})
 
-    for item in compact:
-        theme = 'mono' if item['theme'] == 'any' else item['theme']
-        method = item['profile']
-        cats[('30x16', theme, method)]['files'].append({
-            'depth': item['depth'],
-            'file': item['file'],
-            'bytes': item['bytes'],
-            'previews': item['previews'],
-            'unicode': item['unicode'],
-            'fg': item['fg_mode'] != 'none',
-            'bg': item['bg_mode'] != 'none',
-            'ansi': item['ansi'],
-            'charset': ('Unicode Braille' if method.startswith('braille')
-                        else 'Unicode 半块' if method.startswith('halfblock')
-                        else '仅空格' if method.startswith('mosaic')
-                        else '7-bit ASCII'),
-        })
+    for size, manifest in manifests.items():
+        for item in manifest:
+            theme = 'mono' if item['theme'] == 'any' else item['theme']
+            method = item['profile']
+            cats[(size, theme, method)]['files'].append({
+                'depth': item['depth'],
+                'file': item['file'],
+                'bytes': item['bytes'],
+                'previews': item['previews'],
+                'unicode': item['unicode'],
+                'fg': item['fg_mode'] != 'none',
+                'bg': item['bg_mode'] != 'none',
+                'ansi': item['ansi'],
+                'charset': ('Unicode Braille' if method.startswith('braille')
+                            else 'Unicode 半块' if method.startswith('halfblock')
+                            else '仅空格' if method.startswith('mosaic')
+                            else '7-bit ASCII'),
+            })
 
-    mode_caps = {
-        'lineart': (True, False, False, '7-bit ASCII'),
-        'lineart-mono': (False, False, False, '7-bit ASCII'),
-        'ascii-bg': (True, True, False, '7-bit ASCII'),
-        'braille-fg': (True, False, True, 'Unicode Braille'),
-        'braille-bg': (True, True, True, 'Unicode Braille'),
-        'braille-opt': (True, True, True, 'Unicode Braille'),
-        'braille-mono': (False, False, True, 'Unicode Braille'),
-        'halfblock': (True, True, True, 'Unicode 半块'),
-    }
-    for item in large:
-        size = f"{item['cols']}x{item['rows']}"
-        mode = item['mode']
-        theme = 'mono' if mode.endswith('-mono') else ('dark' if item['dark'] else 'light')
-        fg, bg, unicode, charset = mode_caps[mode]
-        previews = item.get('previews') or [item['preview']]
-        cats[(size, theme, mode)]['files'].append({
-            'depth': 'mono' if mode.endswith('-mono') else 'tc',
-            'file': item['file'],
-            'bytes': item['bytes'],
-            'previews': previews,
-            'unicode': unicode,
-            'fg': fg,
-            'bg': bg,
-            'ansi': fg or bg,
-            'charset': charset,
-        })
-
+    # The committed 30x16 classic line art is generated by tools/classic and
+    # is not part of data/30x16/manifest.json.
     classic = [
         ('light', 'legacy-lineart', 'tc',
          'cowfiles/30x16/light/legacy-lineart/portrait-color.cow',
@@ -356,7 +285,7 @@ def channels(fg: bool, bg: bool) -> str:
 
 
 def method_order(size: str, theme: str, methods) -> list[str]:
-    order = METHOD_ORDER.get((size, theme), [])
+    order = METHOD_ORDER.get(theme, [])
     out = [m for m in order if m in methods]
     out += sorted(m for m in methods if m not in out)
     return out
@@ -429,27 +358,32 @@ def method_readme(cat_key, files) -> str:
     lines += ['## 说明', '']
     for note in METHOD_NOTES.get(method, []):
         lines.append(f'- {note}')
-    if size != '30x16':
-        lines.append('- 这是早期大尺寸实验，不属于当前 30×16 推荐。')
+    if method == 'legacy-lineart':
+        if size == '30x16':
+            lines.append('- 30×16 版本由 `python tools/classic/fit_ascii.py --lineart`'
+                         '（暗色加 `--dark`）生成。')
+        else:
+            lines.append(f'- {size_label(size)} 版本由 '
+                         f'`python tools/compact/generate_compact.py --sizes {size}` '
+                         '用同一骨架/PCA 算法生成。')
     lines.append('- 详细设计、颜色与指标见 '
-                 f'[`docs/30x16-report.md`](../../../../docs/30x16-report.md)'
-                 if size == '30x16' else
-                 '- 详细设计、颜色与指标见 '
-                 f'[`docs/large-sizes-report.md`](../../../../docs/large-sizes-report.md)')
+                 '[`docs/capability-matrix-report.md`]'
+                 '(../../../../docs/capability-matrix-report.md)')
     lines += ['', '## 相关', '']
     lines += [f'- 上级目录：[`{theme}`（{theme_label}）](../README.md) · '
               f'[`{size}` 尺寸](../../README.md) · '
               f'[`cowfiles` 总览](../../../README.md)']
-    if size == '30x16' and method != 'legacy-lineart':
+    if method != 'legacy-lineart':
         if method == 'mosaic-bgonly':
             base = ('--fg none --bg tc --no-default-fg' if theme == 'light'
                     else '--fg none --bg tc')
         else:
             base = SELECTOR_BASE[method]
+        size_arg = f'--size {size} ' if size != '30x16' else ''
         if theme in ('light', 'dark'):
-            cmd = f'python tools/compact/choose.py --theme {theme} {base}'
+            cmd = f'python tools/compact/choose.py {size_arg}--theme {theme} {base}'
         else:
-            cmd = f'python tools/compact/choose.py {base}'
+            cmd = f'python tools/compact/choose.py {size_arg}{base}'
         lines.append(f'- 选择器：`{cmd}`')
     lines += [f'- 预览目录：[`previews/{size}/{theme}/{method}/`](../../../../previews/{size}/{theme}/{method}/)',
               '']
@@ -481,12 +415,9 @@ def theme_readme(size: str, theme: str, methods: list[str], cats) -> str:
             f'| [`{METHOD_TITLE.get(m, m)}`]({m}/README.md) '
             f'| {first["charset"]} | {channels(first["fg"], first["bg"])} '
             f'| {depths} | {len(files)} | {METHOD_SUMMARY.get(m, "")} |')
-    if size == '30x16' and theme in ('light', 'dark'):
+    if theme in ('light', 'dark'):
         lines += ['', '## 预览', '',
-                  f'![{size} {theme} 总览](../../../previews/30x16/overview-{theme}.png)', '']
-    elif size != '30x16':
-        lines += ['', '## 预览', '',
-                  '大尺寸对照图见 [`previews/compare/`](../../../previews/compare/README.md)。', '']
+                  f'![{size} {theme} 总览](../../../previews/{size}/overview-{theme}.png)', '']
     lines += ['', '## 相关', '',
               f'- [`{size}` 尺寸总览](../README.md)',
               '- [`cowfiles` 总览](../../README.md)',
@@ -513,32 +444,24 @@ def size_readme(size: str, themes, cats) -> str:
         links = ' · '.join(f'[`{m}`]({theme}/{m}/README.md)' for m in methods)
         lines.append(f'- **{theme}**：{links}')
     lines += ['', '## 预览', '']
-    if size == '30x16':
-        lines += ['![30x16 亮色总览](../../previews/30x16/overview-light.png)',
-                  '',
-                  '![30x16 暗色总览](../../previews/30x16/overview-dark.png)',
-                  '',
-                  '每个方法目录的 README 还包含该方法的全部深度 / 主题预览；'
-                  '颜色深度损失和无前景色场景见 [`previews/30x16/`](../../previews/30x16/README.md)。']
-    else:
-        lines += ['![大尺寸浅色终端对比](../../previews/compare/compare-light.png)',
-                  '',
-                  '![大尺寸暗色终端对比](../../previews/compare/compare-dark.png)',
-                  '',
-                  '59×30 暗色终端对照：',
-                  '',
-                  '![59x30 暗色终端对比](../../previews/compare/compare-59x30-dark.png)',
-                  '',
-                  '这些图同时包含 30×16 基线和 79×40 / 59×30 变体；'
-                  '细节见 [`docs/large-sizes-report.md`](../../docs/large-sizes-report.md)。']
+    lines += [f'![{size} 亮色总览](../../previews/{size}/overview-light.png)',
+              '',
+              f'![{size} 暗色总览](../../previews/{size}/overview-dark.png)',
+              '',
+              '每个方法目录的 README 还包含该方法的全部深度 / 主题预览；'
+              f'颜色深度损失和无前景色场景见 [`previews/{size}/`]'
+              f'(../../previews/{size}/README.md)。']
     lines += ['', '## 生成与验证', '']
+    lines += ['```bash',
+              f'python tools/compact/generate_compact.py --sizes {size}   '
+              f'# 重新生成全部 {size_label(size)} 变体和预览',
+              f'python tools/compact/verify_compact.py --sizes {size}     '
+              '# cowsay/cowthink + 能力断言',
+              f'python tools/compact/benchmark_compact.py --sizes {size}  '
+              '# 指标与颜色深度损失',
+              '```']
     if size == '30x16':
-        lines += ['```bash',
-                  'python tools/compact/generate_compact.py   # 重新生成全部 30×16 变体和预览',
-                  'python tools/compact/verify_compact.py     # cowsay/cowthink + 能力断言',
-                  'python tools/compact/benchmark_compact.py  # 指标与颜色深度损失',
-                  '```',
-                  '',
+        lines += ['',
                   '经典线画由 `tools/classic/` 单独生成：',
                   '',
                   '```bash',
@@ -550,11 +473,9 @@ def size_readme(size: str, themes, cats) -> str:
                   'python tools/classic/verify.py --dark',
                   '```']
     else:
-        lines += ['```bash',
-                  'python tools/large/generate.py        # 重新生成 24 个大尺寸变体和预览',
-                  'python tools/large/verify_variants.py # cowsay/cowthink 校验',
-                  'python tools/large/benchmark.py       # 指标',
-                  '```']
+        lines += ['',
+                  f'{size_label(size)} 的 `legacy-lineart` 也由同一个生成器一并生成，'
+                  '无需单独运行 `tools/classic/`。']
     lines += ['', '## 相关', '',
               '- [`cowfiles` 总览](../README.md)',
               '- [`data/`](../../data/README.md) · [`previews/`](../../previews/README.md) · '
@@ -578,14 +499,15 @@ def cowfiles_readme(sizes, cats) -> str:
         'cowfiles/<size>/<theme>/<method>/<cowfile>',
         '```',
         '',
-        '- **size**：`30x16`（当前主交付）、`59x30` / `79x40`（早期大尺寸实验）。',
+        '- **size**：`30x16`（小终端默认）、`59x30`（中等窗口）、`79x40`（大窗口）；'
+        '三种尺寸共享同一套能力矩阵。',
         '- **theme**：`light`（亮色终端）、`dark`（暗色终端）、`mono`（主题无关的单色文件）。',
         '- **method**：转换方式与颜色通道的组合，如 `brailleopt-fgbg`、`halfblock-fgbg`、`ascii-fg`、`legacy-lineart`。',
         '- **深度**：写在文件名里，位深为 `tc`（24-bit）/ `16`（16-bit）/ `8`（8-bit），'
         'ANSI 调色板档为 `16c`（16 色）/ `8c`（8 色）；单色文件没有深度后缀。',
         '',
         '每个尺寸、主题和方法目录都有一份 README，说明能力、文件、预览和注意事项。'
-        '推荐首选是 `30x16/dark/brailleopt-fgbg/mutsumi-brailleopt-fgbg-dark-tc.cow`（亮色终端用 `light` 版本）。',
+        '推荐首选是各尺寸的 `dark/brailleopt-fgbg/*-dark-tc.cow`（亮色终端用 `light` 版本）。',
         '',
     ]
     for size in sizes:
@@ -614,10 +536,10 @@ def cowfiles_readme(sizes, cats) -> str:
               '旧名称 `-256` 等价于 `-8`（选择器仍接受 `--fg 256` 作为别名）。'
               '所有档位都只取最接近的颜色，不做空间混色或抖动。',
               '',
-              '单色文件没有主题后缀；紧凑矩阵没有暗色 `bgonly` 线稿版'
+              '单色文件没有主题后缀；所有尺寸的矩阵都没有暗色 `bgonly` 线稿版'
               '（暗色无前景色场景由 `mosaic-bgonly` 承担）。'
-              '大尺寸 `59x30` / `79x40` 只提供 truecolor（`79x40` 另有 2 个 mono 文件），'
-              '没有 16-bit / 8-bit / ANSI 16 / 8 色降级版本。',
+              '`30x16` / `59x30` / `79x40` 各有 82 个 capability 变体和 3 个 '
+              '`legacy-lineart` 文件，共 85 个。',
               '',
               '## 相关', '',
               '- [`previews/`](../previews/README.md)：所有 cowfile 的 PNG 预览与总览图',

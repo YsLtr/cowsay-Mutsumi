@@ -18,11 +18,11 @@
 
 | 深度 | 文件 | 大小 | 预览 |
 | --- | --- | ---: | --- |
-| tc（24-bit） | [`mutsumi-ascii-fgbg-dark-tc.cow`](mutsumi-ascii-fgbg-dark-tc.cow) | 4,342 B | ![mutsumi-ascii-fgbg-dark-tc](../../../../previews/30x16/dark/ascii-fgbg/mutsumi-ascii-fgbg-dark-tc.png) |
-| 16-bit（RGB565） | [`mutsumi-ascii-fgbg-dark-16.cow`](mutsumi-ascii-fgbg-dark-16.cow) | 3,941 B | ![mutsumi-ascii-fgbg-dark-16](../../../../previews/30x16/dark/ascii-fgbg/mutsumi-ascii-fgbg-dark-16.png) |
-| 8-bit（256 色） | [`mutsumi-ascii-fgbg-dark-8.cow`](mutsumi-ascii-fgbg-dark-8.cow) | 2,301 B | ![mutsumi-ascii-fgbg-dark-8](../../../../previews/30x16/dark/ascii-fgbg/mutsumi-ascii-fgbg-dark-8.png) |
-| ANSI 16 色（4-bit） | [`mutsumi-ascii-fgbg-dark-16c.cow`](mutsumi-ascii-fgbg-dark-16c.cow) | 1,499 B | ![mutsumi-ascii-fgbg-dark-16c](../../../../previews/30x16/dark/ascii-fgbg/mutsumi-ascii-fgbg-dark-16c.png) |
-| ANSI 8 色（3-bit） | [`mutsumi-ascii-fgbg-dark-8c.cow`](mutsumi-ascii-fgbg-dark-8c.cow) | 1,424 B | ![mutsumi-ascii-fgbg-dark-8c](../../../../previews/30x16/dark/ascii-fgbg/mutsumi-ascii-fgbg-dark-8c.png) |
+| tc（24-bit） | [`mutsumi-ascii-fgbg-dark-tc.cow`](mutsumi-ascii-fgbg-dark-tc.cow) | 4,354 B | ![mutsumi-ascii-fgbg-dark-tc](../../../../previews/30x16/dark/ascii-fgbg/mutsumi-ascii-fgbg-dark-tc.png) |
+| 16-bit（RGB565） | [`mutsumi-ascii-fgbg-dark-16.cow`](mutsumi-ascii-fgbg-dark-16.cow) | 3,953 B | ![mutsumi-ascii-fgbg-dark-16](../../../../previews/30x16/dark/ascii-fgbg/mutsumi-ascii-fgbg-dark-16.png) |
+| 8-bit（256 色） | [`mutsumi-ascii-fgbg-dark-8.cow`](mutsumi-ascii-fgbg-dark-8.cow) | 2,313 B | ![mutsumi-ascii-fgbg-dark-8](../../../../previews/30x16/dark/ascii-fgbg/mutsumi-ascii-fgbg-dark-8.png) |
+| ANSI 16 色（4-bit） | [`mutsumi-ascii-fgbg-dark-16c.cow`](mutsumi-ascii-fgbg-dark-16c.cow) | 1,511 B | ![mutsumi-ascii-fgbg-dark-16c](../../../../previews/30x16/dark/ascii-fgbg/mutsumi-ascii-fgbg-dark-16c.png) |
+| ANSI 8 色（3-bit） | [`mutsumi-ascii-fgbg-dark-8c.cow`](mutsumi-ascii-fgbg-dark-8c.cow) | 1,436 B | ![mutsumi-ascii-fgbg-dark-8c](../../../../previews/30x16/dark/ascii-fgbg/mutsumi-ascii-fgbg-dark-8c.png) |
 
 ## 用法
 
@@ -34,7 +34,7 @@ cowsay -f "$PWD/cowfiles/30x16/dark/ascii-fgbg/mutsumi-ascii-fgbg-dark-tc.cow" "
 
 - 同时输出前景 SGR 与背景 SGR；背景为源图采样填充色。
 - 背景亮块上的线条使用深色墨线；透明区域由终端页面透出。
-- 详细设计、颜色与指标见 [`docs/30x16-report.md`](../../../../docs/30x16-report.md)
+- 详细设计、颜色与指标见 [`docs/capability-matrix-report.md`](../../../../docs/capability-matrix-report.md)
 
 ## 相关
 

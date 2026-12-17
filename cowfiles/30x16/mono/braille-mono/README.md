@@ -18,7 +18,7 @@
 
 | 文件 | 大小 | 亮色页面 | 暗色页面 |
 | --- | ---: | --- | --- |
-| [`mutsumi-braille-mono.cow`](mutsumi-braille-mono.cow) | 1,153 B | ![亮色页面](../../../../previews/30x16/mono/braille-mono/mutsumi-braille-mono-light.png) | ![暗色页面](../../../../previews/30x16/mono/braille-mono/mutsumi-braille-mono-dark.png) |
+| [`mutsumi-braille-mono.cow`](mutsumi-braille-mono.cow) | 1,165 B | ![亮色页面](../../../../previews/30x16/mono/braille-mono/mutsumi-braille-mono-light.png) | ![暗色页面](../../../../previews/30x16/mono/braille-mono/mutsumi-braille-mono-dark.png) |
 
 ## 用法
 
@@ -30,7 +30,8 @@ cowsay -f "$PWD/cowfiles/30x16/mono/braille-mono/mutsumi-braille-mono.cow" "Hell
 
 - 需要 Unicode Braille（U+2800–U+28FF）字体覆盖。
 - 没有 ANSI 转义，主题无关。
-- 详细设计、颜色与指标见 [`docs/30x16-report.md`](../../../../docs/30x16-report.md)
+- 点阵线条比 ASCII 线画更细。
+- 详细设计、颜色与指标见 [`docs/capability-matrix-report.md`](../../../../docs/capability-matrix-report.md)
 
 ## 相关
 

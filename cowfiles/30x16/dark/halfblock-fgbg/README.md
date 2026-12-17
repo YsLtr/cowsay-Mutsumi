@@ -18,11 +18,11 @@
 
 | 深度 | 文件 | 大小 | 预览 |
 | --- | --- | ---: | --- |
-| tc（24-bit） | [`mutsumi-halfblock-fgbg-dark-tc.cow`](mutsumi-halfblock-fgbg-dark-tc.cow) | 11,380 B | ![mutsumi-halfblock-fgbg-dark-tc](../../../../previews/30x16/dark/halfblock-fgbg/mutsumi-halfblock-fgbg-dark-tc.png) |
-| 16-bit（RGB565） | [`mutsumi-halfblock-fgbg-dark-16.cow`](mutsumi-halfblock-fgbg-dark-16.cow) | 11,136 B | ![mutsumi-halfblock-fgbg-dark-16](../../../../previews/30x16/dark/halfblock-fgbg/mutsumi-halfblock-fgbg-dark-16.png) |
-| 8-bit（256 色） | [`mutsumi-halfblock-fgbg-dark-8.cow`](mutsumi-halfblock-fgbg-dark-8.cow) | 6,359 B | ![mutsumi-halfblock-fgbg-dark-8](../../../../previews/30x16/dark/halfblock-fgbg/mutsumi-halfblock-fgbg-dark-8.png) |
-| ANSI 16 色（4-bit） | [`mutsumi-halfblock-fgbg-dark-16c.cow`](mutsumi-halfblock-fgbg-dark-16c.cow) | 3,885 B | ![mutsumi-halfblock-fgbg-dark-16c](../../../../previews/30x16/dark/halfblock-fgbg/mutsumi-halfblock-fgbg-dark-16c.png) |
-| ANSI 8 色（3-bit） | [`mutsumi-halfblock-fgbg-dark-8c.cow`](mutsumi-halfblock-fgbg-dark-8c.cow) | 3,440 B | ![mutsumi-halfblock-fgbg-dark-8c](../../../../previews/30x16/dark/halfblock-fgbg/mutsumi-halfblock-fgbg-dark-8c.png) |
+| tc（24-bit） | [`mutsumi-halfblock-fgbg-dark-tc.cow`](mutsumi-halfblock-fgbg-dark-tc.cow) | 11,392 B | ![mutsumi-halfblock-fgbg-dark-tc](../../../../previews/30x16/dark/halfblock-fgbg/mutsumi-halfblock-fgbg-dark-tc.png) |
+| 16-bit（RGB565） | [`mutsumi-halfblock-fgbg-dark-16.cow`](mutsumi-halfblock-fgbg-dark-16.cow) | 11,148 B | ![mutsumi-halfblock-fgbg-dark-16](../../../../previews/30x16/dark/halfblock-fgbg/mutsumi-halfblock-fgbg-dark-16.png) |
+| 8-bit（256 色） | [`mutsumi-halfblock-fgbg-dark-8.cow`](mutsumi-halfblock-fgbg-dark-8.cow) | 6,371 B | ![mutsumi-halfblock-fgbg-dark-8](../../../../previews/30x16/dark/halfblock-fgbg/mutsumi-halfblock-fgbg-dark-8.png) |
+| ANSI 16 色（4-bit） | [`mutsumi-halfblock-fgbg-dark-16c.cow`](mutsumi-halfblock-fgbg-dark-16c.cow) | 3,897 B | ![mutsumi-halfblock-fgbg-dark-16c](../../../../previews/30x16/dark/halfblock-fgbg/mutsumi-halfblock-fgbg-dark-16c.png) |
+| ANSI 8 色（3-bit） | [`mutsumi-halfblock-fgbg-dark-8c.cow`](mutsumi-halfblock-fgbg-dark-8c.cow) | 3,452 B | ![mutsumi-halfblock-fgbg-dark-8c](../../../../previews/30x16/dark/halfblock-fgbg/mutsumi-halfblock-fgbg-dark-8c.png) |
 
 ## 用法
 
@@ -34,7 +34,7 @@ cowsay -f "$PWD/cowfiles/30x16/dark/halfblock-fgbg/mutsumi-halfblock-fgbg-dark-t
 
 - 只使用 U+2580 / U+2584 半块字符与前景/背景色。
 - 色块完整，线条感弱于 Braille；适合像素画风格。
-- 详细设计、颜色与指标见 [`docs/30x16-report.md`](../../../../docs/30x16-report.md)
+- 详细设计、颜色与指标见 [`docs/capability-matrix-report.md`](../../../../docs/capability-matrix-report.md)
 
 ## 相关
 
