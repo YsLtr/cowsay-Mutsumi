@@ -3,3 +3,4 @@
 *.txt -text
 *.png binary
 *.jpg binary
+*.jpeg binary

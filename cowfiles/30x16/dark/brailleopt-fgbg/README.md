@@ -1,0 +1,42 @@
+# 最优双色 Braille · 前景 + 背景（30×16 · 暗色终端）
+
+> 每格从 Braille 点阵与前景/背景双色组合中优化选择；综合指标最好，首选推荐。
+
+## 能力
+
+| 项目 | 值 |
+| --- | --- |
+| 尺寸 | 30 列 × 16 行 |
+| 终端主题 | 暗色终端（`dark`） |
+| 转换方法 | `brailleopt-fgbg` |
+| 字符集 | Unicode Braille |
+| 颜色通道 | 前景色 + 背景色 |
+| 颜色深度 | tc（24-bit） / 256 色 / 16 色 / 8 色 |
+| 文件数 | 4 |
+
+## 文件与预览
+
+| 深度 | 文件 | 大小 | 预览 |
+| --- | --- | ---: | --- |
+| tc（24-bit） | [`mutsumi-brailleopt-fgbg-dark-tc.cow`](mutsumi-brailleopt-fgbg-dark-tc.cow) | 10,453 B | ![mutsumi-brailleopt-fgbg-dark-tc](../../../../previews/30x16/dark/brailleopt-fgbg/mutsumi-brailleopt-fgbg-dark-tc.png) |
+| 256 色 | [`mutsumi-brailleopt-fgbg-dark-256.cow`](mutsumi-brailleopt-fgbg-dark-256.cow) | 5,909 B | ![mutsumi-brailleopt-fgbg-dark-256](../../../../previews/30x16/dark/brailleopt-fgbg/mutsumi-brailleopt-fgbg-dark-256.png) |
+| 16 色 | [`mutsumi-brailleopt-fgbg-dark-16.cow`](mutsumi-brailleopt-fgbg-dark-16.cow) | 3,250 B | ![mutsumi-brailleopt-fgbg-dark-16](../../../../previews/30x16/dark/brailleopt-fgbg/mutsumi-brailleopt-fgbg-dark-16.png) |
+| 8 色 | [`mutsumi-brailleopt-fgbg-dark-8.cow`](mutsumi-brailleopt-fgbg-dark-8.cow) | 2,964 B | ![mutsumi-brailleopt-fgbg-dark-8](../../../../previews/30x16/dark/brailleopt-fgbg/mutsumi-brailleopt-fgbg-dark-8.png) |
+
+## 用法
+
+```bash
+cowsay -f "$PWD/cowfiles/30x16/dark/brailleopt-fgbg/mutsumi-brailleopt-fgbg-dark-tc.cow" "Hello"
+```
+
+## 说明
+
+- 每格从 Braille 点阵与前景/背景双色组合中优化选择。
+- 本机 Ghostty 暗色终端首选；亮色终端同样推荐。
+- 详细设计、颜色与指标见 [`docs/30x16-report.md`](../../../../docs/30x16-report.md)
+
+## 相关
+
+- 上级目录：[`dark`（暗色终端）](../README.md) · [`30x16` 尺寸](../../README.md) · [`cowfiles` 总览](../../../README.md)
+- 选择器：`python tools/compact/choose.py --theme dark --unicode --fg tc --bg tc --style opt`
+- 预览目录：[`previews/30x16/dark/brailleopt-fgbg/`](../../../../previews/30x16/dark/brailleopt-fgbg/)
