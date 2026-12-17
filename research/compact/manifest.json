@@ -111,7 +111,9 @@
   },
   {
     "file": "variants/mutsumi-ascii-fg-light-256.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-ascii-fg-light-256.png"
+    ],
     "profile": "ascii-fg",
     "theme": "light",
     "depth": "256",
@@ -145,7 +147,9 @@
   },
   {
     "file": "variants/mutsumi-ascii-fg-light-16.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-ascii-fg-light-16.png"
+    ],
     "profile": "ascii-fg",
     "theme": "light",
     "depth": "16",
@@ -179,7 +183,9 @@
   },
   {
     "file": "variants/mutsumi-ascii-fg-light-8.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-ascii-fg-light-8.png"
+    ],
     "profile": "ascii-fg",
     "theme": "light",
     "depth": "8",
@@ -249,7 +255,9 @@
   },
   {
     "file": "variants/mutsumi-ascii-fg-dark-256.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-ascii-fg-dark-256.png"
+    ],
     "profile": "ascii-fg",
     "theme": "dark",
     "depth": "256",
@@ -283,7 +291,9 @@
   },
   {
     "file": "variants/mutsumi-ascii-fg-dark-16.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-ascii-fg-dark-16.png"
+    ],
     "profile": "ascii-fg",
     "theme": "dark",
     "depth": "16",
@@ -317,7 +327,9 @@
   },
   {
     "file": "variants/mutsumi-ascii-fg-dark-8.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-ascii-fg-dark-8.png"
+    ],
     "profile": "ascii-fg",
     "theme": "dark",
     "depth": "8",
@@ -387,7 +399,9 @@
   },
   {
     "file": "variants/mutsumi-braille-fg-light-256.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-braille-fg-light-256.png"
+    ],
     "profile": "braille-fg",
     "theme": "light",
     "depth": "256",
@@ -421,7 +435,9 @@
   },
   {
     "file": "variants/mutsumi-braille-fg-light-16.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-braille-fg-light-16.png"
+    ],
     "profile": "braille-fg",
     "theme": "light",
     "depth": "16",
@@ -455,7 +471,9 @@
   },
   {
     "file": "variants/mutsumi-braille-fg-light-8.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-braille-fg-light-8.png"
+    ],
     "profile": "braille-fg",
     "theme": "light",
     "depth": "8",
@@ -525,7 +543,9 @@
   },
   {
     "file": "variants/mutsumi-braille-fg-dark-256.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-braille-fg-dark-256.png"
+    ],
     "profile": "braille-fg",
     "theme": "dark",
     "depth": "256",
@@ -559,7 +579,9 @@
   },
   {
     "file": "variants/mutsumi-braille-fg-dark-16.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-braille-fg-dark-16.png"
+    ],
     "profile": "braille-fg",
     "theme": "dark",
     "depth": "16",
@@ -593,7 +615,9 @@
   },
   {
     "file": "variants/mutsumi-braille-fg-dark-8.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-braille-fg-dark-8.png"
+    ],
     "profile": "braille-fg",
     "theme": "dark",
     "depth": "8",
@@ -663,7 +687,9 @@
   },
   {
     "file": "variants/mutsumi-ascii-bgonly-light-256.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-ascii-bgonly-light-256.png"
+    ],
     "profile": "ascii-bgonly",
     "theme": "light",
     "depth": "256",
@@ -697,7 +723,9 @@
   },
   {
     "file": "variants/mutsumi-ascii-bgonly-light-16.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-ascii-bgonly-light-16.png"
+    ],
     "profile": "ascii-bgonly",
     "theme": "light",
     "depth": "16",
@@ -731,7 +759,9 @@
   },
   {
     "file": "variants/mutsumi-ascii-bgonly-light-8.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-ascii-bgonly-light-8.png"
+    ],
     "profile": "ascii-bgonly",
     "theme": "light",
     "depth": "8",
@@ -801,7 +831,9 @@
   },
   {
     "file": "variants/mutsumi-braille-bgonly-light-256.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-braille-bgonly-light-256.png"
+    ],
     "profile": "braille-bgonly",
     "theme": "light",
     "depth": "256",
@@ -835,7 +867,9 @@
   },
   {
     "file": "variants/mutsumi-braille-bgonly-light-16.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-braille-bgonly-light-16.png"
+    ],
     "profile": "braille-bgonly",
     "theme": "light",
     "depth": "16",
@@ -869,7 +903,9 @@
   },
   {
     "file": "variants/mutsumi-braille-bgonly-light-8.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-braille-bgonly-light-8.png"
+    ],
     "profile": "braille-bgonly",
     "theme": "light",
     "depth": "8",
@@ -939,7 +975,9 @@
   },
   {
     "file": "variants/mutsumi-mosaic-bgonly-light-256.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-mosaic-bgonly-light-256.png"
+    ],
     "profile": "mosaic-bgonly",
     "theme": "light",
     "depth": "256",
@@ -973,7 +1011,9 @@
   },
   {
     "file": "variants/mutsumi-mosaic-bgonly-light-16.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-mosaic-bgonly-light-16.png"
+    ],
     "profile": "mosaic-bgonly",
     "theme": "light",
     "depth": "16",
@@ -1007,7 +1047,9 @@
   },
   {
     "file": "variants/mutsumi-mosaic-bgonly-light-8.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-mosaic-bgonly-light-8.png"
+    ],
     "profile": "mosaic-bgonly",
     "theme": "light",
     "depth": "8",
@@ -1077,7 +1119,9 @@
   },
   {
     "file": "variants/mutsumi-mosaic-bgonly-dark-256.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-mosaic-bgonly-dark-256.png"
+    ],
     "profile": "mosaic-bgonly",
     "theme": "dark",
     "depth": "256",
@@ -1111,7 +1155,9 @@
   },
   {
     "file": "variants/mutsumi-mosaic-bgonly-dark-16.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-mosaic-bgonly-dark-16.png"
+    ],
     "profile": "mosaic-bgonly",
     "theme": "dark",
     "depth": "16",
@@ -1145,7 +1191,9 @@
   },
   {
     "file": "variants/mutsumi-mosaic-bgonly-dark-8.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-mosaic-bgonly-dark-8.png"
+    ],
     "profile": "mosaic-bgonly",
     "theme": "dark",
     "depth": "8",
@@ -1215,7 +1263,9 @@
   },
   {
     "file": "variants/mutsumi-ascii-fgbg-light-256.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-ascii-fgbg-light-256.png"
+    ],
     "profile": "ascii-fgbg",
     "theme": "light",
     "depth": "256",
@@ -1249,7 +1299,9 @@
   },
   {
     "file": "variants/mutsumi-ascii-fgbg-light-16.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-ascii-fgbg-light-16.png"
+    ],
     "profile": "ascii-fgbg",
     "theme": "light",
     "depth": "16",
@@ -1283,7 +1335,9 @@
   },
   {
     "file": "variants/mutsumi-ascii-fgbg-light-8.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-ascii-fgbg-light-8.png"
+    ],
     "profile": "ascii-fgbg",
     "theme": "light",
     "depth": "8",
@@ -1353,7 +1407,9 @@
   },
   {
     "file": "variants/mutsumi-ascii-fgbg-dark-256.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-ascii-fgbg-dark-256.png"
+    ],
     "profile": "ascii-fgbg",
     "theme": "dark",
     "depth": "256",
@@ -1387,7 +1443,9 @@
   },
   {
     "file": "variants/mutsumi-ascii-fgbg-dark-16.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-ascii-fgbg-dark-16.png"
+    ],
     "profile": "ascii-fgbg",
     "theme": "dark",
     "depth": "16",
@@ -1421,7 +1479,9 @@
   },
   {
     "file": "variants/mutsumi-ascii-fgbg-dark-8.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-ascii-fgbg-dark-8.png"
+    ],
     "profile": "ascii-fgbg",
     "theme": "dark",
     "depth": "8",
@@ -1491,7 +1551,9 @@
   },
   {
     "file": "variants/mutsumi-braille-fgbg-light-256.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-braille-fgbg-light-256.png"
+    ],
     "profile": "braille-fgbg",
     "theme": "light",
     "depth": "256",
@@ -1525,7 +1587,9 @@
   },
   {
     "file": "variants/mutsumi-braille-fgbg-light-16.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-braille-fgbg-light-16.png"
+    ],
     "profile": "braille-fgbg",
     "theme": "light",
     "depth": "16",
@@ -1559,7 +1623,9 @@
   },
   {
     "file": "variants/mutsumi-braille-fgbg-light-8.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-braille-fgbg-light-8.png"
+    ],
     "profile": "braille-fgbg",
     "theme": "light",
     "depth": "8",
@@ -1629,7 +1695,9 @@
   },
   {
     "file": "variants/mutsumi-braille-fgbg-dark-256.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-braille-fgbg-dark-256.png"
+    ],
     "profile": "braille-fgbg",
     "theme": "dark",
     "depth": "256",
@@ -1663,7 +1731,9 @@
   },
   {
     "file": "variants/mutsumi-braille-fgbg-dark-16.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-braille-fgbg-dark-16.png"
+    ],
     "profile": "braille-fgbg",
     "theme": "dark",
     "depth": "16",
@@ -1697,7 +1767,9 @@
   },
   {
     "file": "variants/mutsumi-braille-fgbg-dark-8.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-braille-fgbg-dark-8.png"
+    ],
     "profile": "braille-fgbg",
     "theme": "dark",
     "depth": "8",
@@ -1767,7 +1839,9 @@
   },
   {
     "file": "variants/mutsumi-brailleopt-fgbg-light-256.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-brailleopt-fgbg-light-256.png"
+    ],
     "profile": "brailleopt-fgbg",
     "theme": "light",
     "depth": "256",
@@ -1801,7 +1875,9 @@
   },
   {
     "file": "variants/mutsumi-brailleopt-fgbg-light-16.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-brailleopt-fgbg-light-16.png"
+    ],
     "profile": "brailleopt-fgbg",
     "theme": "light",
     "depth": "16",
@@ -1835,7 +1911,9 @@
   },
   {
     "file": "variants/mutsumi-brailleopt-fgbg-light-8.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-brailleopt-fgbg-light-8.png"
+    ],
     "profile": "brailleopt-fgbg",
     "theme": "light",
     "depth": "8",
@@ -1905,7 +1983,9 @@
   },
   {
     "file": "variants/mutsumi-brailleopt-fgbg-dark-256.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-brailleopt-fgbg-dark-256.png"
+    ],
     "profile": "brailleopt-fgbg",
     "theme": "dark",
     "depth": "256",
@@ -1939,7 +2019,9 @@
   },
   {
     "file": "variants/mutsumi-brailleopt-fgbg-dark-16.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-brailleopt-fgbg-dark-16.png"
+    ],
     "profile": "brailleopt-fgbg",
     "theme": "dark",
     "depth": "16",
@@ -1973,7 +2055,9 @@
   },
   {
     "file": "variants/mutsumi-brailleopt-fgbg-dark-8.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-brailleopt-fgbg-dark-8.png"
+    ],
     "profile": "brailleopt-fgbg",
     "theme": "dark",
     "depth": "8",
@@ -2043,7 +2127,9 @@
   },
   {
     "file": "variants/mutsumi-halfblock-fgbg-light-256.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-halfblock-fgbg-light-256.png"
+    ],
     "profile": "halfblock-fgbg",
     "theme": "light",
     "depth": "256",
@@ -2077,7 +2163,9 @@
   },
   {
     "file": "variants/mutsumi-halfblock-fgbg-light-16.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-halfblock-fgbg-light-16.png"
+    ],
     "profile": "halfblock-fgbg",
     "theme": "light",
     "depth": "16",
@@ -2111,7 +2199,9 @@
   },
   {
     "file": "variants/mutsumi-halfblock-fgbg-light-8.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-halfblock-fgbg-light-8.png"
+    ],
     "profile": "halfblock-fgbg",
     "theme": "light",
     "depth": "8",
@@ -2181,7 +2271,9 @@
   },
   {
     "file": "variants/mutsumi-halfblock-fgbg-dark-256.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-halfblock-fgbg-dark-256.png"
+    ],
     "profile": "halfblock-fgbg",
     "theme": "dark",
     "depth": "256",
@@ -2215,7 +2307,9 @@
   },
   {
     "file": "variants/mutsumi-halfblock-fgbg-dark-16.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-halfblock-fgbg-dark-16.png"
+    ],
     "profile": "halfblock-fgbg",
     "theme": "dark",
     "depth": "16",
@@ -2249,7 +2343,9 @@
   },
   {
     "file": "variants/mutsumi-halfblock-fgbg-dark-8.cow",
-    "previews": [],
+    "previews": [
+      "previews/mutsumi-halfblock-fgbg-dark-8.png"
+    ],
     "profile": "halfblock-fgbg",
     "theme": "dark",
     "depth": "8",

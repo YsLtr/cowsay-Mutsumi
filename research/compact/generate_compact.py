@@ -117,19 +117,20 @@ def main():
         ansi = (fg_mode != 'none' or bg_mode != 'none')
         expected = (cand.padded_art() if ansi
                     else [line.rstrip() for line in cand.padded_art()])
+        # Every cowfile gets a PNG preview so the README gallery can show
+        # each depth and theme, not only tc.
         previews = []
-        if depth in ('tc', 'mono'):
-            if theme in ('light', 'dark'):
-                paper = DARK if theme == 'dark' else WHITE
-                p = PREVIEWS / f'{stem}.png'
+        if theme in ('light', 'dark'):
+            paper = DARK if theme == 'dark' else WHITE
+            p = PREVIEWS / f'{stem}.png'
+            ta.render(cand, paper=paper).save(p)
+            previews.append(f'previews/{p.name}')
+        else:
+            # Theme-independent art: show both terminal backgrounds.
+            for ptheme, paper in (('light', WHITE), ('dark', DARK)):
+                p = PREVIEWS / f'{stem}-{ptheme}.png'
                 ta.render(cand, paper=paper).save(p)
                 previews.append(f'previews/{p.name}')
-            else:
-                # Theme-independent art: show both terminal backgrounds.
-                for ptheme, paper in (('light', WHITE), ('dark', DARK)):
-                    p = PREVIEWS / f'{stem}-{ptheme}.png'
-                    ta.render(cand, paper=paper).save(p)
-                    previews.append(f'previews/{p.name}')
         manifest.append({
             'file': f'variants/{path.name}',
             'previews': previews,

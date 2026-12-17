@@ -2,7 +2,7 @@
 
 本报告只研究 **30×16**（30 列 × 16 行）的小范围版本，并提供按终端能力分层的 cowfile。上一轮 59×30 / 79×40 实验保留在 [`../REPORT.md`](../REPORT.md)，不是当前推荐。
 
-当前 66 个 30×16 cowfile 全部位于 `variants/`，已通过真实 `cowsay` / `cowthink` 和能力断言校验。完整元数据见 `manifest.json`，指标见 `metrics.md` / `metrics.json`。
+当前 66 个 30×16 cowfile 全部位于 `variants/`，已通过真实 `cowsay` / `cowthink` 和能力断言校验。完整元数据见 `manifest.json`，指标见 `metrics.md` / `metrics.json`。根目录 [`README.md`](../../README.md) 的“逐文件效果”一节按 profile、主题和颜色深度展示每个 cowfile 的 PNG 预览。
 
 ## 1. 当前设计要点
 
@@ -146,9 +146,13 @@ L* 不变，a/b × 3.5，再转回 sRGB 并 clamp
 
 `256` 能大致保留鲜艳色，但 `16/8` 会明显降级；只支持 16/8 色的终端建议优先测试 256 或接受粗色块效果。
 
+根目录 README 中给出了全部 66 个文件在各自支持的明暗主题与颜色深度下的单独预览；这里只列出代表 profile 的对照。
+
 ### 4.3 无前景色场景
 
 ![无前景色版本](previews/no-fg.png)
+
+![无前景色版本（暗色页面）](previews/no-fg-dark.png)
 
 - 亮色终端：`*-bgonly-light-tc` 保留亮背景色块，使用终端默认深色文字绘制线稿（不输出前景 SGR）。
 - 暗色终端：没有 `bgonly-dark` 线稿版；使用 `mosaic-bgonly-dark-tc`，它只输出亮背景色块，不画字符，因此既不依赖前景色，也没有“浅色文字压在亮块上”的对比度问题。
@@ -221,7 +225,7 @@ research/compact/
 ├── manifest.json            # 元数据 + expected_art
 ├── metrics.md / metrics.json
 ├── variants/                # 66 个 30x16 cowfile
-└── previews/                # 对比图与 tc/mono 预览
+└── previews/                # 每个 cowfile 的主题/深度预览（68 张）+ 总览与对比图
 ```
 
 生成矩阵（`{theme}` = `light` / `dark`，`{depth}` = `tc` / `256` / `16` / `8`）：
